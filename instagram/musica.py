@@ -56,7 +56,7 @@ def _media_movel(x, janela):
     return np.convolve(x, k, mode="same")
 
 
-def gerar_trilha(duracao, ep=1, whooshes=(), caminho="trilha.wav"):
+def gerar_trilha(duracao, ep=1, whooshes=(), pops=(), caminho="trilha.wav"):
     rng = np.random.default_rng(1000 + ep)
     bpm = [92, 96, 100, 94, 98][ep % 5]
     transp = [0, -3, 2, -1, -5, 3][ep % 6]
@@ -153,6 +153,14 @@ def gerar_trilha(duracao, ep=1, whooshes=(), caminho="trilha.wav"):
         pan = tt / d
         soma(s * (1 - pan), tw - pico, 1, 0)
         soma(s * pan, tw - pico, 0, 1)
+
+    # POP (entrada de cartão)
+    for tp in pops:
+        tt = np.arange(int(0.09 * SR)) / SR
+        f = 900 * np.exp(-tt / 0.03) + 220
+        fase = 2 * np.pi * np.cumsum(f) / SR
+        s = np.sin(fase) * np.exp(-tt / 0.025) * 0.30
+        soma(s, tp)
 
     # MASTER
     n_final = int(duracao * SR)

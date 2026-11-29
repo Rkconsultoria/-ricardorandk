@@ -1,6 +1,10 @@
 [
   {
-    "data": "2026-11-29", "ep": 28, "norma": "NR-31", "palavra": "PGRTR", "status": "pendente",
+    "data": "2026-11-29",
+    "ep": 28,
+    "norma": "NR-31",
+    "palavra": "PGRTR",
+    "status": "pendente",
     "gancho": "Tem *empregado rural*? Sua propriedade precisa de *PGRTR*.",
     "subgancho": "É o gerenciamento de riscos do campo, exigido pela NR-31.",
     "titulo_lista": "O PGRTR deve ter:",
@@ -13,10 +17,23 @@
     "alerta": "Vale também para produtor *pessoa física*: tem empregado, tem obrigação.",
     "intro": "A NR-31 exige que o empregador rural ou equiparado elabore e implemente o Programa de Gerenciamento de Riscos no Trabalho Rural (PGRTR), considerando as atividades de cada estabelecimento.",
     "pergunta": "Sua propriedade já tem o PGRTR atualizado?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR31", "#PGRTR", "#TrabalhoRural", "#Agronegocio", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR31",
+      "#PGRTR",
+      "#TrabalhoRural",
+      "#Agronegocio",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ]
   },
   {
-    "data": "2026-11-30", "ep": 29, "norma": "NR-31", "palavra": "AGRO", "status": "pendente",
+    "data": "2026-11-30",
+    "ep": 29,
+    "norma": "NR-31",
+    "palavra": "AGRO",
+    "status": "pendente",
     "gancho": "*Agrotóxico* não perdoa *improviso*.",
     "subgancho": "4 regras da NR-31 para quem prepara, aplica ou armazena.",
     "titulo_lista": "Regras da NR-31:",
@@ -29,10 +46,33 @@
     "alerta": "Guarde em local *trancado*, sinalizado e longe de moradias, alimentos e água.",
     "intro": "Na aplicação de agrotóxicos, a NR-31 estabelece regras de capacitação, proteção e armazenamento. A responsabilidade por garantir essas medidas é do empregador rural.",
     "pergunta": "Na sua propriedade, quem lava a roupa de aplicação?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR31", "#Agrotoxicos", "#TrabalhoRural", "#Agro", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR31",
+      "#Agrotoxicos",
+      "#TrabalhoRural",
+      "#Agro",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Agrotóxico não perdoa improviso. E a responsabilidade é do empregador.",
+      "Primeiro: só manipula quem foi capacitado.",
+      "Menor de 18, maior de 60 e gestante: proibido.",
+      "Roupa e EPI de aplicação? Quem descontamina é o empregador, não a família.",
+      "E respeite o intervalo de reentrada na área tratada.",
+      "Guarde em local trancado, sinalizado e longe de casa, comida e água.",
+      "Comenta AGRO que a gente te ajuda a deixar sua propriedade em dia."
+    ]
   },
   {
-    "data": "2026-12-01", "ep": 30, "norma": "DEZEMBRO LARANJA", "palavra": "SOL", "status": "pendente", "emoji": "☀️",
+    "data": "2026-12-01",
+    "ep": 30,
+    "norma": "DEZEMBRO LARANJA",
+    "palavra": "SOL",
+    "status": "pendente",
+    "emoji": "☀️",
     "gancho": "Sol forte todo dia? Sua *pele* também é *risco ocupacional*.",
     "subgancho": "Dezembro Laranja: prevenção do câncer de pele.",
     "titulo_lista": "Proteja quem trabalha a céu aberto:",
@@ -45,10 +85,32 @@
     "alerta": "Mancha ou pinta que mudou? Procure *avaliação médica*.",
     "intro": "A radiação solar é um dos principais fatores de risco para o câncer de pele, e quem trabalha a céu aberto fica exposto por horas. A NR-21 e a NR-31 exigem medidas de proteção contra a insolação excessiva.",
     "pergunta": "Sua equipe tem proteção solar no dia a dia?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#DezembroLaranja", "#CancerDePele", "#NR21", "#TrabalhoRural", "#SaudeOcupacional", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#DezembroLaranja",
+      "#CancerDePele",
+      "#NR21",
+      "#TrabalhoRural",
+      "#SaudeOcupacional",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Trabalha no sol todo dia? Sua pele está pagando essa conta.",
+      "Manga longa e chapéu com proteção na nuca.",
+      "Protetor solar, reaplicado durante a jornada.",
+      "Pausa na sombra e água fresca à vontade.",
+      "E serviço pesado, de preferência fora do sol das 10 às 4.",
+      "Pinta ou mancha que mudou? Procure um médico. Dezembro Laranja é sobre isso.",
+      "Comenta SOL e salva esse vídeo pra mostrar pra sua equipe."
+    ]
   },
   {
-    "data": "2026-12-02", "ep": 31, "norma": "NR-7", "palavra": "RETORNO", "status": "pendente",
+    "data": "2026-12-02",
+    "ep": 31,
+    "norma": "NR-7",
+    "palavra": "RETORNO",
+    "status": "pendente",
     "gancho": "Afastado por *30 dias ou mais*? Antes de voltar, *exame*.",
     "subgancho": "É o exame de retorno ao trabalho da NR-7.",
     "titulo_lista": "Como funciona:",
@@ -61,10 +123,32 @@
     "alerta": "Sem o ASO de retorno, o trabalhador *não deve* reassumir a função.",
     "intro": "A NR-7 determina que o exame de retorno ao trabalho seja realizado antes que o empregado reassuma suas funções quando ficou afastado por 30 dias ou mais por doença ou acidente, de natureza ocupacional ou não.",
     "pergunta": "Seu RH controla a data de volta dos afastados?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR7", "#PCMSO", "#ExameDeRetorno", "#ASO", "#MedicinaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR7",
+      "#PCMSO",
+      "#ExameDeRetorno",
+      "#ASO",
+      "#MedicinaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Funcionário ficou afastado 30 dias ou mais? Não deixa ele voltar sem isso.",
+      "Vale pra afastamento de 30 dias pra cima.",
+      "Por doença ou acidente, do trabalho ou não.",
+      "O exame de retorno é feito antes de ele reassumir a função.",
+      "E é o médico que diz se ele está apto.",
+      "Sem o ASO de retorno, ele não volta pra função. Simples assim.",
+      "Comenta RETORNO que a gente organiza isso pra você."
+    ]
   },
   {
-    "data": "2026-12-03", "ep": 32, "norma": "NR-7", "palavra": "DEMISSIONAL", "status": "pendente",
+    "data": "2026-12-03",
+    "ep": 32,
+    "norma": "NR-7",
+    "palavra": "DEMISSIONAL",
+    "status": "pendente",
     "gancho": "Demitiu? O exame *demissional* tem *prazo*.",
     "subgancho": "Até 10 dias após o término do contrato.",
     "titulo_lista": "Regras da NR-7:",
@@ -77,10 +161,32 @@
     "alerta": "Fora do prazo ou sem exame, a empresa fica *exposta a autuação*.",
     "intro": "Pela NR-7, o exame clínico demissional deve ser feito em até 10 dias contados do término do contrato. Ele pode ser dispensado se o exame ocupacional mais recente foi feito há menos de 135 dias (graus de risco 1 e 2) ou 90 dias (graus 3 e 4).",
     "pergunta": "Sua empresa agenda o demissional junto com a rescisão?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR7", "#ExameDemissional", "#ASO", "#eSocial", "#DepartamentoPessoal", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR7",
+      "#ExameDemissional",
+      "#ASO",
+      "#eSocial",
+      "#DepartamentoPessoal",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Demitiu? Então corre, porque o exame demissional tem prazo.",
+      "São até 10 dias depois do fim do contrato.",
+      "Grau de risco 1 e 2: dispensa se o último exame tem menos de 135 dias.",
+      "Grau 3 e 4: menos de 90 dias.",
+      "E o resultado vai pro eSocial, no evento S-2220.",
+      "Perdeu o prazo? A empresa fica exposta a autuação.",
+      "Comenta DEMISSIONAL e salva pra não esquecer."
+    ]
   },
   {
-    "data": "2026-12-04", "ep": 33, "norma": "LEI 8.213/91", "palavra": "CAT", "status": "pendente",
+    "data": "2026-12-04",
+    "ep": 33,
+    "norma": "LEI 8.213/91",
+    "palavra": "CAT",
+    "status": "pendente",
     "gancho": "Acidente de trabalho: a *CAT* tem prazo de *1 dia útil*.",
     "subgancho": "Em caso de morte, a comunicação é imediata.",
     "titulo_lista": "O que a empresa precisa saber:",
@@ -93,10 +199,32 @@
     "alerta": "Mesmo *sem afastamento*, o acidente deve ser comunicado.",
     "intro": "A Lei 8.213/91 determina que a empresa comunique o acidente do trabalho até o primeiro dia útil seguinte ao da ocorrência e, em caso de morte, de imediato. O atraso pode gerar multa.",
     "pergunta": "Na sua empresa, todo mundo sabe quem emite a CAT quando acontece um acidente?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#CAT", "#AcidenteDeTrabalho", "#eSocial", "#S2210", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#CAT",
+      "#AcidenteDeTrabalho",
+      "#eSocial",
+      "#S2210",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Aconteceu um acidente de trabalho. Você sabe o prazo da CAT?",
+      "É até o primeiro dia útil depois do acidente.",
+      "Se houve morte, a comunicação é imediata.",
+      "Vale pra acidente de trajeto e doença do trabalho também.",
+      "E no eSocial ela vai pelo evento S-2210.",
+      "E presta atenção: mesmo sem afastamento, tem que comunicar.",
+      "Comenta CAT e manda esse vídeo pro seu RH."
+    ]
   },
   {
-    "data": "2026-12-05", "ep": 34, "norma": "NR-7", "palavra": "PERIÓDICO", "status": "pendente",
+    "data": "2026-12-05",
+    "ep": 34,
+    "norma": "NR-7",
+    "palavra": "PERIÓDICO",
+    "status": "pendente",
     "gancho": "Exame *periódico*: é todo ano ou a cada *2 anos*?",
     "subgancho": "Depende dos riscos. A NR-7 explica.",
     "titulo_lista": "Regra da NR-7:",
@@ -109,10 +237,33 @@
     "alerta": "Exames complementares têm periodicidade própria, definida no *PCMSO*.",
     "intro": "A NR-7 define a periodicidade do exame clínico periódico conforme os riscos ocupacionais identificados no PGR e a condição de saúde do trabalhador.",
     "pergunta": "O exame periódico da sua equipe está em dia?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR7", "#PCMSO", "#ExamePeriodico", "#SaudeOcupacional", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR7",
+      "#PCMSO",
+      "#ExamePeriodico",
+      "#SaudeOcupacional",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Exame periódico é todo ano ou a cada 2 anos? Depende. Olha só.",
+      "Quem é exposto a risco do PGR: todo ano.",
+      "Quem tem doença crônica que aumenta a suscetibilidade: todo ano também.",
+      "Os demais: a cada 2 anos.",
+      "E o médico pode encurtar esse prazo.",
+      "Os exames complementares seguem o que está no PCMSO.",
+      "Comenta PERIÓDICO que a gente confere o da sua empresa."
+    ]
   },
   {
-    "data": "2026-12-06", "ep": 35, "norma": "NR-31", "palavra": "CAMPO", "status": "pendente", "emoji": "🦂",
+    "data": "2026-12-06",
+    "ep": 35,
+    "norma": "NR-31",
+    "palavra": "CAMPO",
+    "status": "pendente",
+    "emoji": "🦂",
     "gancho": "Calor e chuva trazem *cobra* e *escorpião* para perto do trabalho.",
     "subgancho": "No trabalho rural, esse risco entra no PGRTR.",
     "titulo_lista": "Como prevenir:",
@@ -125,10 +276,32 @@
     "alerta": "Picada? Lave com água e sabão e vá ao hospital. *Não corte, não amarre, não chupe.*",
     "intro": "Os acidentes com animais peçonhentos aumentam nos meses quentes e chuvosos. No trabalho rural, esse risco deve estar no inventário do PGRTR, com medidas de prevenção e atendimento.",
     "pergunta": "Você já encontrou escorpião ou cobra no local de trabalho?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#AnimaisPeconhentos", "#NR31", "#TrabalhoRural", "#PrevencaoDeAcidentes", "#SST", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#AnimaisPeconhentos",
+      "#NR31",
+      "#TrabalhoRural",
+      "#PrevencaoDeAcidentes",
+      "#SST",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Calor e chuva trazem cobra e escorpião pra perto do trabalho.",
+      "Bota, perneira e luva nas atividades de risco.",
+      "Olhe antes de pôr a mão em buraco, entulho e pilha de material.",
+      "Área limpa, sem lixo e sem mato alto.",
+      "Sacuda roupa, calçado e luva antes de usar.",
+      "Foi picado? Lave com água e sabão e vá pro hospital. Não corte, não amarre e não chupe.",
+      "Comenta CAMPO e compartilha com quem trabalha na roça."
+    ]
   },
   {
-    "data": "2026-12-07", "ep": 36, "norma": "NR-7", "palavra": "SOCORRO", "status": "pendente",
+    "data": "2026-12-07",
+    "ep": 36,
+    "norma": "NR-7",
+    "palavra": "SOCORRO",
+    "status": "pendente",
     "gancho": "Se alguém se machucar *agora*, sua empresa sabe o que *fazer*?",
     "subgancho": "A NR-7 exige material e pessoa treinada.",
     "titulo_lista": "Tenha na empresa:",
@@ -141,10 +314,32 @@
     "alerta": "Primeiros socorros *não substituem* o atendimento médico.",
     "intro": "A NR-7 determina que todo estabelecimento tenha material de primeiros socorros compatível com as atividades, guardado em local adequado e aos cuidados de pessoa treinada.",
     "pergunta": "Na sua empresa, quem é o responsável pela caixa de primeiros socorros?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#PrimeirosSocorros", "#NR7", "#SegurancaDoTrabalho", "#Emergencia", "#SST", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#PrimeirosSocorros",
+      "#NR7",
+      "#SegurancaDoTrabalho",
+      "#Emergencia",
+      "#SST",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Se alguém se machucar agora, na sua empresa, quem sabe o que fazer?",
+      "Tem que ter material de primeiros socorros adequado à atividade.",
+      "Guardado em local fácil de achar.",
+      "E sob os cuidados de uma pessoa treinada.",
+      "Telefone de emergência à vista: SAMU 192, Bombeiros 193.",
+      "Primeiros socorros não substituem o atendimento médico.",
+      "Comenta SOCORRO que a gente te orienta."
+    ]
   },
   {
-    "data": "2026-12-08", "ep": 37, "norma": "NR-9 · ANEXO I", "palavra": "VIBRAÇÃO", "status": "pendente",
+    "data": "2026-12-08",
+    "ep": 37,
+    "norma": "NR-9 · ANEXO I",
+    "palavra": "VIBRAÇÃO",
+    "status": "pendente",
     "gancho": "Tratorista também tem *risco invisível*: a *vibração*.",
     "subgancho": "Horas no banco da máquina cobram da coluna.",
     "titulo_lista": "Vibração de corpo inteiro:",
@@ -157,10 +352,33 @@
     "alerta": "Banco regulado, pneus calibrados e estrada conservada *reduzem* a vibração.",
     "intro": "Quem opera trator, colheitadeira, caminhão ou máquina pesada está exposto à vibração de corpo inteiro. O Anexo I da NR-9 define os níveis de ação e os limites de exposição, avaliados pela metodologia da NHO 09 da Fundacentro.",
     "pergunta": "A vibração das máquinas da sua empresa já foi avaliada?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR09", "#Vibracao", "#Tratorista", "#TrabalhoRural", "#HigieneOcupacional", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR09",
+      "#Vibracao",
+      "#Tratorista",
+      "#TrabalhoRural",
+      "#HigieneOcupacional",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Tratorista tem um risco que ninguém vê: a vibração.",
+      "A vibração de corpo inteiro precisa ser avaliada, pela NHO 09 da Fundacentro.",
+      "O nível de ação é zero vírgula cinco metro por segundo ao quadrado.",
+      "E o limite de exposição, um vírgula um.",
+      "Passou do nível de ação, já precisa de medida preventiva.",
+      "Banco regulado, pneu calibrado e estrada boa já reduzem muito.",
+      "Comenta VIBRAÇÃO e marca um tratorista aqui."
+    ]
   },
   {
-    "data": "2026-12-09", "ep": 38, "norma": "NR-31", "palavra": "TRATOR", "status": "pendente", "emoji": "🚜",
+    "data": "2026-12-09",
+    "ep": 38,
+    "norma": "NR-31",
+    "palavra": "TRATOR",
+    "status": "pendente",
+    "emoji": "🚜",
     "gancho": "*Capotamento* de trator mata no campo. *Dá para evitar.*",
     "subgancho": "Regras da NR-31 para máquinas autopropelidas.",
     "titulo_lista": "Regras básicas:",
@@ -173,10 +391,32 @@
     "alerta": "Cuidado redobrado em terreno inclinado, valas e barrancos.",
     "intro": "O capotamento é uma das principais causas de morte com tratores. A NR-31 exige proteção contra capotamento e cinto de segurança, e proíbe transportar pessoas em locais não projetados para isso.",
     "pergunta": "Os tratores da sua propriedade têm EPCC e cinto?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR31", "#Trator", "#MaquinasAgricolas", "#TrabalhoRural", "#PrevencaoDeAcidentes", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR31",
+      "#Trator",
+      "#MaquinasAgricolas",
+      "#TrabalhoRural",
+      "#PrevencaoDeAcidentes",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Capotamento de trator mata no campo. E dá pra evitar.",
+      "Trator com estrutura de proteção contra capotamento, a EPCC.",
+      "Cinto de segurança sempre afivelado.",
+      "Carona só em assento feito pelo fabricante pra isso.",
+      "E operador capacitado e autorizado.",
+      "Em terreno inclinado, perto de vala ou barranco, cuidado dobrado.",
+      "Comenta TRATOR e compartilha com quem precisa ouvir isso."
+    ]
   },
   {
-    "data": "2026-12-10", "ep": 39, "norma": "NR-16", "palavra": "PERICULOSIDADE", "status": "pendente",
+    "data": "2026-12-10",
+    "ep": 39,
+    "norma": "NR-16",
+    "palavra": "PERICULOSIDADE",
+    "status": "pendente",
     "gancho": "Adicional de *periculosidade*: quem tem direito aos *30%*?",
     "subgancho": "As atividades perigosas estão na NR-16.",
     "titulo_lista": "Pontos importantes:",
@@ -189,10 +429,32 @@
     "alerta": "Tempo de exposição e área de risco fazem diferença: *cada caso exige avaliação*.",
     "intro": "O adicional de periculosidade é de 30% sobre o salário, sem os acréscimos de gratificações, prêmios ou participação nos lucros (CLT, art. 193). As atividades e operações perigosas estão definidas na NR-16.",
     "pergunta": "Sua empresa tem atividades com inflamáveis ou eletricidade?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR16", "#Periculosidade", "#AdicionalDePericulosidade", "#SegurancaDoTrabalho", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR16",
+      "#Periculosidade",
+      "#AdicionalDePericulosidade",
+      "#SegurancaDoTrabalho",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Adicional de periculosidade: quem tem direito aos 30 por cento?",
+      "Atividades com inflamáveis, explosivos, energia elétrica, segurança patrimonial e outras da NR-16.",
+      "São 30 por cento sobre o salário, sem gratificações e prêmios.",
+      "E não acumula com insalubridade: o trabalhador escolhe um.",
+      "A caracterização é feita por perícia de médico ou engenheiro do trabalho.",
+      "Tempo de exposição e área de risco mudam tudo. Cada caso precisa de avaliação.",
+      "Comenta PERICULOSIDADE que a gente avalia o seu caso."
+    ]
   },
   {
-    "data": "2026-12-11", "ep": 40, "norma": "LTCAT", "palavra": "LTCAT", "status": "pendente",
+    "data": "2026-12-11",
+    "ep": 40,
+    "norma": "LTCAT",
+    "palavra": "LTCAT",
+    "status": "pendente",
     "gancho": "*LTCAT*: o laudo que pesa na *aposentadoria* do seu funcionário.",
     "subgancho": "Ele é a base técnica do PPP.",
     "titulo_lista": "Entenda:",
@@ -205,10 +467,33 @@
     "alerta": "LTCAT *não é* PGR: cada documento tem sua finalidade.",
     "intro": "O LTCAT (Laudo Técnico das Condições Ambientais do Trabalho) é exigido pela Lei 8.213/91 (art. 58) e comprova a exposição a agentes nocivos para fins de aposentadoria especial.",
     "pergunta": "O LTCAT da sua empresa está alinhado com o PPP e o eSocial?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#LTCAT", "#PPP", "#AposentadoriaEspecial", "#eSocial", "#S2240", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#LTCAT",
+      "#PPP",
+      "#AposentadoriaEspecial",
+      "#eSocial",
+      "#S2240",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Tem um laudo que pesa na aposentadoria do seu funcionário: o LTCAT.",
+      "Ele avalia os agentes nocivos pra fins previdenciários.",
+      "É assinado por médico do trabalho ou engenheiro de segurança.",
+      "É a base do PPP e do evento S-2240 no eSocial.",
+      "E precisa ser atualizado quando o ambiente muda.",
+      "E atenção: LTCAT não é PGR. Cada um tem a sua função.",
+      "Comenta LTCAT que a gente confere o da sua empresa."
+    ]
   },
   {
-    "data": "2026-12-12", "ep": 41, "norma": "CLT · ART. 394-A", "palavra": "GESTANTE", "status": "pendente", "emoji": "🤰",
+    "data": "2026-12-12",
+    "ep": 41,
+    "norma": "CLT · ART. 394-A",
+    "palavra": "GESTANTE",
+    "status": "pendente",
+    "emoji": "🤰",
     "gancho": "Funcionária *grávida* em atividade *insalubre*? Atenção.",
     "subgancho": "A CLT e o STF já decidiram.",
     "titulo_lista": "O que a empresa deve fazer:",
@@ -221,10 +506,33 @@
     "alerta": "Sem função salubre disponível, a lei prevê *salário-maternidade* durante o afastamento.",
     "intro": "O artigo 394-A da CLT, após decisão do STF (ADI 5938), garante o afastamento da gestante e da lactante de atividades insalubres em qualquer grau, sem prejuízo da remuneração.",
     "pergunta": "Sua empresa tem um procedimento para quando uma funcionária comunica a gravidez?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#Gestante", "#Insalubridade", "#CLT", "#SaudeOcupacional", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#Gestante",
+      "#Insalubridade",
+      "#CLT",
+      "#SaudeOcupacional",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Funcionária grávida em atividade insalubre? Presta atenção.",
+      "Ela tem que ser afastada da insalubridade, em qualquer grau.",
+      "Vale também pra quem está amamentando.",
+      "Vai pra uma atividade salubre, sem perder salário.",
+      "E os riscos da função precisam ser revistos no PGR e no PCMSO.",
+      "Não tem função salubre? A lei prevê salário-maternidade no período.",
+      "Comenta GESTANTE e manda esse vídeo pro seu RH."
+    ]
   },
   {
-    "data": "2026-12-13", "ep": 42, "norma": "NR-7 · ANEXO II", "palavra": "AUDIOMETRIA", "status": "pendente", "emoji": "👂",
+    "data": "2026-12-13",
+    "ep": 42,
+    "norma": "NR-7 · ANEXO II",
+    "palavra": "AUDIOMETRIA",
+    "status": "pendente",
+    "emoji": "👂",
     "gancho": "Exposto a *ruído*? A *audiometria* tem calendário certo.",
     "subgancho": "Regra do Anexo II da NR-7.",
     "titulo_lista": "Quando fazer:",
@@ -237,10 +545,32 @@
     "alerta": "Antes do exame: *repouso auditivo* de no mínimo 14 horas.",
     "intro": "Para trabalhadores expostos a níveis de pressão sonora acima dos níveis de ação, o Anexo II da NR-7 define quando a audiometria deve ser realizada.",
     "pergunta": "A audiometria do 6º mês costuma ser esquecida. Na sua empresa ela está no controle?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR7", "#Audiometria", "#Ruido", "#ProtecaoAuditiva", "#PCMSO", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR7",
+      "#Audiometria",
+      "#Ruido",
+      "#ProtecaoAuditiva",
+      "#PCMSO",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Trabalha com barulho? A audiometria tem calendário certo.",
+      "Na admissão.",
+      "No sexto mês depois da admissão.",
+      "Depois, uma vez por ano.",
+      "E na demissão, conforme o PCMSO.",
+      "Antes do exame, 14 horas de repouso auditivo.",
+      "Comenta AUDIOMETRIA e salva pra não esquecer a do sexto mês."
+    ]
   },
   {
-    "data": "2026-12-14", "ep": 43, "norma": "NR-5 · CIPA+A", "palavra": "CIPA", "status": "pendente",
+    "data": "2026-12-14",
+    "ep": 43,
+    "norma": "NR-5 · CIPA+A",
+    "palavra": "CIPA",
+    "status": "pendente",
     "gancho": "A CIPA agora também cuida do *assédio*. Sua empresa já se *adaptou*?",
     "subgancho": "Lei 14.457/2022 e NR-5.",
     "titulo_lista": "O que é obrigatório:",
@@ -253,10 +583,32 @@
     "alerta": "A obrigação vale para as empresas que são *obrigadas a ter CIPA*.",
     "intro": "Desde a Lei 14.457/2022, a CIPA passou a se chamar Comissão Interna de Prevenção de Acidentes e de Assédio, e as empresas com CIPA devem adotar medidas de prevenção e combate ao assédio sexual e a outras formas de violência no trabalho.",
     "pergunta": "Sua empresa tem um canal de denúncia funcionando?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#CIPA", "#NR05", "#Assedio", "#Lei14457", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#CIPA",
+      "#NR05",
+      "#Assedio",
+      "#Lei14457",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "A CIPA agora também cuida de assédio. Sua empresa já se adaptou?",
+      "Precisa ter regras de conduta sobre assédio, divulgadas.",
+      "Um canal pra receber e apurar denúncias.",
+      "O tema dentro das atividades da CIPA.",
+      "E capacitação sobre o assunto a cada 12 meses.",
+      "Isso vale pra toda empresa que é obrigada a ter CIPA.",
+      "Comenta CIPA que a gente te ajuda a implantar."
+    ]
   },
   {
-    "data": "2026-12-15", "ep": 44, "norma": "NR-5", "palavra": "DESIGNADO", "status": "pendente",
+    "data": "2026-12-15",
+    "ep": 44,
+    "norma": "NR-5",
+    "palavra": "DESIGNADO",
+    "status": "pendente",
     "gancho": "Empresa *pequena* demais para CIPA? Mesmo assim precisa de um *designado*.",
     "subgancho": "Regra da NR-5.",
     "titulo_lista": "Como funciona:",
@@ -269,10 +621,33 @@
     "alerta": "Nomeação e treinamento devem ficar *registrados*.",
     "intro": "Quando o estabelecimento não se enquadra no Quadro I da NR-5 e não é atendido por SESMT, a organização deve nomear um representante entre seus empregados para auxiliar nas ações de prevenção.",
     "pergunta": "Sua empresa já nomeou o designado da NR-5?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR05", "#CIPA", "#Designado", "#SegurancaDoTrabalho", "#PequenasEmpresas", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR05",
+      "#CIPA",
+      "#Designado",
+      "#SegurancaDoTrabalho",
+      "#PequenasEmpresas",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Sua empresa é pequena demais pra ter CIPA? Mesmo assim, precisa de um designado.",
+      "Vale quando o estabelecimento não precisa de CIPA.",
+      "E não é atendido por SESMT.",
+      "A empresa nomeia um empregado pra apoiar a prevenção.",
+      "E esse designado recebe treinamento.",
+      "Nomeação e treinamento: tudo registrado.",
+      "Comenta DESIGNADO que a gente organiza pra você."
+    ]
   },
   {
-    "data": "2026-12-16", "ep": 45, "norma": "CLT · NR-36", "palavra": "FRIGORÍFICO", "status": "pendente", "emoji": "❄️",
+    "data": "2026-12-16",
+    "ep": 45,
+    "norma": "CLT · NR-36",
+    "palavra": "FRIGORÍFICO",
+    "status": "pendente",
+    "emoji": "❄️",
     "gancho": "Trabalho em *câmara fria* tem regra de *pausa*.",
     "subgancho": "CLT, art. 253, e NR-36.",
     "titulo_lista": "O que a lei prevê:",
@@ -285,10 +660,33 @@
     "alerta": "Tremores, dormência e confusão são sinais de frio intenso: *aja rápido*.",
     "intro": "Quem trabalha em câmaras frigoríficas ou movimenta mercadorias entre ambiente quente e frio tem direito a 20 minutos de repouso a cada 1h40 de trabalho contínuo (CLT, art. 253). Nos frigoríficos, a NR-36 traz regras adicionais.",
     "pergunta": "Sua empresa controla as pausas de quem trabalha no frio?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR36", "#Frigorifico", "#CamaraFria", "#SaudeOcupacional", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR36",
+      "#Frigorifico",
+      "#CamaraFria",
+      "#SaudeOcupacional",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Trabalha em câmara fria? Existe regra de pausa, e pouca gente sabe.",
+      "São 20 minutos de descanso a cada uma hora e quarenta de trabalho contínuo.",
+      "E essa pausa conta como tempo de trabalho.",
+      "Roupa térmica adequada ao frio.",
+      "E nos frigoríficos, a NR-36 ainda exige pausas psicofisiológicas.",
+      "Tremor, dormência e confusão são sinais de frio intenso. Aja rápido.",
+      "Comenta FRIGORÍFICO e compartilha com quem trabalha no frio."
+    ]
   },
   {
-    "data": "2026-12-17", "ep": 46, "norma": "NR-21", "palavra": "RAIOS", "status": "pendente", "emoji": "⛈️",
+    "data": "2026-12-17",
+    "ep": 46,
+    "norma": "NR-21",
+    "palavra": "RAIOS",
+    "status": "pendente",
+    "emoji": "⛈️",
     "gancho": "*Trovejou*? O trabalho a *céu aberto* para.",
     "subgancho": "Verão é temporada de raios no Paraná.",
     "titulo_lista": "Na tempestade:",
@@ -301,10 +699,32 @@
     "alerta": "Inclua tempestades e raios na *análise de risco* e no plano de emergência.",
     "intro": "O Brasil é um dos países com mais raios no mundo, e o verão concentra as tempestades. A NR-21 exige medidas de proteção contra intempéries para quem trabalha a céu aberto.",
     "pergunta": "Sua equipe sabe quando parar por causa do tempo?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#Raios", "#Tempestade", "#NR21", "#TrabalhoRural", "#PrevencaoDeAcidentes", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#Raios",
+      "#Tempestade",
+      "#NR21",
+      "#TrabalhoRural",
+      "#PrevencaoDeAcidentes",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Trovejou? Trabalho a céu aberto para. Agora.",
+      "Suspenda trabalho em altura, com eletricidade e no campo.",
+      "Se abrigue em prédio ou veículo fechado.",
+      "Nada de ficar debaixo de árvore isolada ou em máquina aberta.",
+      "E longe de cerca, torre e estrutura metálica.",
+      "Tempestade e raio têm que estar na análise de risco e no plano de emergência.",
+      "Comenta RAIOS e salva esse vídeo pro verão."
+    ]
   },
   {
-    "data": "2026-12-18", "ep": 47, "norma": "LISTA TIP", "palavra": "APRENDIZ", "status": "pendente",
+    "data": "2026-12-18",
+    "ep": 47,
+    "norma": "LISTA TIP",
+    "palavra": "APRENDIZ",
+    "status": "pendente",
     "gancho": "*Menor de 18* não pode fazer *qualquer* trabalho.",
     "subgancho": "Constituição, CLT e Decreto 6.481/2008.",
     "titulo_lista": "Proibido para menores de 18:",
@@ -317,10 +737,33 @@
     "alerta": "Antes de contratar o aprendiz, confira os riscos da função no *PGR*.",
     "intro": "A Constituição (art. 7º, XXXIII) proíbe trabalho noturno, perigoso ou insalubre para menores de 18 anos. O Decreto 6.481/2008 traz a Lista TIP, com as atividades vedadas.",
     "pergunta": "Sua empresa confere a Lista TIP antes de contratar um aprendiz?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#JovemAprendiz", "#TrabalhoInfantil", "#ListaTIP", "#SegurancaDoTrabalho", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#JovemAprendiz",
+      "#TrabalhoInfantil",
+      "#ListaTIP",
+      "#SegurancaDoTrabalho",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Menor de 18 anos não pode fazer qualquer trabalho.",
+      "Trabalho noturno: proibido.",
+      "Atividade insalubre ou perigosa: proibido.",
+      "Atividades da Lista TIP, as piores formas de trabalho infantil: proibido.",
+      "E manipular agrotóxico: proibido.",
+      "Antes de contratar o aprendiz, confira os riscos da função no PGR.",
+      "Comenta APRENDIZ que a gente te orienta."
+    ]
   },
   {
-    "data": "2026-12-19", "ep": 48, "norma": "CLT · ART. 168", "palavra": "TOXICOLÓGICO", "status": "pendente", "emoji": "🚚",
+    "data": "2026-12-19",
+    "ep": 48,
+    "norma": "CLT · ART. 168",
+    "palavra": "TOXICOLÓGICO",
+    "status": "pendente",
+    "emoji": "🚚",
     "gancho": "Motorista profissional: o exame *toxicológico* é *obrigatório*.",
     "subgancho": "CLT, art. 168, § 6º.",
     "titulo_lista": "Como funciona:",
@@ -333,10 +776,32 @@
     "alerta": "O exame toxicológico *não substitui* o ASO.",
     "intro": "A CLT exige exame toxicológico de motoristas profissionais antes da admissão e no desligamento, com janela de detecção mínima de 90 dias, assegurados a contraprova e o sigilo do resultado.",
     "pergunta": "Sua empresa tem motoristas profissionais? O toxicológico está em dia?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#ExameToxicologico", "#MotoristaProfissional", "#Transporte", "#MedicinaDoTrabalho", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#ExameToxicologico",
+      "#MotoristaProfissional",
+      "#Transporte",
+      "#MedicinaDoTrabalho",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Tem motorista profissional? O exame toxicológico é obrigatório.",
+      "Antes da admissão.",
+      "E no desligamento.",
+      "Com janela de detecção mínima de 90 dias.",
+      "Com direito a contraprova e sigilo do resultado.",
+      "E ele não substitui o ASO, tá? São coisas diferentes.",
+      "Comenta TOXICOLÓGICO e manda pro seu RH."
+    ]
   },
   {
-    "data": "2026-12-20", "ep": 49, "norma": "NR-1", "palavra": "INTEGRAÇÃO", "status": "pendente",
+    "data": "2026-12-20",
+    "ep": 49,
+    "norma": "NR-1",
+    "palavra": "INTEGRAÇÃO",
+    "status": "pendente",
     "gancho": "Funcionário *novo*: no 1º dia ele já conhece os *riscos*?",
     "subgancho": "Informação e capacitação estão na NR-1.",
     "titulo_lista": "Integração bem feita:",
@@ -349,10 +814,32 @@
     "alerta": "Tudo registrado: conteúdo, carga horária, instrutor e *assinatura*.",
     "intro": "A NR-1 exige que a empresa informe os trabalhadores sobre os riscos ocupacionais e as medidas de prevenção, e promova as capacitações previstas nas NRs, com registro.",
     "pergunta": "Como é a integração de novos funcionários na sua empresa?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR01", "#Integracao", "#Treinamento", "#SegurancaDoTrabalho", "#RH", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR01",
+      "#Integracao",
+      "#Treinamento",
+      "#SegurancaDoTrabalho",
+      "#RH",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Funcionário novo. Primeiro dia. Ele já conhece os riscos?",
+      "Mostre os riscos da função e as medidas de prevenção.",
+      "Ensine o uso correto dos EPIs.",
+      "Explique o que fazer numa emergência.",
+      "E faça os treinamentos obrigatórios da função.",
+      "E registre tudo: conteúdo, carga horária, instrutor e assinatura.",
+      "Comenta INTEGRAÇÃO que a gente monta a da sua empresa."
+    ]
   },
   {
-    "data": "2026-12-21", "ep": 50, "norma": "RECICLAGEM", "palavra": "TREINAMENTO", "status": "pendente",
+    "data": "2026-12-21",
+    "ep": 50,
+    "norma": "RECICLAGEM",
+    "palavra": "TREINAMENTO",
+    "status": "pendente",
     "gancho": "Seus *treinamentos* vencem em *2027*? Confira agora.",
     "subgancho": "Alguns têm reciclagem obrigatória.",
     "titulo_lista": "Exemplos de periodicidade:",
@@ -365,10 +852,33 @@
     "alerta": "Treinamento vencido = trabalhador *não autorizado* para a atividade.",
     "intro": "Vários treinamentos das NRs exigem reciclagem periódica. Montar o calendário de 2027 agora evita trabalhador sem autorização e paradas na operação.",
     "pergunta": "Sua empresa tem controle de vencimento dos treinamentos?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#Treinamentos", "#NR35", "#NR10", "#NR33", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#Treinamentos",
+      "#NR35",
+      "#NR10",
+      "#NR33",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Seus treinamentos vencem em 2027? Confere agora.",
+      "NR-35, trabalho em altura: a cada 2 anos.",
+      "NR-10, eletricidade: a cada 2 anos.",
+      "NR-33, espaço confinado: todo ano.",
+      "E também quando muda o procedimento ou depois de afastamento longo.",
+      "Treinamento vencido é trabalhador não autorizado.",
+      "Comenta TREINAMENTO que a gente monta seu calendário."
+    ]
   },
   {
-    "data": "2026-12-22", "ep": 51, "norma": "NR-12 · NR-10", "palavra": "BLOQUEIO", "status": "pendente", "emoji": "🔒",
+    "data": "2026-12-22",
+    "ep": 51,
+    "norma": "NR-12 · NR-10",
+    "palavra": "BLOQUEIO",
+    "status": "pendente",
+    "emoji": "🔒",
     "gancho": "Férias coletivas: hora da *manutenção*. E do *bloqueio*.",
     "subgancho": "Máquina parada ainda pode machucar.",
     "titulo_lista": "Antes de mexer na máquina:",
@@ -381,10 +891,33 @@
     "alerta": "Energia elétrica, pneumática, hidráulica e mola acumulada: *todas contam*.",
     "intro": "A NR-12 exige que a manutenção seja feita com a máquina parada e com medidas que impeçam o religamento acidental, como o bloqueio e a etiquetagem. Nos serviços com eletricidade, a NR-10 define a desenergização.",
     "pergunta": "Sua empresa usa cadeado e etiqueta nas manutenções?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR12", "#Bloqueio", "#LOTO", "#Manutencao", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR12",
+      "#Bloqueio",
+      "#LOTO",
+      "#Manutencao",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Férias coletivas é hora da manutenção. E do bloqueio.",
+      "Desligue e isole todas as fontes de energia.",
+      "Bloqueie com cadeado e etiqueta.",
+      "Teste e confirme que não tem energia.",
+      "E só quem colocou o cadeado tira o bloqueio.",
+      "Elétrica, pneumática, hidráulica e mola: toda energia conta.",
+      "Comenta BLOQUEIO e compartilha com a manutenção."
+    ]
   },
   {
-    "data": "2026-12-23", "ep": 52, "norma": "NR-20 · NR-31", "palavra": "COMBUSTÍVEL", "status": "pendente", "emoji": "⛽",
+    "data": "2026-12-23",
+    "ep": 52,
+    "norma": "NR-20 · NR-31",
+    "palavra": "COMBUSTÍVEL",
+    "status": "pendente",
+    "emoji": "⛽",
     "gancho": "Tanque de *diesel* na fazenda é instalação com *inflamável*.",
     "subgancho": "Armazenar e abastecer exige prevenção.",
     "titulo_lista": "Cuidados essenciais:",
@@ -397,10 +930,33 @@
     "alerta": "Quem opera e abastece deve ser orientado e capacitado, conforme a *NR-20*, quando aplicável.",
     "intro": "Muitas propriedades rurais têm tanque de óleo diesel para abastecer máquinas. Armazenar e manusear combustível exige medidas de prevenção contra incêndio, vazamento e explosão.",
     "pergunta": "Como é o local de abastecimento na sua propriedade?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR20", "#NR31", "#Combustivel", "#TrabalhoRural", "#PrevencaoDeIncendios", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR20",
+      "#NR31",
+      "#Combustivel",
+      "#TrabalhoRural",
+      "#PrevencaoDeIncendios",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Tanque de diesel na fazenda é instalação com inflamável. Trate como tal.",
+      "Proibido fumar e fazer fogo perto do tanque.",
+      "Bacia de contenção e local sinalizado.",
+      "Extintor adequado por perto.",
+      "E abastecimento com motor desligado.",
+      "Quem opera e abastece precisa de orientação e capacitação, conforme a NR-20, quando aplicável.",
+      "Comenta COMBUSTÍVEL e marca quem cuida do abastecimento."
+    ]
   },
   {
-    "data": "2026-12-24", "ep": 53, "norma": "FIM DE ANO", "palavra": "PREVENÇÃO", "status": "pendente", "emoji": "🥂",
+    "data": "2026-12-24",
+    "ep": 53,
+    "norma": "FIM DE ANO",
+    "palavra": "PREVENÇÃO",
+    "status": "pendente",
+    "emoji": "🥂",
     "gancho": "Confraternização *hoje*, máquina *amanhã*? Cuidado.",
     "subgancho": "Álcool e trabalho de risco não combinam.",
     "titulo_lista": "Combine com a equipe:",
@@ -413,12 +969,35 @@
     "alerta": "Prevenção é responsabilidade de *todos*: empresa e trabalhador.",
     "intro": "Nas festas de fim de ano, aumentam os acidentes ligados ao consumo de álcool. Trabalhar sob efeito de álcool em atividades de risco coloca em perigo o trabalhador e toda a equipe.",
     "pergunta": "Sua empresa tem uma regra clara sobre álcool e trabalho?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#FimDeAno", "#AlcoolNoTrabalho", "#PrevencaoDeAcidentes", "#SegurancaDoTrabalho", "#SST", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#FimDeAno",
+      "#AlcoolNoTrabalho",
+      "#PrevencaoDeAcidentes",
+      "#SegurancaDoTrabalho",
+      "#SST",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Confraternização hoje e máquina amanhã? Cuidado.",
+      "Bebeu, não dirige e não opera máquina.",
+      "Ninguém sobe em altura sob efeito de álcool.",
+      "O gestor pode e deve impedir quem não está apto.",
+      "E na volta das festas, atenção redobrada.",
+      "Prevenção é responsabilidade de todo mundo: empresa e trabalhador.",
+      "Comenta PREVENÇÃO e compartilha com a sua equipe."
+    ]
   },
   {
-    "data": "2026-12-25", "ep": 54, "norma": "FELIZ NATAL", "palavra": "NATAL", "status": "pendente", "emoji": "🎄",
+    "data": "2026-12-25",
+    "ep": 54,
+    "norma": "FELIZ NATAL",
+    "palavra": "NATAL",
+    "status": "pendente",
+    "emoji": "🎄",
     "gancho": "O melhor *presente* de Natal: todo mundo *voltar para casa*.",
-    "subgancho": "Feliz Natal da equipe NOVATERRA.",
+    "subgancho": "Feliz Natal da equipe NovaTerra.",
     "titulo_lista": "Neste Natal, desejamos:",
     "itens": [
       "Trabalho com *segurança*",
@@ -426,14 +1005,41 @@
       "Famílias completas à mesa",
       "Um 2027 *sem acidentes*"
     ],
-    "alerta": "Obrigado por confiar a saúde e a segurança da sua equipe à *NOVATERRA*.",
-    "cta": {"linha1": "Compartilhe com", "destaque": "SUA EQUIPE", "linha2": "e espalhe prevenção", "legenda": "Compartilhe com sua equipe e espalhe prevenção. Fale com a gente no WhatsApp: (43) 99987-6962"},
+    "alerta": "Obrigado por confiar a saúde e a segurança da sua equipe à *NovaTerra*.",
+    "cta": {
+      "linha1": "Compartilhe com",
+      "destaque": "SUA EQUIPE",
+      "linha2": "e espalhe prevenção",
+      "legenda": "Compartilhe com sua equipe e espalhe prevenção. Fale com a gente no WhatsApp: (43) 99987-6962"
+    },
     "intro": "Que neste Natal cada trabalhador esteja com quem ama. Esse é o propósito do nosso trabalho todos os dias.",
     "pergunta": "Marque alguém da sua equipe que merece este recado!",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#FelizNatal", "#Natal2026", "#SegurancaDoTrabalho", "#SaudeOcupacional", "#SST", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#FelizNatal",
+      "#Natal2026",
+      "#SegurancaDoTrabalho",
+      "#SaudeOcupacional",
+      "#SST",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "O melhor presente de Natal é todo mundo voltar pra casa.",
+      "Trabalho com segurança.",
+      "Saúde pra cada trabalhador.",
+      "Família completa na mesa.",
+      "E um 2027 sem acidentes.",
+      "Obrigado por confiar a saúde e a segurança da sua equipe à NovaTerra.",
+      "Compartilha com a sua equipe. Feliz Natal!"
+    ]
   },
   {
-    "data": "2026-12-26", "ep": 55, "norma": "NR-13", "palavra": "CALDEIRA", "status": "pendente",
+    "data": "2026-12-26",
+    "ep": 55,
+    "norma": "NR-13",
+    "palavra": "CALDEIRA",
+    "status": "pendente",
     "gancho": "*Caldeira* e vaso de pressão: um descuido pode virar *explosão*.",
     "subgancho": "A NR-13 define as regras.",
     "titulo_lista": "Exigências principais:",
@@ -446,10 +1052,33 @@
     "alerta": "A inspeção deve ser feita por *Profissional Legalmente Habilitado* (PLH).",
     "intro": "Caldeiras, vasos de pressão e tubulações operam com grande energia armazenada. A NR-13 estabelece requisitos de instalação, operação, manutenção e inspeção para evitar acidentes graves.",
     "pergunta": "Sua empresa tem caldeira, autoclave ou compressor com reservatório? A inspeção está em dia?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#NR13", "#Caldeiras", "#VasosDePressao", "#SegurancaIndustrial", "#SegurancaDoTrabalho", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#NR13",
+      "#Caldeiras",
+      "#VasosDePressao",
+      "#SegurancaIndustrial",
+      "#SegurancaDoTrabalho",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Caldeira e vaso de pressão: um descuido pode virar explosão.",
+      "Inspeção de segurança periódica.",
+      "Prontuário e registro de segurança em dia.",
+      "Operador com treinamento específico.",
+      "E válvulas e instrumentos de segurança funcionando.",
+      "A inspeção é feita por profissional legalmente habilitado.",
+      "Comenta CALDEIRA que a gente te orienta."
+    ]
   },
   {
-    "data": "2026-12-27", "ep": 56, "norma": "NR-33 · NR-31", "palavra": "SILO", "status": "pendente", "emoji": "🌾",
+    "data": "2026-12-27",
+    "ep": 56,
+    "norma": "NR-33 · NR-31",
+    "palavra": "SILO",
+    "status": "pendente",
+    "emoji": "🌾",
     "gancho": "Entrar em *silo* sem procedimento pode ser *fatal*.",
     "subgancho": "O soterramento por grãos acontece em segundos.",
     "titulo_lista": "Regras que salvam vidas:",
@@ -462,10 +1091,32 @@
     "alerta": "*Nunca* entre para desmanchar grão empedrado sem todos esses controles.",
     "intro": "Silos e armazéns podem ser espaços confinados, com risco de soterramento por grãos, falta de oxigênio e gases. A NR-33 e a NR-31 trazem regras para a entrada segura.",
     "pergunta": "Sua propriedade ou cooperativa tem procedimento para entrada em silos?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#Silos", "#NR33", "#NR31", "#EspacoConfinado", "#Agro", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#Silos",
+      "#NR33",
+      "#NR31",
+      "#EspacoConfinado",
+      "#Agro",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Entrar em silo sem procedimento pode ser fatal. O soterramento acontece em segundos.",
+      "Entrada só com Permissão de Entrada e Trabalho, a PET.",
+      "Descarga e transportador desligados e bloqueados.",
+      "Cinto com linha de vida e vigia do lado de fora.",
+      "E avaliação da atmosfera antes de entrar.",
+      "Nunca entre pra desmanchar grão empedrado sem tudo isso.",
+      "Comenta SILO e compartilha com quem trabalha em armazém."
+    ]
   },
   {
-    "data": "2026-12-28", "ep": 57, "norma": "NR-1", "palavra": "PGR", "status": "pendente",
+    "data": "2026-12-28",
+    "ep": 57,
+    "norma": "NR-1",
+    "palavra": "PGR",
+    "status": "pendente",
     "gancho": "Seu *PGR* foi feito há mais de *2 anos*? Está na hora.",
     "subgancho": "Prazo de revisão da NR-1.",
     "titulo_lista": "Revise o PGR:",
@@ -478,10 +1129,32 @@
     "alerta": "Com sistema de gestão em SST *certificado*, o prazo pode ser de 3 anos.",
     "intro": "A NR-1 determina que a avaliação de riscos do PGR seja revista a cada dois anos ou sempre que houver mudanças, acidentes, doenças relacionadas ao trabalho ou falhas nas medidas de prevenção.",
     "pergunta": "Quando foi a última revisão do PGR da sua empresa?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#PGR", "#NR01", "#GestaoDeRiscos", "#SegurancaDoTrabalho", "#SST", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#PGR",
+      "#NR01",
+      "#GestaoDeRiscos",
+      "#SegurancaDoTrabalho",
+      "#SST",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Seu PGR foi feito há mais de 2 anos? Tá na hora de revisar.",
+      "A revisão é, no máximo, a cada 2 anos.",
+      "E antes, se mudar processo, máquina ou layout.",
+      "Depois de acidente ou doença relacionada ao trabalho.",
+      "Ou quando a medida de prevenção não funcionar.",
+      "Com sistema de gestão certificado, esse prazo pode ir a 3 anos.",
+      "Comenta PGR que a gente revisa o seu."
+    ]
   },
   {
-    "data": "2026-12-29", "ep": 58, "norma": "NR-7", "palavra": "RELATÓRIO", "status": "pendente",
+    "data": "2026-12-29",
+    "ep": 58,
+    "norma": "NR-7",
+    "palavra": "RELATÓRIO",
+    "status": "pendente",
     "gancho": "Fim de ano é hora do *relatório analítico* do *PCMSO*.",
     "subgancho": "Exigência anual da NR-7.",
     "titulo_lista": "O relatório traz:",
@@ -494,10 +1167,33 @@
     "alerta": "É do relatório que saem as *prioridades de saúde* para 2027.",
     "intro": "A NR-7 exige que o médico responsável pelo PCMSO elabore, anualmente, o relatório analítico do programa e o discuta com os responsáveis pelo PGR e com a CIPA, quando existente.",
     "pergunta": "Você já recebeu e discutiu o relatório analítico da sua empresa?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#PCMSO", "#NR7", "#RelatorioAnalitico", "#MedicinaDoTrabalho", "#SaudeOcupacional", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#PCMSO",
+      "#NR7",
+      "#RelatorioAnalitico",
+      "#MedicinaDoTrabalho",
+      "#SaudeOcupacional",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Fim de ano é hora do relatório analítico do PCMSO. Você já recebeu o seu?",
+      "Ele traz o número de exames clínicos e complementares.",
+      "Os resultados alterados por setor ou função.",
+      "A comparação com o relatório anterior.",
+      "E deve ser discutido com os responsáveis pelo PGR e com a CIPA.",
+      "É dele que saem as prioridades de saúde pra 2027.",
+      "Comenta RELATÓRIO e marca seu RH."
+    ]
   },
   {
-    "data": "2026-12-30", "ep": 59, "norma": "CHECKLIST 2027", "palavra": "CHECKLIST", "status": "pendente", "emoji": "📋",
+    "data": "2026-12-30",
+    "ep": 59,
+    "norma": "CHECKLIST 2027",
+    "palavra": "CHECKLIST",
+    "status": "pendente",
+    "emoji": "📋",
     "gancho": "*Checklist* de SST para começar *2027* em dia.",
     "subgancho": "Salve este vídeo.",
     "titulo_lista": "Confira:",
@@ -510,11 +1206,34 @@
     "alerta": "Faltou algum item? Comece janeiro *corrigindo*.",
     "intro": "Começar o ano com a documentação de SST em dia evita multas, inconsistências no eSocial e, principalmente, acidentes.",
     "pergunta": "Quantos itens desta lista sua empresa já cumpre?",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#SST", "#Checklist", "#eSocial", "#PGR", "#PCMSO", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#SST",
+      "#Checklist",
+      "#eSocial",
+      "#PGR",
+      "#PCMSO",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Checklist rápido pra começar 2027 com a SST em dia. Salva esse vídeo.",
+      "PGR ou PGRTR revisado.",
+      "PCMSO e ASOs em dia.",
+      "Treinamentos com reciclagem programada.",
+      "E S-2220 e S-2240 enviados ao eSocial.",
+      "Faltou algum? Comece janeiro corrigindo.",
+      "Comenta CHECKLIST e me fala quantos você já cumpre."
+    ]
   },
   {
-    "data": "2026-12-31", "ep": 60, "norma": "FELIZ 2027", "palavra": "2027", "status": "pendente", "emoji": "🎆",
-    "gancho": "Foram *60 episódios* de prevenção no *NOVATERRA Orienta*.",
+    "data": "2026-12-31",
+    "ep": 60,
+    "norma": "FELIZ 2027",
+    "palavra": "2027",
+    "status": "pendente",
+    "emoji": "🎆",
+    "gancho": "Foram *60 episódios* de prevenção no *NovaTerra Orienta*.",
     "subgancho": "Obrigado por acompanhar a gente em 2026.",
     "titulo_lista": "Em 2027, vamos juntos:",
     "itens": [
@@ -524,9 +1243,32 @@
       "Levar SST para o *campo* e para a *cidade*"
     ],
     "alerta": "Feliz 2027! Que seja um ano *sem acidentes*.",
-    "cta": {"linha1": "Conte com a", "destaque": "NOVATERRA", "linha2": "em 2027", "legenda": "Conte com a NOVATERRA em 2027. WhatsApp: (43) 99987-6962"},
-    "intro": "Neste ano, o NOVATERRA Orienta levou informação de saúde e segurança do trabalho para empresários, RHs, produtores rurais e trabalhadores. Obrigado por estar com a gente.",
+    "cta": {
+      "linha1": "Conte com a",
+      "destaque": "NovaTerra",
+      "linha2": "em 2027",
+      "legenda": "Conte com a NovaTerra em 2027. WhatsApp: (43) 99987-6962"
+    },
+    "intro": "Neste ano, o NovaTerra Orienta levou informação de saúde e segurança do trabalho para empresários, RHs, produtores rurais e trabalhadores. Obrigado por estar com a gente.",
     "pergunta": "Qual tema você quer ver em 2027? Comente aqui!",
-    "hashtags": ["#NovaTerraOrienta", "#NovaTerra", "#Feliz2027", "#AnoNovo", "#SegurancaDoTrabalho", "#SaudeOcupacional", "#SST", "#Rolandia"]
+    "hashtags": [
+      "#NovaTerraOrienta",
+      "#NovaTerra",
+      "#Feliz2027",
+      "#AnoNovo",
+      "#SegurancaDoTrabalho",
+      "#SaudeOcupacional",
+      "#SST",
+      "#Rolandia"
+    ],
+    "roteiro": [
+      "Foram 60 episódios do NovaTerra Orienta. E 2027 vai ser maior.",
+      "Prevenir antes de corrigir.",
+      "Cuidar da saúde de quem trabalha.",
+      "Manter sua empresa em dia com as NRs.",
+      "E levar segurança pro campo e pra cidade.",
+      "Feliz 2027! Que seja um ano sem acidentes.",
+      "Comenta qual tema você quer ver no ano que vem!"
+    ]
   }
 ]

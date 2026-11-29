@@ -29,13 +29,15 @@ MX = 90
 LARG = W - 2 * MX
 ZONA_TOPO, ZONA_FIM = 330, 1470  # área livre da interface do Instagram
 
+# Identidade visual NovaTerra (amostrada do banner oficial em marca/)
 COR = {
-    "fundo1": (3, 36, 24), "fundo2": (9, 82, 52), "verde": (12, 106, 66),
-    "claro": (141, 198, 63), "amarelo": (255, 201, 40), "branco": (255, 255, 255),
-    "escuro": (14, 34, 26), "cinza": (214, 228, 220),
+    "fundo1": (2, 40, 50), "fundo2": (0, 22, 30), "verde": (9, 143, 133),   # verde = teal "Terra"
+    "claro": (4, 161, 145), "amarelo": (240, 167, 51), "branco": (251, 251, 251),  # amarelo = sol
+    "escuro": (1, 38, 48), "cinza": (251, 229, 191), "campo": (1, 84, 95),        # cinza = creme do sol
 }
 WHATSAPP = "(43) 99987-6962"
 SLOGAN = "Cuidando de pessoas. Protegendo futuros."
+MARCA = "NovaTerra"
 
 
 # ---------------------------------------------------------------- utilidades
@@ -154,26 +156,33 @@ def ajustar(txt, peso, tam, larg, cor, cor_hl=None, max_linhas=4, minimo=40, **k
 
 
 # -------------------------------------------------------------- componentes
-def folha(tam=44):
-    img = Image.new("RGBA", (tam * 4, tam * 4), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    s = tam * 4
-    d.ellipse((s * 0.30, s * 0.05, s * 0.70, s * 0.95), fill=COR["claro"])
-    d.line([(s * 0.5, s * 0.12), (s * 0.5, s * 0.98)], fill=COR["fundo1"], width=max(3, tam // 5))
-    img = img.rotate(-38, resample=Image.BICUBIC, expand=False)
-    return img.resize((tam, tam), Image.LANCZOS)
+_EMBLEMA = None
+
+
+def emblema(tam):
+    global _EMBLEMA
+    if _EMBLEMA is None:
+        _EMBLEMA = Image.open(BASE / "marca" / "logo_emblema.png").convert("RGBA")
+    return _EMBLEMA.resize((tam, tam), Image.LANCZOS)
+
+
+def logotipo(tam):
+    """'Nova' branco + 'Terra' teal, como no logotipo."""
+    img, _ = texto_rico("Nova*Terra*", "Bold", tam, LARG, COR["branco"], COR["verde"], alinhar="center")
+    return img
 
 
 def cabecalho(ep):
     img = Image.new("RGBA", (LARG, 70), (0, 0, 0, 0))
-    lf = folha(52)
-    img.alpha_composite(lf, (0, 6))
+    img.alpha_composite(emblema(60), (0, 5))
     d = ImageDraw.Draw(img)
-    f = fonte("ExtraBold", 34)
-    d.text((66, 14), "NOVATERRA", font=f, fill=COR["branco"])
-    x = 66 + f.getlength("NOVATERRA ")
-    f2 = fonte("SemiBold", 34)
-    d.text((x, 14), "Orienta", font=f2, fill=COR["claro"])
+    f = fonte("Bold", 36)
+    x = 74
+    d.text((x, 13), "Nova", font=f, fill=COR["branco"])
+    x += f.getlength("Nova")
+    d.text((x, 13), "Terra", font=f, fill=COR["claro"])
+    x += f.getlength("Terra ")
+    d.text((x, 13), "Orienta", font=fonte("SemiBold", 36), fill=COR["amarelo"])
     rot = f"EP. {ep}"
     f3 = fonte("ExtraBold", 30)
     wl = f3.getlength(rot) + 40
@@ -187,8 +196,18 @@ def selo(texto):
     w = int(f.getlength(texto) + 64)
     img = Image.new("RGBA", (w, 84), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle((0, 0, w - 1, 83), radius=42, fill=COR["claro"])
-    d.text((32, 15), texto, font=f, fill=COR["escuro"])
+    d.rounded_rectangle((0, 0, w - 1, 83), radius=42, fill=COR["verde"])
+    d.text((32, 15), texto, font=f, fill=COR["branco"])
+    return img
+
+
+def divisor(larg=330):
+    """Traço triplo teal-sol-teal, como abaixo do slogan no banner."""
+    img = Image.new("RGBA", (larg, 6), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    seg = larg / 3
+    for i, c in enumerate((COR["verde"], COR["amarelo"], COR["verde"])):
+        d.rounded_rectangle((i * seg + 8, 0, (i + 1) * seg - 8, 5), radius=2, fill=c)
     return img
 
 
@@ -208,6 +227,7 @@ def icone_alerta(tam=110):
     d.rounded_rectangle((0, 0, tam - 1, tam - 1), radius=tam // 4, fill=COR["escuro"])
     m = tam * 0.18
     d.polygon([(tam / 2, m), (tam - m, tam - m * 1.05), (m, tam - m * 1.05)], fill=COR["amarelo"])
+    # (ponto de exclamação desenhado abaixo em cor escura)
     d.rounded_rectangle((tam / 2 - 5, tam * 0.40, tam / 2 + 5, tam * 0.66), radius=4, fill=COR["escuro"])
     d.ellipse((tam / 2 - 6, tam * 0.70, tam / 2 + 6, tam * 0.80), fill=COR["escuro"])
     return img
@@ -229,7 +249,7 @@ def card_alerta(txt):
     pad = 48
     ic = icone_alerta(110)
     tit = fonte("ExtraBold", 44)
-    timg, _ = texto_rico(txt, "ExtraBold", 54, LARG - 2 * pad, COR["escuro"], COR["verde"], 1.18)
+    timg, _ = texto_rico(txt, "ExtraBold", 54, LARG - 2 * pad, COR["escuro"], COR["campo"], 1.18)
     h = pad + 110 + 30 + timg.height + pad
     card = Image.new("RGBA", (LARG, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
@@ -253,21 +273,61 @@ def pilula(txt, tam=42, fundo=None, cor=None):
 
 
 # -------------------------------------------------------------- fundo
+def _bezier(p0, p1, p2, p3, n=200):
+    t = np.linspace(0, 1, n)[:, None]
+    p0, p1, p2, p3 = (np.array(p, float) for p in (p0, p1, p2, p3))
+    return ((1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t ** 2 * p2 + t ** 3 * p3)
+
+
 def fundo_base():
+    """Azul-petróleo do banner, brilho central, curvas finas e onda teal no rodapé."""
     y = np.linspace(0, 1, H)[:, None]
     x = np.linspace(0, 1, W)[None, :]
-    g = np.clip(0.75 * y + 0.25 * x, 0, 1)[..., None]
+    g = np.clip(y, 0, 1)[..., None]
     c1, c2 = np.array(COR["fundo1"]), np.array(COR["fundo2"])
     rgb = c1 * (1 - g) + c2 * g
-    # vinheta em cima e embaixo para leitura do cabeçalho
-    vin = 1 - 0.35 * (np.exp(-((y - 0) / 0.12) ** 2) + np.exp(-((y - 1) / 0.12) ** 2))
-    rgb = rgb * vin[..., None] if vin.ndim == 2 else rgb * vin
-    img = Image.fromarray(rgb.astype(np.uint8), "RGB").convert("RGBA")
-    d = ImageDraw.Draw(img)
-    for k in range(-H, W + H, 64):  # linhas diagonais sutis
-        d.line([(k, 0), (k + H * 0.58, H)], fill=(255, 255, 255, 255), width=1)
-    lin = Image.fromarray(rgb.astype(np.uint8), "RGB").convert("RGBA")
-    return Image.blend(lin, img, 0.05)
+    brilho = np.exp(-(((x - 0.5) / 0.55) ** 2 + ((y - 0.42) / 0.38) ** 2))[..., None]
+    rgb = rgb + brilho * np.array([6, 30, 34])
+    img = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+
+    # curvas finas (teal e dourado), desenhadas em 2x para suavizar
+    S = 2
+    cv = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(cv)
+    curvas = [
+        ((-80, 520), (260, 300), (520, 120), (900, -40), COR["amarelo"], 120),
+        ((-80, 600), (300, 380), (600, 160), (1000, -20), COR["verde"], 110),
+        ((-80, 700), (240, 520), (460, 260), (760, -60), COR["claro"], 70),
+        ((1160, 980), (900, 760), (1000, 420), (1160, 180), COR["verde"], 80),
+        ((1160, 1100), (860, 900), (960, 520), (1160, 300), COR["amarelo"], 60),
+    ]
+    for p0, p1, p2, p3, cor, a in curvas:
+        pts = [tuple(v * S) for v in _bezier(p0, p1, p2, p3)]
+        d.line(pts, fill=cor + (a,), width=2 * S, joint="curve")
+
+    # onda teal no rodapé (como no banner), com filete dourado
+    xs = np.linspace(0, W, 120)
+    crista = 1740 + 70 * np.sin(xs / W * np.pi * 1.2 + 0.4) - 60 * (xs / W)
+    poly = [(0, H)] + [(float(a) * S, float(b) * S) for a, b in zip(xs, crista)] + [(W * S, H * S)]
+    poly[0] = (0, H * S)
+    onda = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    ImageDraw.Draw(onda).polygon(poly, fill=COR["campo"] + (235,))
+    cv.alpha_composite(onda)
+    d.line([(float(a) * S, float(b) * S) for a, b in zip(xs, crista)], fill=COR["verde"] + (255,), width=5 * S)
+    d.line([(float(a) * S, float(b - 14) * S) for a, b in zip(xs, crista)], fill=COR["amarelo"] + (110,), width=2 * S)
+    cv = cv.resize((W, H), Image.LANCZOS)
+    # curvas mais apagadas atrás do cabeçalho
+    yy = np.arange(H)[:, None]
+    fator = np.where((yy > 130) & (yy < 330), 0.2, 1.0) * np.ones((1, W))
+    a = np.asarray(cv.getchannel("A")).astype(float) * fator
+    a[1600:] = np.asarray(cv.getchannel("A")).astype(float)[1600:]
+    cv.putalpha(Image.fromarray(a.astype(np.uint8), "L"))
+    img.alpha_composite(cv)
+
+    # emblema grande e apagado no canto inferior direito
+    em = com_alpha(emblema(620), 0.05)
+    colar(img, em, W - 400, 1180)
+    return img
 
 
 def bolha(r, cor, alfa):
@@ -357,19 +417,19 @@ def montar(e):
     ik, _ = texto_rico(kw, "ExtraBold", tam, LARG, COR["amarelo"], alinhar="center")
     ik, mk = sombra(ik, 16, 8, 150)
     i2, _ = texto_rico(l2, "SemiBold", 58, LARG, COR["branco"], alinhar="center")
-    pz = pilula(f"WhatsApp {WHATSAPP}", 42)
-    marca, _ = texto_rico("NOVATERRA", "ExtraBold", 66, LARG, COR["branco"], alinhar="center")
-    slog, _ = texto_rico(SLOGAN, "Medium", 34, LARG, COR["cinza"], alinhar="center")
-    local, _ = texto_rico("Medicina e Segurança do Trabalho · Rolândia-PR", "Medium", 30, LARG, COR["claro"],
-                          alinhar="center")
-    blocos = [(i1, 0), (ik, -mk), (i2, 0), (pz, 0), (marca, 0), (slog, 0), (local, 0)]
-    gaps = [10, 10, 60, 90, 6, 10]
-    alt = i1.height + (ik.height - 2 * mk) + i2.height + pz.height + marca.height + slog.height + local.height + sum(gaps)
-    y = ZONA_TOPO + (ZONA_FIM - ZONA_TOPO - alt) / 2 - 20
-    tins = [T3 + 0.1, T3 + 0.35, T3 + 0.6, T3 + 1.2, T3 + 1.8, T3 + 2.0, T3 + 2.2]
+    pz = pilula(f"WhatsApp {WHATSAPP}", 42, fundo=COR["verde"], cor=COR["branco"])
+    em = emblema(190)
+    marca = logotipo(78)
+    slog, _ = texto_rico(SLOGAN, "Medium", 36, LARG, COR["branco"], alinhar="center")
+    dv = divisor(330)
+    blocos = [(i1, 0), (ik, -mk), (i2, 0), (pz, 0), (em, 0), (marca, 0), (slog, 0), (dv, 0)]
+    gaps = [6, 6, 44, 70, 18, 8, 22]
+    alt = sum(b.height + 2 * m for b, m in blocos) + sum(gaps)
+    y = ZONA_TOPO + (ZONA_FIM - ZONA_TOPO - alt) / 2 - 30
+    tins = [T3 + 0.1, T3 + 0.35, T3 + 0.6, T3 + 1.1, T3 + 1.6, T3 + 1.85, T3 + 2.05, T3 + 2.25]
     for k, (img, m) in enumerate(blocos):
         x = (W - img.width) / 2
-        els.append(Elem(img, x, y + m, tins[k], T4 + 1, "pop" if k == 1 else "sobe"))
+        els.append(Elem(img, x, y + m, tins[k], T4 + 1, "pop" if k in (1, 4) else "sobe"))
         y += img.height + 2 * m + (gaps[k] if k < len(gaps) else 0)
 
     return els, T4, [T1, T2, T3]
@@ -379,9 +439,9 @@ def renderizar(e, saida, previa=False):
     els, dur, trocas = montar(e)
     base = fundo_base()
     bolhas = [
-        (bolha(420, COR["claro"], 38), 620, 260, 0.21, 0.0),
-        (bolha(360, COR["amarelo"], 20), -160, 1180, 0.17, 2.0),
-        (bolha(520, COR["claro"], 26), 380, 1500, 0.13, 4.0),
+        (bolha(420, COR["claro"], 30), 620, 260, 0.21, 0.0),
+        (bolha(360, COR["amarelo"], 22), -160, 1080, 0.17, 2.0),
+        (bolha(480, COR["verde"], 22), 420, 1200, 0.13, 4.0),
     ]
     cab = cabecalho(e["ep"])
 
@@ -424,15 +484,18 @@ def renderizar(e, saida, previa=False):
 
 # -------------------------------------------------------------- legenda
 def legenda(e):
-    gancho = e["gancho"].replace("*", "").upper()
-    partes = [f"{e.get('emoji', '🚨')} {gancho}", e["intro"],
-              "\n".join(f"✅ {i}" for i in e["itens"]), f"⚠️ {e['alerta']}"]
+    def limpo(s):
+        return s.replace("*", "")
+
+    gancho = limpo(e["gancho"]).upper()
+    partes = [f"{e.get('emoji', '🚨')} {gancho}", limpo(e["intro"]),
+              "\n".join(f"✅ {limpo(i)}" for i in e["itens"]), f"⚠️ {limpo(e['alerta'])}"]
     if e.get("cta", {}).get("legenda"):
         partes.append(f"📲 {e['cta']['legenda']}")
     else:
         partes.append(f"📲 Envie a palavra {e['palavra']} no nosso Direct ou chame no WhatsApp: {WHATSAPP}")
     partes.append(f"💬 {e['pergunta']}")
-    partes.append(f"NOVATERRA — {SLOGAN}\n📍 Rolândia – PR | 🎬 NOVATERRA Orienta – Episódio {e['ep']}")
+    partes.append(f"{MARCA} — {SLOGAN}\n📍 Rolândia – PR | 🎬 {MARCA} Orienta – Episódio {e['ep']}")
     partes.append(" ".join(e["hashtags"]))
     txt = "\n\n".join(partes)
     if len(txt) > 2200:

@@ -1,4 +1,7 @@
 instagram/previas/
+instagram/videos_voz/*.mp4
+instagram/vozes/*.mp3
 __pycache__/
 *.pyc
 *.wav
+instagram/rotina_prompt.txt
