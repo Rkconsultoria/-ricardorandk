@@ -1,0 +1,51 @@
+# NOVATERRA Orienta: reels automáticos para o Instagram
+
+Esta pasta gera e organiza os reels diários de **@novaterrasegoficial**.
+
+| Arquivo | Para que serve |
+|---|---|
+| `calendario.json` | Um episódio por dia: tema, norma, roteiro das cenas, legenda e hashtags |
+| `gerar_video.py` | Gera o vídeo (1080x1920, 30 fps, H.264/AAC 48 kHz) e a legenda `.txt` |
+| `musica.py` | Trilha instrumental sintetizada, sem direitos autorais, diferente a cada episódio |
+| `fontes/` | Montserrat (licença OFL, ver `fontes/OFL.txt`) |
+| `videos/` | `AAAA-MM-DD_epNN.mp4` + `AAAA-MM-DD_epNN.txt` (legenda pronta) |
+
+## Gerar
+
+```bash
+python3 instagram/gerar_video.py --data 2026-12-01          # vídeo + legenda
+python3 instagram/gerar_video.py --data 2026-12-01 --previa # só PNG das 4 cenas
+```
+
+Requer Python 3 com Pillow e NumPy, e o `ffmpeg`.
+
+## Estrutura de cada vídeo (cerca de 28 s)
+
+1. **Gancho** (0 a 4 s): selo da norma, pergunta forte, com destaque em amarelo.
+2. **Lista** (cerca de 13 s): 4 cartões que entram um a um.
+3. **Atenção** (cerca de 5 s): cartão amarelo com o ponto crítico.
+4. **Chamada** (cerca de 6 s): palavra-chave para o Direct, WhatsApp e assinatura.
+
+Texto entre `*asteriscos*` no calendário aparece destacado.
+
+## Publicação diária
+
+O Instagram só publica a partir de um link público. Os vídeos ficam neste
+repositório público e são publicados pelo conector **Windsor.ai**
+(conta `instagram` 17841424719742983, ação `create_video_post`):
+
+- `video_url`: `https://raw.githubusercontent.com/Rkconsultoria/-ricardorandk/claude/instagram-connector-9zpwgi/instagram/videos/<data>_ep<N>.mp4`
+  (alternativa: `https://cdn.jsdelivr.net/gh/Rkconsultoria/-ricardorandk@claude/instagram-connector-9zpwgi/instagram/videos/<data>_ep<N>.mp4`)
+- `caption`: conteúdo do `.txt` do mesmo dia
+- `thumb_offset`: `2500` (capa com o gancho completo)
+- `share_to_feed`: `true`
+
+Antes de publicar, a rotina confere se o episódio do dia já foi postado
+(procura "Episódio N" nas legendas dos últimos dias) para não duplicar.
+
+## Regras de conteúdo
+
+- Citar só o que a norma diz. Na dúvida, falar de forma geral, sem número de item.
+- Legenda com até cerca de 1.000 caracteres e 8 hashtags, **todas com #**.
+- Sem "Hashtags" ou "4. Hashtags" sobrando do modelo.
+- Episódios em sequência, sem pular número.
