@@ -30,7 +30,7 @@ from email_aviso import C, NOME_DOC, WHATSAPP_NOVATERRA, _lista, botao_whatsapp,
 from fila import EMAIL_RE, ORDEM_DOC, br, celular  # noqa: E402
 
 API = "https://eu1.platform.bird.com/v1/email/messages"   # região do workspace: eu1
-REMETENTE_PADRAO = os.environ.get("NOVATERRA_REMETENTE", "")  # ex.: NovaTerra <contato@novaterraseg.com.br>
+REMETENTE_PADRAO = os.environ.get("NOVATERRA_REMETENTE", "NovaTerra <adm@novaterraseg.com.br>")
 LIMITE_ANEXOS = 14 * 1024 * 1024    # bytes brutos por e-mail (o Bird aceita 20 MB já em base64)
 
 

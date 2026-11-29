@@ -25,7 +25,7 @@ Motivos:
 | WhatsApp Business "Operacional NovaTerra" (43) 99987-6962 no Bird (`+554399876962`, WABA 1801573967911524) | **conectado** em 29/11/2026 (coexistência, o app continua funcionando) |
 | Modelos de WhatsApp `aviso_vencimento_sst` e `documentos_prontos_sst` (utility, pt-BR) | **aprovados pela Meta** em 29/11/2026, prontos para envio |
 | Domínio `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; `_dmarc` e `send` verificados; DKIM publicado na Hostinger em 29/11/2026 (aguardando a releitura do Bird). Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
-| Remetente e resposta dos e-mails | **pendente**: definir a caixa da Hostinger (ex.: contato@novaterraseg.com.br) |
+| Remetente e resposta dos e-mails | `NovaTerra <adm@novaterraseg.com.br>` (caixa da Hostinger; as respostas caem nela) |
 | Chave de API do Bird para o `entrega.py` (anexos) | **pendente**: salvar como credencial da sessão para `eu1.platform.bird.com` |
 | E-mail da contabilidade de cada cliente | **pendente**: cadastrar no eSST ou informar |
 | Acesso ao eSST | **pendente**: Remote Control do app Claude no computador, ou planilha exportada |
@@ -88,7 +88,7 @@ python3 avisos/email_aviso.py fila.json previa/      # prévias HTML dos e-mails
 ### Envio de cada aviso
 
 - **WhatsApp**: `whatsapp_send`, `from` +554399876962, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `pendencias` (= campo `resumo`), com `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
-- **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` na caixa da Hostinger, assunto, HTML e texto de `email_aviso.py`, com o mesmo `reference`, `metadata` e `tags`.
+- **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` `NovaTerra <adm@novaterraseg.com.br>`, assunto, HTML e texto de `email_aviso.py`, com o mesmo `reference`, `metadata` e `tags`.
 - Quem responder **SAIR** vai para a lista de bloqueio do Bird (`whatsapp_suppressions_add` / `email_suppressions_add`).
 
 ## 2. Entrega de documentos prontos (`entrega.py`)
@@ -108,7 +108,7 @@ Depois do "Gerar e Arquivar" no eSST, baixar os PDFs assinados (`/eSST/documenta
     {"tipo": "PCMSO", "arquivo": "/caminho/PCMSO.pdf", "vencimento": "2027-12-01"},
     {"tipo": "LTCAT", "arquivo": "/caminho/LTCAT.pdf", "vencimento": "2027-12-01"}
   ],
-  "remetente": "NovaTerra <contato@novaterraseg.com.br>"
+  "remetente": "NovaTerra <adm@novaterraseg.com.br>"
 }
 ```
 
