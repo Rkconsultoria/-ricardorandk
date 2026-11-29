@@ -1,53 +1,59 @@
-# Avisos de vencimento de documentos de SST (WhatsApp e e-mail)
+# Avisos de SST e entrega de documentos (WhatsApp e e-mail)
 
-Avisa o contato salvo no cadastro do cliente, no eSST, quando um documento
-(PGR, PGRTR, PCMSO, LTCAT, LTI, LTP, PCA) vai vencer ou já venceu.
-Os dois canais saem pelo **Bird** (workspace "Novaterra medicina e seguranca do trabalho").
+Duas rotinas para a carteira da NOVATERRA:
 
-> **Este repositório é público.** Lista de clientes, telefones, e-mails e
+1. **Avisos de vencimento**: avisa o contato do cliente, cadastrado no eSST, sobre o que vai vencer ou já venceu: laudos e programas, treinamentos, exames (ASO), plano de ação e procurações.
+2. **Entrega de documentos prontos**: quando o documento é assinado e arquivado no eSST, envia o PDF ao cliente com cópia para a contabilidade, e avisa pelo WhatsApp.
+
+> **Este repositório é público.** Lista de clientes, telefones, e-mails, PDFs e
 > relatórios de envio nunca entram aqui. Ficam só na sessão (scratchpad) e no Bird.
+
+## Caminho escolhido
+
+- **Envio: Bird**, WhatsApp oficial da Meta e e-mail no domínio `novaterraseg.com.br`, workspace "Novaterra medicina e seguranca do trabalho", região eu1.
+- **Dados: eSST**, a fonte da carteira, dos vencimentos e dos PDFs assinados.
+
+Motivos:
+- WhatsApp pela API oficial não corre risco de bloqueio do número. Disparo por WhatsApp Web ou QR code costuma ser bloqueado pela Meta.
+- O Bird dá comprovante de entrega e leitura por mensagem, guarda quem pediu SAIR e permite juntar tudo num envio só por cliente.
+- O e-mail sai com o domínio da NOVATERRA autenticado (DKIM e DMARC), e as respostas caem na caixa da Hostinger.
 
 ## Situação da configuração
 
 | Item | Situação |
 |---|---|
 | WhatsApp Business "Operacional NovaTerra" +55 43 98477-6628 no Bird | **pendente**: conectar no painel do Bird (coexistência, o app continua funcionando) |
-| Modelo de WhatsApp `aviso_vencimento_sst` (utility, pt-BR) | depende do número conectado, depois vai para aprovação da Meta |
-| Domínio de e-mail `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; **pendente**: publicar DKIM, `send` (CNAME) e `_dmarc` no DNS da Hostinger. Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
+| Modelos de WhatsApp `aviso_vencimento_sst` e `documentos_prontos_sst` (utility, pt-BR) | dependem do número conectado, depois vão para aprovação da Meta |
+| Domínio `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; **pendente**: publicar no DNS da Hostinger o DKIM, o `send` (CNAME) e o `_dmarc`. Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
 | Remetente e resposta dos e-mails | **pendente**: definir a caixa da Hostinger (ex.: contato@novaterraseg.com.br) |
+| Chave de API do Bird para o `entrega.py` (anexos) | **pendente**: salvar como credencial da sessão para `eu1.platform.bird.com` |
+| E-mail da contabilidade de cada cliente | **pendente**: cadastrar no eSST ou informar |
 | Acesso ao eSST | **pendente**: Remote Control do app Claude no computador, ou planilha exportada |
 
-## Quando avisa
+## 1. Avisos de vencimento (`fila.py` + `email_aviso.py`)
 
-| Situação do documento | Aviso |
-|---|---|
-| Faltam 60, 30 ou 7 dias, ou vence hoje | 1 aviso em cada marco |
-| Vencido há até 3 semanas | 1 aviso por semana |
-| Vencido há mais tempo | 1 aviso a cada 30 dias enquanto estiver pendente |
+### Regras
 
-- Uma mensagem por cliente, com todos os documentos pendentes juntos. Só dispara se pelo menos um documento entrou num marco que ainda não foi avisado.
-- Validade padrão de 12 meses (regra da casa para PGR e PGRTR; anual para os demais). Dá para mudar por documento com `validade_meses`.
-- Rodada sugerida: segunda-feira de manhã. No primeiro disparo, a lista passa por conferência antes de sair.
+| Categoria | Começa a avisar | Depois de vencer |
+|---|---|---|
+| Laudos e programas (PGR/PGRTR, PCMSO, LTCAT, LTI, LTP, PCA) | 60, 30 e 7 dias antes e no dia | 1 por semana nas 3 primeiras semanas, depois 1 a cada 30 dias |
+| Treinamentos (NR-35, NR-10, NR-33, CIPA etc.) | 60, 30 e 7 dias antes e no dia | igual |
+| Procurações (eSocial/e-CAC etc.) | 60, 30 e 7 dias antes e no dia | igual |
+| Exames (ASO periódico) | 30 e 7 dias antes e no dia | igual |
+| Plano de ação (prazo da ação) | 30 e 7 dias antes e no dia | igual ("atrasada") |
 
-## Conferência do contato antes de enviar
+- **PGR (ou PGRTR), PCMSO e LTCAT vencem sempre na mesma data** (regra da casa). Saem numa linha só ("PGR, PCMSO e LTCAT vencem em…"). Se o eSST tiver datas diferentes, vale a mais próxima e o cliente entra no corrigir cadastro.
+- Uma mensagem por cliente, com tudo junto, separado por categoria. Só dispara se algum item entrou num marco ainda não avisado.
+- Treinamento e exame: as pessoas da mesma turma ou da mesma data aparecem juntas.
+- Validade usada só quando o eSST não traz o vencimento: documentos 12 meses (regra da casa); NR-10 e NR-35, 24 meses; NR-33, 12 meses; demais, 12 meses. O vencimento informado pelo eSST sempre prevalece.
+- Rodada: segunda-feira de manhã. No primeiro disparo, a lista é conferida antes de sair.
+
+### Conferência do contato
 
 - WhatsApp só para **celular**: +55, DDD e 9 dígitos começando com 9, com DDD da mesma UF do cliente.
-- Telefone fixo, sem o 9, incompleto ou com DDD de outro estado: o aviso não sai por WhatsApp e o cliente entra na lista **corrigir cadastro**. Se tiver e-mail válido, o e-mail sai.
-- Cliente sem nenhum canal válido: só entra no corrigir cadastro.
+- Telefone fixo, sem o 9, incompleto ou com DDD de outro estado: não sai WhatsApp e o cliente entra no **corrigir cadastro**. Se tiver e-mail válido, o e-mail sai.
 
-## Arquivos
-
-| Arquivo | Para que serve |
-|---|---|
-| `fila.py` | Lê a carteira e os avisos já enviados e monta a fila da rodada e a lista de corrigir cadastro |
-| `email_aviso.py` | Gera assunto, HTML e texto do e-mail (identidade NovaTerra) a partir de cada item da fila |
-
-```bash
-python3 avisos/fila.py --clientes clientes.json --enviados enviados.json --hoje 2026-12-07 > fila.json
-python3 avisos/email_aviso.py fila.json previa/      # prévias HTML dos e-mails
-```
-
-### Formato de `clientes.json` (montado a partir do eSST)
+### Formato de `clientes.json`
 
 ```json
 [{
@@ -57,46 +63,93 @@ python3 avisos/email_aviso.py fila.json previa/      # prévias HTML dos e-mails
   "telefone": "(43) 99999-0000",
   "email": "contato@cliente.com.br",
   "uf": "PR",
-  "documentos": [
-    {"tipo": "PGR", "emissao": "2025-12-20"},
-    {"tipo": "PCMSO", "vencimento": "2026-12-31"},
-    {"tipo": "LTCAT", "emissao": "2026-01-10", "validade_meses": 12}
+  "itens": [
+    {"categoria": "documento",   "tipo": "PGR",   "emissao": "2025-12-20"},
+    {"categoria": "documento",   "tipo": "PCMSO", "emissao": "2025-12-20"},
+    {"categoria": "documento",   "tipo": "LTCAT", "emissao": "2025-12-20"},
+    {"categoria": "treinamento", "descricao": "NR-35 Trabalho em Altura", "pessoa": "João", "realizacao": "2025-01-10"},
+    {"categoria": "exame",       "descricao": "ASO periódico", "pessoa": "Ana", "vencimento": "2026-12-05"},
+    {"categoria": "acao",        "descricao": "Instalar guarda-corpo no mezanino", "vencimento": "2026-12-10"},
+    {"categoria": "procuracao",  "descricao": "Procuração eletrônica eSocial (e-CAC)", "vencimento": "2027-01-15"}
   ]
 }]
 ```
 
-`enviados.json` tem uma linha por marco já avisado:
-`{"cliente_id": "...", "tipo": "PGR", "vencimento": "2026-12-20", "marco": "antes-30"}`.
-Ele é montado a partir do Bird: cada envio leva `reference = aviso-sst-{id}` e,
-em `metadata.marcos`, a lista de marcos daquele aviso.
+Cada item aceita `vencimento`, ou `emissao`/`realizacao` com `validade_meses` opcional.
 
-## Envio (cada rodada)
+`enviados.json` tem uma linha por marco já avisado (vem do Bird: `reference = aviso-sst-{id}`, `metadata.marcos`):
+`{"cliente_id": "...", "categoria": "documento", "descricao": "PGR", "pessoa": "", "vencimento": "2026-12-20", "marco": "antes-30"}`
 
-1. Ler a carteira no eSST: empregadores ativos, contato, telefone, e-mail, UF e documentos arquivados em Gestão > Segurança do Trabalho > Documentos. Gravar `clientes.json` no scratchpad.
-2. Ler no Bird os avisos já enviados (`whatsapp_list` e `email_list` com `reference` aviso-sst-*) e gravar `enviados.json`.
-3. Rodar `fila.py`.
-4. Para cada aviso:
-   - **WhatsApp**: `whatsapp_send` com `from` +5543984776628, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `documentos` (= campo `resumo`), mais `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
-   - **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` na caixa da Hostinger em `novaterraseg.com.br`, assunto, HTML e texto vindos de `email_aviso.py`, e os mesmos `reference`, `metadata` e `tags`.
-5. Relatório da rodada: quantos avisos saíram por canal, falhas de entrega e a lista corrigir cadastro.
-6. Quem responder **SAIR** vai para a lista de bloqueio do Bird (`whatsapp_suppressions_add` / `email_suppressions_add`).
+```bash
+python3 avisos/fila.py --clientes clientes.json --enviados enviados.json > fila.json
+python3 avisos/email_aviso.py fila.json previa/      # prévias HTML dos e-mails
+```
 
-## Modelo de WhatsApp (`aviso_vencimento_sst`, categoria utility, pt-BR)
+### Envio de cada aviso
 
+- **WhatsApp**: `whatsapp_send`, `from` +5543984776628, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `pendencias` (= campo `resumo`), com `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
+- **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` na caixa da Hostinger, assunto, HTML e texto de `email_aviso.py`, com o mesmo `reference`, `metadata` e `tags`.
+- Quem responder **SAIR** vai para a lista de bloqueio do Bird (`whatsapp_suppressions_add` / `email_suppressions_add`).
+
+## 2. Entrega de documentos prontos (`entrega.py`)
+
+Depois do "Gerar e Arquivar" no eSST, baixar os PDFs assinados (`/eSST/documentacoes/view/{id}`) para o scratchpad e montar `entrega.json`:
+
+```json
+{
+  "cliente": {
+    "id": "...", "empresa": "RAZÃO SOCIAL", "contato": "Nome", "telefone": "(43) 99999-0000",
+    "email": "contato@cliente.com.br", "uf": "PR",
+    "contabilidade": {"nome": "Escritório X", "contato": "Paulo", "email": "paulo@escritorio.com.br",
+                      "telefone": "(43) 99999-2222", "uf": "PR"}
+  },
+  "documentos": [
+    {"tipo": "PGR",   "arquivo": "/caminho/PGR.pdf",   "vencimento": "2027-12-01"},
+    {"tipo": "PCMSO", "arquivo": "/caminho/PCMSO.pdf", "vencimento": "2027-12-01"},
+    {"tipo": "LTCAT", "arquivo": "/caminho/LTCAT.pdf", "vencimento": "2027-12-01"}
+  ],
+  "remetente": "NovaTerra <contato@novaterraseg.com.br>"
+}
+```
+
+```bash
+python3 avisos/entrega.py entrega.json --previa-html previa/   # confere destinatários, anexos e tamanho
+python3 avisos/entrega.py entrega.json --enviar                # envia o e-mail com os PDFs
+```
+
+- **E-mail**: para o contato do cliente, com cópia para a contabilidade, com os PDFs anexados (nome do arquivo: `PGR - EMPRESA - validade MM-AAAA.pdf`). Acima de 14 MB em anexos, divide em partes.
+- **WhatsApp**: modelo `documentos_prontos_sst` para o cliente e, se tiver celular, para a contabilidade. **O PDF não vai pelo WhatsApp**: a API só envia arquivo a partir de link público, e laudo tem dado de trabalhador (LGPD). A mensagem avisa que os PDFs foram para o e-mail.
+- O envio com anexo vai pela API REST do Bird (`POST https://eu1.platform.bird.com/v1/email/messages`), porque o PDF não cabe numa chamada de ferramenta. A chave fica salva como credencial da sessão e o proxy a injeta, sem aparecer no código.
+- O que falta (e-mail ou telefone da contabilidade, PDF ausente ou inválido) sai como ATENÇÃO na prévia.
+
+## Modelos de WhatsApp (categoria utility, pt-BR)
+
+### `aviso_vencimento_sst`
 - **Cabeçalho**: Aviso de vencimento – SST
 - **Corpo**:
   > Olá, {{contato}}. Aqui é a NOVATERRA Segurança e Medicina do Trabalho.
   >
-  > Documentos de SST da empresa {{empresa}} que precisam de atenção:
-  > {{documentos}}
+  > Pendências de SST da empresa {{empresa}}:
+  > {{pendencias}}
   >
-  > Para manter a empresa em dia com as NRs e o eSocial, precisamos agendar a revisão. Toque em "Agendar revisão" ou responda esta mensagem.
+  > Para manter a empresa em dia com as NRs e o eSocial, precisamos agendar. Toque em "Agendar" ou responda esta mensagem.
 - **Rodapé**: Responda SAIR para não receber estes avisos.
-- **Botões** (resposta rápida): Agendar revisão · Falar com a equipe
-- Exemplo para a Meta: contato "Maria", empresa "EMPRESA EXEMPLO LTDA", documentos "PGR vence em 20/12/2026 (20 dias); PCMSO vencido desde 20/11/2026 (10 dias)".
-- Parâmetro de modelo não aceita quebra de linha, por isso os documentos vão numa linha só, separados por ponto e vírgula.
+- **Botões** (resposta rápida): Agendar · Falar com a equipe
+- Exemplo para a Meta: `pendencias` = "Laudos e programas: PGR, PCMSO e LTCAT – vencem em 20/12/2026 (20 dias). Treinamentos: NR-35 Trabalho em Altura (João Pereira) – vence em 10/01/2027 (41 dias)."
+
+### `documentos_prontos_sst`
+- **Corpo**:
+  > Olá, {{contato}}. Aqui é a NOVATERRA Segurança e Medicina do Trabalho.
+  >
+  > Os documentos de SST da empresa {{empresa}} estão prontos e assinados: {{documentos}}.
+  >
+  > Enviamos os PDFs para {{email}}. Qualquer dúvida, responda esta mensagem.
+- **Rodapé**: NOVATERRA · Cuidando de pessoas. Protegendo futuros.
+- **Botões** (resposta rápida): Recebi · Tenho uma dúvida
+
+Parâmetro de modelo não aceita quebra de linha, por isso as listas vão numa linha só.
 
 ## Custo (tabela pública do Bird, nov/2026)
 
 - WhatsApp utility para o Brasil: cerca de US$ 0,012 por mensagem (Bird US$ 0,005 + Meta US$ 0,0068). Se a Meta reclassificar o modelo como marketing: cerca de US$ 0,068.
-- E-mail: plano gratuito do Bird com 1.000 e-mails por mês e no máximo 50 por dia.
+- E-mail: plano gratuito do Bird com 1.000 e-mails por mês e no máximo 50 por dia. Se a carteira passar disso, o plano Startup custa US$ 15 por mês.

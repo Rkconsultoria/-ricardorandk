@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Monta a fila de avisos de vencimento de documentos de SST (WhatsApp e e-mail).
+"""Monta a fila de avisos de vencimento de SST (WhatsApp e e-mail).
+
+Cobre laudos e programas, treinamentos, exames (ASO), plano de ação e procurações.
 
 Entrada (fora do repositório, porque tem dado de cliente):
   --clientes  JSON com a carteira lida do eSST (formato no README)
@@ -7,8 +9,8 @@ Entrada (fora do repositório, porque tem dado de cliente):
   --hoje      data da rodada (AAAA-MM-DD); padrão = hoje
 
 Saída (stdout, JSON):
-  avisos             um item por cliente com documento em marco novo
-  corrigir_cadastro  clientes sem celular ou e-mail válido
+  avisos             um item por cliente com pelo menos uma pendência em marco novo
+  corrigir_cadastro  contato inválido ou dado incoerente no eSST
   sem_pendencia      quantidade de clientes em dia
 
 Este repositório é público: não grave aqui entrada nem saída com dados de cliente.
@@ -18,17 +20,33 @@ import json
 import math
 import re
 import sys
-from datetime import date, timedelta
+from collections import OrderedDict
+from datetime import date
 
-# Validade padrão em meses. Regra da casa: PGR e PGRTR refeitos a cada 12 meses.
+# Categorias, na ordem em que aparecem na mensagem.
+CATEGORIAS = OrderedDict([
+    ("documento",   {"titulo": "Laudos e programas", "marcos": (60, 30, 7, 0), "fem": False}),
+    ("treinamento", {"titulo": "Treinamentos",       "marcos": (60, 30, 7, 0), "fem": False}),
+    ("exame",       {"titulo": "Exames (ASO)",       "marcos": (30, 7, 0),     "fem": False}),
+    ("acao",        {"titulo": "Plano de ação",      "marcos": (30, 7, 0),     "fem": True}),
+    ("procuracao",  {"titulo": "Procurações",        "marcos": (60, 30, 7, 0), "fem": True}),
+])
+
+# Regra da casa: PGR (ou PGRTR), PCMSO e LTCAT são emitidos juntos e vencem na mesma data.
+PACOTE = ("PGR", "PGRTR", "PGRCC", "PGRMIN", "PCMSO", "LTCAT")
+ORDEM_DOC = PACOTE + ("LTI", "LTP", "PCA")
+
+# Validade padrão em meses, usada só quando o eSST não traz o vencimento.
 VALIDADE_MESES = {
-    "PGR": 12, "PGRTR": 12, "PGRCC": 12, "PGRMIN": 12,
-    "PCMSO": 12, "LTCAT": 12, "LTI": 12, "LTP": 12, "PCA": 12,
+    "documento": 12,                      # regra da casa: refeitos a cada 12 meses
+    "treinamento": 12,
+    "NR-10": 24, "NR-35": 24,             # reciclagem bienal (10.8.8.2 e 35.3.3.1)
+    "NR-33": 12,                          # capacitação periódica anual
+    "exame": 12, "procuracao": 12,
 }
-JANELA = 60                 # começa a avisar 60 dias antes
-MARCOS_ANTES = (60, 30, 7, 0)
 SEMANAS_VENCIDO = 3         # depois de vencer: 1 aviso por semana nas 3 primeiras
 MENSAL_DEPOIS = 30          # depois disso: 1 aviso a cada 30 dias enquanto pendente
+LIMITE_RESUMO = 700         # o corpo do modelo de WhatsApp aceita até 1.024 caracteres
 
 UF_POR_DDD = {}
 for _uf, _ddds in {
@@ -45,12 +63,24 @@ for _uf, _ddds in {
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", re.I)
 
 
+# ---------------------------------------------------------------- utilidades
 def somar_meses(d, meses):
     m = d.month - 1 + meses
     a, m = d.year + m // 12, m % 12 + 1
     dias_mes = [31, 29 if a % 4 == 0 and (a % 100 or a % 400 == 0) else 28,
                 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]
     return date(a, m, min(d.day, dias_mes))
+
+
+def br(d):
+    return d.strftime("%d/%m/%Y")
+
+
+def lista(itens, limite=None):
+    itens = list(itens)
+    if limite and len(itens) > limite:
+        itens = itens[:limite] + [f"mais {len(itens) - limite}"]
+    return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
 
 
 def celular(telefone, uf):
@@ -78,62 +108,147 @@ def celular(telefone, uf):
     return "+55" + n, None
 
 
-def marco(dias):
-    """Marco do aviso para um documento que vence em `dias` (negativo = vencido)."""
-    if dias > JANELA:
+def marco(dias, marcos):
+    """Marco do aviso para um item que vence em `dias` (negativo = vencido)."""
+    if dias > marcos[0]:
         return None
     if dias >= 0:
-        return f"antes-{min(m for m in MARCOS_ANTES if dias <= m)}"
+        return f"antes-{min(m for m in marcos if dias <= m)}"
     atraso = -dias
     if atraso <= 7 * SEMANAS_VENCIDO:
         return f"vencido-s{math.ceil(atraso / 7)}"
     return f"vencido-m{math.ceil((atraso - 7 * SEMANAS_VENCIDO) / MENSAL_DEPOIS)}"
 
 
-def br(d):
-    return d.strftime("%d/%m/%Y")
-
-
-def situacao(dias, venc):
+def situacao(dias, venc, cat, plural=False):
+    if cat == "acao":
+        if dias > 1:
+            return f"prazo até {br(venc)} ({dias} dias)"
+        if dias == 1:
+            return f"prazo até amanhã, {br(venc)}"
+        if dias == 0:
+            return f"prazo termina hoje, {br(venc)}"
+        return f"{'atrasadas' if plural else 'atrasada'} desde {br(venc)} ({-dias} {'dia' if dias == -1 else 'dias'})"
+    v = "vencem" if plural else "vence"
     if dias > 1:
-        return f"vence em {br(venc)} ({dias} dias)"
+        return f"{v} em {br(venc)} ({dias} dias)"
     if dias == 1:
-        return f"vence amanhã, {br(venc)}"
+        return f"{v} amanhã, {br(venc)}"
     if dias == 0:
-        return f"vence hoje, {br(venc)}"
-    return f"vencido desde {br(venc)} ({-dias} {'dia' if dias == -1 else 'dias'})"
+        return f"{v} hoje, {br(venc)}"
+    part = ("vencidas" if plural else "vencida") if CATEGORIAS[cat]["fem"] else \
+           ("vencidos" if plural else "vencido")
+    return f"{part} desde {br(venc)} ({-dias} {'dia' if dias == -1 else 'dias'})"
 
 
+# ---------------------------------------------------------------- itens
+def ler_itens(c, avisos_cadastro):
+    """Normaliza os itens do cliente e aplica a regra do pacote PGR/PCMSO/LTCAT."""
+    itens = []
+    for it in c.get("itens", []):
+        cat = it.get("categoria", "documento")
+        if cat not in CATEGORIAS:
+            raise ValueError(f"categoria desconhecida: {cat}")
+        desc = (it.get("descricao") or it.get("tipo") or "").strip()
+        if cat == "documento":
+            desc = desc.upper()
+        if it.get("vencimento"):
+            venc = date.fromisoformat(it["vencimento"])
+        else:
+            base = it.get("emissao") or it.get("realizacao")
+            if not base:
+                avisos_cadastro.append(f"{desc}: sem vencimento nem data de emissão no eSST")
+                continue
+            norma = re.search(r"\bNR[-\s]?0*(\d+)", desc.upper())
+            chave_norma = f"NR-{norma.group(1)}" if norma else None
+            meses = (it.get("validade_meses") or VALIDADE_MESES.get(chave_norma)
+                     or VALIDADE_MESES[cat])
+            venc = somar_meses(date.fromisoformat(base), meses)
+        itens.append({"categoria": cat, "descricao": desc,
+                      "pessoa": (it.get("pessoa") or "").strip(), "vencimento": venc})
+
+    pacote = [i for i in itens if i["categoria"] == "documento" and i["descricao"] in PACOTE]
+    datas = {i["vencimento"] for i in pacote}
+    if len(datas) > 1:
+        avisos_cadastro.append(
+            "PGR/PCMSO/LTCAT com datas diferentes no eSST ("
+            + ", ".join(f"{i['descricao']} {br(i['vencimento'])}" for i in pacote)
+            + f"); usei a mais próxima, {br(min(datas))}")
+        for i in pacote:
+            i["vencimento"] = min(datas)
+    return itens
+
+
+def agrupar(itens, hoje, ja, cid):
+    """Junta itens da mesma categoria e data em linhas de mensagem."""
+    linhas, marcos_novos = [], []
+    for cat, cfg in CATEGORIAS.items():
+        grupos = OrderedDict()
+        for i in sorted((i for i in itens if i["categoria"] == cat),
+                        key=lambda i: (i["vencimento"],
+                                       ORDEM_DOC.index(i["descricao"]) if i["descricao"] in ORDEM_DOC else 99,
+                                       i["descricao"], i["pessoa"])):
+            dias = (i["vencimento"] - hoje).days
+            m = marco(dias, cfg["marcos"])
+            if m is None:
+                continue
+            chave_item = (cid, cat, i["descricao"], i["pessoa"], i["vencimento"].isoformat(), m)
+            novo = chave_item not in ja
+            if novo:
+                marcos_novos.append({"categoria": cat, "descricao": i["descricao"],
+                                     "pessoa": i["pessoa"],
+                                     "vencimento": i["vencimento"].isoformat(), "marco": m})
+            # laudos da mesma data viram uma linha; nos demais, uma linha por item
+            # (descrição), com as pessoas juntas
+            g = (i["vencimento"],) if cat == "documento" else (i["vencimento"], i["descricao"])
+            grupos.setdefault(g, {"descricoes": [], "pessoas": [], "dias": dias, "novo": False})
+            gr = grupos[g]
+            if i["descricao"] not in gr["descricoes"]:
+                gr["descricoes"].append(i["descricao"])
+            if i["pessoa"] and i["pessoa"] not in gr["pessoas"]:
+                gr["pessoas"].append(i["pessoa"])
+            gr["novo"] |= novo
+        for (venc, *_), gr in grupos.items():
+            plural = len(gr["descricoes"]) > 1 or (cat != "acao" and len(gr["pessoas"]) > 1)
+            linhas.append({
+                "categoria": cat, "titulo_categoria": cfg["titulo"],
+                "item": lista(gr["descricoes"]), "pessoas": gr["pessoas"],
+                "vencimento": venc.isoformat(), "dias": gr["dias"],
+                "situacao": situacao(gr["dias"], venc, cat, plural), "novo": gr["novo"],
+            })
+    return linhas, marcos_novos
+
+
+def resumo_whatsapp(linhas):
+    """Uma linha só (o modelo de WhatsApp não aceita quebra de linha em parâmetro)."""
+    partes = []
+    for cat, cfg in CATEGORIAS.items():
+        ls = [l for l in linhas if l["categoria"] == cat]
+        if not ls:
+            continue
+        txt = "; ".join(
+            l["item"] + (f" ({lista(l['pessoas'], 3)})" if l["pessoas"] else "") + " – " + l["situacao"]
+            for l in ls)
+        partes.append(f"{cfg['titulo']}: {txt}")
+    resumo = ". ".join(partes) + "."
+    if len(resumo) > LIMITE_RESUMO:
+        corte = resumo[:LIMITE_RESUMO].rsplit(";", 1)[0].rsplit(".", 1)[0]
+        resumo = corte + ". Há mais pendências; a lista completa segue por e-mail ou com a nossa equipe."
+    return resumo
+
+
+# ---------------------------------------------------------------- fila
 def montar(clientes, enviados, hoje):
-    ja = {(str(e["cliente_id"]), e["tipo"].upper(), e["vencimento"], e["marco"]) for e in enviados}
+    ja = {(str(e["cliente_id"]), e["categoria"], e["descricao"], e.get("pessoa", ""),
+           e["vencimento"], e["marco"]) for e in enviados}
     avisos, corrigir, em_dia = [], [], 0
 
     for c in clientes:
         cid = str(c["id"])
-        docs = []
-        for d in c.get("documentos", []):
-            tipo = d["tipo"].upper()
-            if d.get("vencimento"):
-                venc = date.fromisoformat(d["vencimento"])
-            else:
-                venc = somar_meses(date.fromisoformat(d["emissao"]),
-                                   d.get("validade_meses") or VALIDADE_MESES.get(tipo, 12))
-            dias = (venc - hoje).days
-            m = marco(dias)
-            if m is None:
-                continue
-            docs.append({
-                "tipo": tipo, "vencimento": venc.isoformat(), "dias": dias,
-                "situacao": situacao(dias, venc), "marco": m,
-                "novo": (cid, tipo, venc.isoformat(), m) not in ja,
-            })
-        if not docs:
-            em_dia += 1
-            continue
-        if not any(d["novo"] for d in docs):
-            continue                      # tudo já avisado neste marco
+        obs = []
+        itens = ler_itens(c, obs)
+        linhas, marcos_novos = agrupar(itens, hoje, ja, cid)
 
-        docs.sort(key=lambda d: d["dias"])
         wa, motivo_wa = celular(c.get("telefone"), c.get("uf"))
         email = (c.get("email") or "").strip()
         motivo_email = None
@@ -142,11 +257,16 @@ def montar(clientes, enviados, hoje):
         elif not EMAIL_RE.match(email):
             motivo_email, email = f"e-mail inválido ({email})", ""
 
-        if motivo_wa or motivo_email:
+        vai_avisar = bool(marcos_novos) and (wa or email)
+        if obs or (marcos_novos and (motivo_wa or motivo_email)):
             corrigir.append({"cliente_id": cid, "empresa": c["empresa"],
-                             "whatsapp": motivo_wa, "email": motivo_email})
-        if not wa and not email:
-            continue                      # sem canal: só entra no corrigir
+                             "whatsapp": motivo_wa if marcos_novos else None,
+                             "email": motivo_email if marcos_novos else None,
+                             "observacoes": obs})
+        if not linhas:
+            em_dia += 1
+        if not vai_avisar:
+            continue
 
         avisos.append({
             "cliente_id": cid,
@@ -154,12 +274,10 @@ def montar(clientes, enviados, hoje):
             "contato": (c.get("contato") or "").strip() or f"equipe da {c['empresa']}",
             "whatsapp": wa,
             "email": email or None,
-            "documentos": docs,
-            # Uma linha só: parâmetro de modelo do WhatsApp não aceita quebra de linha.
-            "resumo": "; ".join(f"{d['tipo']} {d['situacao']}" for d in docs),
+            "linhas": linhas,
+            "resumo": resumo_whatsapp(linhas),
             "reference": f"aviso-sst-{cid}",
-            "marcos": [{"tipo": d["tipo"], "vencimento": d["vencimento"], "marco": d["marco"]}
-                       for d in docs if d["novo"]],
+            "marcos": marcos_novos,
         })
 
     return {"hoje": hoje.isoformat(), "avisos": avisos,
