@@ -4,3 +4,8 @@ instagram/vozes/*.mp3
 __pycache__/
 *.pyc
 *.wav
+
+# avisos: dados de cliente nunca entram no repositório público
+avisos/dados/
+avisos/previa/
+*.clientes.json
