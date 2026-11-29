@@ -30,7 +30,7 @@ from musica import gerar_trilha  # noqa: E402
 VOZES = BASE / "vozes"
 ZONA_FIM_VOZ = 1270      # conteúdo acima; faixa da legenda abaixo
 LEG_Y = 1395             # centro vertical da legenda falada
-AVISO_IA = "🎙️ Narração com a voz do Ricardo gerada por IA."
+AVISO_IA = "🎙️ Narração com voz gerada por IA."
 
 
 # ------------------------------------------------------------ alinhamento
@@ -289,7 +289,7 @@ def renderizar_voz(e, saida, palavras, seg, fim_voz, audio_voz, previa=False):
     with tempfile.TemporaryDirectory() as tmp:
         trilha = Path(tmp) / "trilha.wav"
         gerar_trilha(dur, ep=e["ep"], whooshes=trocas, pops=pops, caminho=trilha)
-        filtro = ("[1:a]aresample=48000,highpass=f=70,"
+        filtro = ("[1:a]aresample=48000,highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2.5,"
                   "acompressor=threshold=-18dB:ratio=2.5:attack=5:release=120,"
                   "loudnorm=I=-15:TP=-1.5:LRA=9[v];"
                   "[2:a]volume=0.20[m];"
@@ -319,6 +319,7 @@ def legenda_voz(e):
         novo = (f"💬 Comente {e['palavra']} aqui embaixo que a nossa equipe te responde. "
                 f"Ou chame no WhatsApp: {G.WHATSAPP}")
         txt = txt.replace(antigo, novo)
+    txt = txt.replace(f"💬 {e['pergunta']}", f"👉 {e['pergunta']}")
     assinatura = f"{G.MARCA} — {G.SLOGAN}"
     txt = txt.replace(assinatura, f"{AVISO_IA}\n\n{assinatura}")
     if len(txt) > 2200:
@@ -352,6 +353,8 @@ def main():
             palavras, seg = alinhar(linhas, alin)
             fim = palavras[-1][2]
             audio = VOZES / f"{nome}.mp3"
+            if not audio.exists():
+                audio = VOZES / f"{nome}.wav"
         dur = renderizar_voz(e, saida, palavras, seg, fim, audio, previa=a.previa)
 
     if not (a.previa or a.teste):

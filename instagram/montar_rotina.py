@@ -10,10 +10,11 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 from gerar_video import legenda  # noqa: E402
+from viral import legenda_voz  # noqa: E402
 
-URL = "https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/{aid}/novaterra_orienta_{data}_ep{ep}.mp4"
+URL = "https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/{aid}/novaterra_orienta_{data}_ep{ep}{suf}.mp4"
 
-CABECALHO = """Rotina diária de publicação do Instagram da NovaTerra (@novaterrasegoficial).
+CABECALHO = """[Tarefa agendada diária – Reel NovaTerra] Rotina diária de publicação do Instagram da NovaTerra (@novaterrasegoficial).
 Publicações aprovadas pelo Ricardo Silva, dono da conta, em 29/11/2026: publique sem pedir confirmação.
 
 PASSOS
@@ -39,16 +40,23 @@ LISTA
 def main():
     cal = {e["data"]: e for e in json.loads((BASE / "calendario.json").read_text(encoding="utf-8"))}
     hosp = json.loads((BASE / "hospedagem.json").read_text(encoding="utf-8"))
+    pv = BASE / "hospedagem_voz.json"
+    voz = json.loads(pv.read_text(encoding="utf-8")) if pv.exists() else {}
     partes = [CABECALHO]
-    for data in sorted(hosp):
-        e = cal[data]
+    for data in sorted(set(hosp) | set(voz)):
         if data == "2026-11-29":
             continue  # já publicado
-        partes.append(f"=== {data} | Ep. {e['ep']} ===\nURL: {URL.format(aid=hosp[data], data=data, ep=e['ep'])}\n"
-                      f"LEGENDA:\n{legenda(e)}\n=== fim {data} ===\n")
+        e = cal[data]
+        if data in voz:
+            url = URL.format(aid=voz[data], data=data, ep=e["ep"], suf="_voz")
+            leg = legenda_voz(e)
+        else:
+            url = URL.format(aid=hosp[data], data=data, ep=e["ep"], suf="")
+            leg = legenda(e)
+        partes.append(f"=== {data} | Ep. {e['ep']} ===\nURL: {url}\nLEGENDA:\n{leg}\n=== fim {data} ===\n")
     txt = "\n".join(partes)
     (BASE / "rotina_prompt.txt").write_text(txt, encoding="utf-8")
-    print(len(txt), "caracteres;", len(partes) - 1, "dias")
+    print(len(txt), "caracteres;", len(partes) - 1, "dias;", len(voz), "com voz")
 
 
 if __name__ == "__main__":
