@@ -26,6 +26,7 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import gerar_video as G  # noqa: E402
 from musica import gerar_trilha  # noqa: E402
+from textos import BORDAO  # noqa: E402
 
 VOZES = BASE / "vozes"
 ZONA_FIM_VOZ = 1270      # conteúdo acima; faixa da legenda abaixo
@@ -183,7 +184,7 @@ def montar_voz(e, seg, fim_voz):
     C, MX, LARG = G.COR, G.MX, G.LARG
     dur = fim_voz + 1.1
     els = []
-    T = seg  # 7 inícios: gancho, 4 itens, alerta, chamada
+    T = seg  # 8 inícios: gancho, 4 itens, alerta, chamada, bordão
 
     # gancho (visível já no 1º quadro: é a capa e o "pare de rolar")
     sel = G.selo(e["norma"])
@@ -238,7 +239,8 @@ def montar_voz(e, seg, fim_voz):
     alt = sum(b.height + 2 * mm for b, mm in blocos) + sum(gaps)
     y = G.ZONA_TOPO + (G.ZONA_FIM - G.ZONA_TOPO - alt) / 2 - 20
     for k, (img, mm) in enumerate(blocos):
-        t_in = T[6] + [0.0, 0.15, 0.3, 0.7, 1.0, 1.2, 1.35, 1.5][k]
+        # chamada entra com a fala da chamada; logo, nome e slogan entram com o bordão
+        t_in = T[6] + [0.0, 0.15, 0.3, 0.7][k] if k < 4 else T[7] + [0.0, 0.12, 0.45, 0.7][k - 4]
         els.append(ElemV(img, (G.W - img.width) / 2, y + mm, t_in, dur + 1, "pop" if k in (1, 4) else "sobe"))
         y += img.height + 2 * mm + (gaps[k] if k < len(gaps) else 0)
 
@@ -336,7 +338,7 @@ def main():
 
     cal = json.loads((BASE / "calendario.json").read_text(encoding="utf-8"))
     e = next(x for x in cal if x["data"] == a.data)
-    linhas = e["roteiro"]
+    linhas = e["roteiro"] + [BORDAO]
     nome = G.nome_base(e)
     pasta = BASE / ("previas" if a.previa or a.teste else "videos_voz")
     pasta.mkdir(exist_ok=True)

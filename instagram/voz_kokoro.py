@@ -21,6 +21,9 @@ import numpy as np
 import soundfile as sf
 from kokoro_onnx import Kokoro
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from textos import BORDAO  # noqa: E402
+
 BASE = Path(__file__).resolve().parent
 VOZES = BASE / "vozes"
 KDIR = Path(os.environ.get("KOKORO_DIR", BASE / "modelos"))
@@ -28,6 +31,8 @@ VOZ = os.environ.get("KOKORO_VOZ", "pm_alex")
 VELOC = float(os.environ.get("KOKORO_VELOC", "1.08"))
 PAUSA = 0.16          # entre falas
 PAUSA_GANCHO = 0.28   # depois do gancho, para respirar
+PAUSA_BORDAO = 0.42   # antes do bordão final
+VELOC_BORDAO = 0.98   # bordão um pouco mais pausado
 
 
 def aparar(a, sr, limiar=0.012, margem=0.03):
@@ -56,9 +61,10 @@ def narrar(k, e):
     sr = None
     partes, chars, st, en = [], [], [], []
     t = 0.0
-    linhas = e["roteiro"]
+    linhas = e["roteiro"] + [BORDAO]
     for i, ln in enumerate(linhas):
-        a, sr = k.create(ln, voice=VOZ, speed=VELOC, lang="pt-br")
+        vel = VELOC_BORDAO if i == len(linhas) - 1 else VELOC
+        a, sr = k.create(ln, voice=VOZ, speed=vel, lang="pt-br")
         a = aparar(np.asarray(a, dtype=np.float32), sr)
         d = len(a) / sr
         pesos = np.array([peso(c) for c in ln], dtype=float)
@@ -70,7 +76,7 @@ def narrar(k, e):
         partes.append(a)
         t += d
         if i < len(linhas) - 1:
-            gap = PAUSA_GANCHO if i == 0 else PAUSA
+            gap = PAUSA_GANCHO if i == 0 else (PAUSA_BORDAO if i == len(linhas) - 2 else PAUSA)
             partes.append(np.zeros(int(gap * sr), dtype=np.float32))
             chars.append(" ")
             st.append(t)

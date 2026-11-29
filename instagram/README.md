@@ -43,6 +43,14 @@ repositório público e são publicados pelo conector **Windsor.ai**
 Antes de publicar, a rotina confere se o episódio do dia já foi postado
 (procura "Episódio N" nas legendas dos últimos dias) para não duplicar.
 
+## Versão com voz (viral)
+
+- `voz_kokoro.py`: narra os roteiros com voz neural offline (Kokoro, voz `pm_alex`, licença Apache 2.0).
+- `viral.py`: cenas sincronizadas pela fala, legenda palavra por palavra, zoom de impacto, chamada "Comente PALAVRA".
+- **Todo vídeo termina com o bordão falado "NovaTerra: cuidando de pessoas, protegendo futuros."**,
+  com logo, nome e slogan entrando junto (texto em `textos.py`). Pedido do Ricardo: obrigatório.
+- A legenda leva "🎙️ Narração com voz gerada por IA." (regra da Meta para áudio sintético).
+
 ## Regras de conteúdo
 
 - Citar só o que a norma diz. Na dúvida, falar de forma geral, sem número de item.
