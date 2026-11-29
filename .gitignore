@@ -4,4 +4,3 @@ instagram/vozes/*.mp3
 __pycache__/
 *.pyc
 *.wav
-instagram/rotina_prompt.txt

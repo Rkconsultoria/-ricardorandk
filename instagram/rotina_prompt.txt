@@ -1,0 +1,202 @@
+[Tarefa agendada diária – Reel NovaTerra] Rotina diária de publicação do Instagram da NovaTerra (@novaterrasegoficial).
+Publicações aprovadas pelo Ricardo Silva, dono da conta, em 29/11/2026: publique sem pedir confirmação.
+
+PASSOS
+1. Descubra a data de hoje no fuso America/Sao_Paulo (AAAA-MM-DD).
+2. Procure a data na LISTA abaixo. Se não estiver, NÃO publique nada e responda apenas:
+   "Sem vídeo programado para hoje. Ricardo: peça ao Claude os próximos vídeos."
+3. Confira se o episódio já saiu: use o conector Windsor.ai, ferramenta get_data, connector "instagram",
+   fields ["date","media_caption","media_permalink"], date_preset "last_3dT". Se alguma legenda contiver
+   "Episódio N" (o N do dia), NÃO publique de novo: só informe o link existente.
+4. Publique com a ferramenta execute_action do Windsor.ai:
+   connector "instagram", account "17841424719742983", action "create_video_post",
+   params {"video_url": <URL do dia>, "caption": <LEGENDA do dia, exatamente como está>,
+           "thumb_offset": 2500, "share_to_feed": true}
+5. Se der erro, espere 2 minutos e tente mais uma vez. Se falhar de novo, relate o erro exato.
+6. Pegue o link (get_data com fields ["date","media_id","media_permalink"], date_preset "last_1dT",
+   filtrando pelo media_id) e responda em português, em uma linha: "Ep. N publicado: <link>".
+Não faça mais nada: não comente, não responda mensagens, não apague posts, não altere outros dados.
+
+LISTA
+
+=== 2026-11-30 | Ep. 29 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m23p4fe4y9bx7k8b15ve0x/novaterra_orienta_2026-11-30_ep29_voz.mp4
+LEGENDA:
+🚨 AGROTÓXICO NÃO PERDOA IMPROVISO.
+
+Na aplicação de agrotóxicos, a NR-31 estabelece regras de capacitação, proteção e armazenamento. A responsabilidade por garantir essas medidas é do empregador rural.
+
+✅ Só manipula quem foi capacitado
+✅ Proibido para menores de 18, maiores de 60 e gestantes
+✅ Descontaminar roupas e EPIs é dever do empregador
+✅ Respeite o intervalo de reentrada na área tratada
+
+⚠️ Guarde em local trancado, sinalizado e longe de moradias, alimentos e água.
+
+💬 Comente AGRO aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 Na sua propriedade, quem lava a roupa de aplicação?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 29
+
+#NovaTerraOrienta #NovaTerra #NR31 #Agrotoxicos #TrabalhoRural #Agro #SegurancaDoTrabalho #Rolandia
+=== fim 2026-11-30 ===
+
+=== 2026-12-01 | Ep. 30 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m2fyehfm4v0t90b924m6qa/novaterra_orienta_2026-12-01_ep30_voz.mp4
+LEGENDA:
+☀️ SOL FORTE TODO DIA? SUA PELE TAMBÉM É RISCO OCUPACIONAL.
+
+A radiação solar é um dos principais fatores de risco para o câncer de pele, e quem trabalha a céu aberto fica exposto por horas. A NR-21 e a NR-31 exigem medidas de proteção contra a insolação excessiva.
+
+✅ Manga longa e chapéu com proteção de nuca
+✅ Protetor solar reaplicado ao longo da jornada
+✅ Pausas na sombra e água fresca disponível
+✅ Tarefas pesadas fora do sol mais forte (10h às 16h)
+
+⚠️ Mancha ou pinta que mudou? Procure avaliação médica.
+
+💬 Comente SOL aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 Sua equipe tem proteção solar no dia a dia?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 30
+
+#NovaTerraOrienta #NovaTerra #DezembroLaranja #CancerDePele #NR21 #TrabalhoRural #SaudeOcupacional #Rolandia
+=== fim 2026-12-01 ===
+
+=== 2026-12-02 | Ep. 31 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m2fz4dfe18mr52wyprszz7/novaterra_orienta_2026-12-02_ep31_voz.mp4
+LEGENDA:
+🚨 AFASTADO POR 30 DIAS OU MAIS? ANTES DE VOLTAR, EXAME.
+
+A NR-7 determina que o exame de retorno ao trabalho seja realizado antes que o empregado reassuma suas funções quando ficou afastado por 30 dias ou mais por doença ou acidente, de natureza ocupacional ou não.
+
+✅ Afastamento igual ou maior que 30 dias
+✅ Por doença ou acidente, do trabalho ou não
+✅ Exame feito antes de reassumir a função
+✅ O médico avalia se ele está apto para voltar
+
+⚠️ Sem o ASO de retorno, o trabalhador não deve reassumir a função.
+
+💬 Comente RETORNO aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 Seu RH controla a data de volta dos afastados?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 31
+
+#NovaTerraOrienta #NovaTerra #NR7 #PCMSO #ExameDeRetorno #ASO #MedicinaDoTrabalho #Rolandia
+=== fim 2026-12-02 ===
+
+=== 2026-12-03 | Ep. 32 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m2g01jff6bpay24d9xx5e5/novaterra_orienta_2026-12-03_ep32_voz.mp4
+LEGENDA:
+🚨 DEMITIU? O EXAME DEMISSIONAL TEM PRAZO.
+
+Pela NR-7, o exame clínico demissional deve ser feito em até 10 dias contados do término do contrato. Ele pode ser dispensado se o exame ocupacional mais recente foi feito há menos de 135 dias (graus de risco 1 e 2) ou 90 dias (graus 3 e 4).
+
+✅ Fazer em até 10 dias do fim do contrato
+✅ Grau de risco 1 e 2: dispensa se o último exame tem menos de 135 dias
+✅ Grau de risco 3 e 4: dispensa se tem menos de 90 dias
+✅ O resultado vai para o eSocial no S-2220
+
+⚠️ Fora do prazo ou sem exame, a empresa fica exposta a autuação.
+
+💬 Comente DEMISSIONAL aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 Sua empresa agenda o demissional junto com a rescisão?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 32
+
+#NovaTerraOrienta #NovaTerra #NR7 #ExameDemissional #ASO #eSocial #DepartamentoPessoal #Rolandia
+=== fim 2026-12-03 ===
+
+=== 2026-12-04 | Ep. 33 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m2g101et0bnn1mjfzppgwj/novaterra_orienta_2026-12-04_ep33_voz.mp4
+LEGENDA:
+🚨 ACIDENTE DE TRABALHO: A CAT TEM PRAZO DE 1 DIA ÚTIL.
+
+A Lei 8.213/91 determina que a empresa comunique o acidente do trabalho até o primeiro dia útil seguinte ao da ocorrência e, em caso de morte, de imediato. O atraso pode gerar multa.
+
+✅ Prazo: até o 1º dia útil seguinte ao acidente
+✅ Óbito: comunicação imediata
+✅ Vale para acidente de trajeto e doença do trabalho
+✅ No eSocial, a CAT vai pelo evento S-2210
+
+⚠️ Mesmo sem afastamento, o acidente deve ser comunicado.
+
+💬 Comente CAT aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 Na sua empresa, todo mundo sabe quem emite a CAT quando acontece um acidente?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 33
+
+#NovaTerraOrienta #NovaTerra #CAT #AcidenteDeTrabalho #eSocial #S2210 #SegurancaDoTrabalho #Rolandia
+=== fim 2026-12-04 ===
+
+=== 2026-12-05 | Ep. 34 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m2g1rpfect2ear940xrq6n/novaterra_orienta_2026-12-05_ep34_voz.mp4
+LEGENDA:
+🚨 EXAME PERIÓDICO: É TODO ANO OU A CADA 2 ANOS?
+
+A NR-7 define a periodicidade do exame clínico periódico conforme os riscos ocupacionais identificados no PGR e a condição de saúde do trabalhador.
+
+✅ Expostos a riscos do PGR: a cada ano
+✅ Doença crônica que aumenta a suscetibilidade: a cada ano
+✅ Demais empregados: a cada 2 anos
+✅ O médico pode reduzir o intervalo
+
+⚠️ Exames complementares têm periodicidade própria, definida no PCMSO.
+
+💬 Comente PERIÓDICO aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 O exame periódico da sua equipe está em dia?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 34
+
+#NovaTerraOrienta #NovaTerra #NR7 #PCMSO #ExamePeriodico #SaudeOcupacional #RH #Rolandia
+=== fim 2026-12-05 ===
+
+=== 2026-12-06 | Ep. 35 ===
+URL: https://eu1.assets.birdusercontent.com/3vat73sq7w42xzrj2mvzhpcpps/01m8m2g2d1erea585qkyfg7e1h/novaterra_orienta_2026-12-06_ep35_voz.mp4
+LEGENDA:
+🦂 CALOR E CHUVA TRAZEM COBRA E ESCORPIÃO PARA PERTO DO TRABALHO.
+
+Os acidentes com animais peçonhentos aumentam nos meses quentes e chuvosos. No trabalho rural, esse risco deve estar no inventário do PGRTR, com medidas de prevenção e atendimento.
+
+✅ Bota, perneira e luva nas atividades de risco
+✅ Olhe antes de pôr a mão em buracos, pilhas e entulho
+✅ Área limpa, sem lixo e sem mato alto
+✅ Sacuda roupas, calçados e luvas antes de usar
+
+⚠️ Picada? Lave com água e sabão e vá ao hospital. Não corte, não amarre, não chupe.
+
+💬 Comente CAMPO aqui embaixo que a nossa equipe te responde. Ou chame no WhatsApp: (43) 99987-6962
+
+👉 Você já encontrou escorpião ou cobra no local de trabalho?
+
+🎙️ Narração com voz gerada por IA.
+
+NovaTerra — Cuidando de pessoas. Protegendo futuros.
+📍 Rolândia – PR | 🎬 NovaTerra Orienta – Episódio 35
+
+#NovaTerraOrienta #NovaTerra #AnimaisPeconhentos #NR31 #TrabalhoRural #PrevencaoDeAcidentes #SST #Rolandia
+=== fim 2026-12-06 ===
