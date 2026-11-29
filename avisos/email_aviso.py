@@ -10,8 +10,8 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-WHATSAPP_NOVATERRA = "5543984776628"           # WhatsApp Business Operacional NovaTerra
-WHATSAPP_EXIBIDO = "(43) 98477-6628"
+WHATSAPP_NOVATERRA = "5543999876962"   # número conectado no Bird ("Operacional NovaTerra", +554399876962)
+WHATSAPP_EXIBIDO = "(43) 99987-6962"
 ENDERECO = "R. Santos Dumont, 690 – Centro – Rolândia/PR"
 SITE = "novaterraseg.com.br"
 SLOGAN = "Cuidando de pessoas. Protegendo futuros."

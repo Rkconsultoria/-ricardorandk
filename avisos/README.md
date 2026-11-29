@@ -22,9 +22,9 @@ Motivos:
 
 | Item | Situação |
 |---|---|
-| WhatsApp Business "Operacional NovaTerra" +55 43 98477-6628 no Bird | **pendente**: conectar no painel do Bird (coexistência, o app continua funcionando) |
-| Modelos de WhatsApp `aviso_vencimento_sst` e `documentos_prontos_sst` (utility, pt-BR) | dependem do número conectado, depois vão para aprovação da Meta |
-| Domínio `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; **pendente**: publicar no DNS da Hostinger o DKIM, o `send` (CNAME) e o `_dmarc`. Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
+| WhatsApp Business "Operacional NovaTerra" (43) 99987-6962 no Bird (`+554399876962`, WABA 1801573967911524) | **conectado** em 29/11/2026 (coexistência, o app continua funcionando) |
+| Modelos de WhatsApp `aviso_vencimento_sst` e `documentos_prontos_sst` (utility, pt-BR) | enviados para a Meta em 29/11/2026; **aguardando aprovação** |
+| Domínio `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; `_dmarc` verificado; **pendente**: publicar no DNS da Hostinger o DKIM e o `send` (CNAME). Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
 | Remetente e resposta dos e-mails | **pendente**: definir a caixa da Hostinger (ex.: contato@novaterraseg.com.br) |
 | Chave de API do Bird para o `entrega.py` (anexos) | **pendente**: salvar como credencial da sessão para `eu1.platform.bird.com` |
 | E-mail da contabilidade de cada cliente | **pendente**: cadastrar no eSST ou informar |
@@ -87,7 +87,7 @@ python3 avisos/email_aviso.py fila.json previa/      # prévias HTML dos e-mails
 
 ### Envio de cada aviso
 
-- **WhatsApp**: `whatsapp_send`, `from` +5543984776628, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `pendencias` (= campo `resumo`), com `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
+- **WhatsApp**: `whatsapp_send`, `from` +554399876962, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `pendencias` (= campo `resumo`), com `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
 - **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` na caixa da Hostinger, assunto, HTML e texto de `email_aviso.py`, com o mesmo `reference`, `metadata` e `tags`.
 - Quem responder **SAIR** vai para a lista de bloqueio do Bird (`whatsapp_suppressions_add` / `email_suppressions_add`).
 
