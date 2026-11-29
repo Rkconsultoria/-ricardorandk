@@ -24,8 +24,9 @@ Motivos:
 |---|---|
 | WhatsApp Business "Operacional NovaTerra" (43) 99987-6962 no Bird (`+554399876962`, WABA 1801573967911524) | **conectado** em 29/11/2026 (coexistência, o app continua funcionando) |
 | Modelos de WhatsApp `aviso_vencimento_sst` e `documentos_prontos_sst` (utility, pt-BR) | **aprovados pela Meta** em 29/11/2026, prontos para envio |
-| Domínio `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; `_dmarc` e `send` verificados; DKIM publicado na Hostinger em 29/11/2026 (aguardando a releitura do Bird). Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
+| Domínio `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | **verificado** em 29/11/2026 (DKIM, `send` e `_dmarc`). Primeiro e-mail de teste enviado para adm@ em 29/11/2026. Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
 | Remetente e resposta dos e-mails | `NovaTerra <adm@novaterraseg.com.br>` (caixa da Hostinger; as respostas caem nela) |
+| Saldo da carteira do Bird (WhatsApp é pago por mensagem) | **pendente**: recarregar em Billing; sem saldo o WhatsApp é recusado (erro E07001) |
 | Chave de API do Bird para o `entrega.py` (anexos) | **pendente**: salvar como credencial da sessão para `eu1.platform.bird.com` |
 | E-mail da contabilidade de cada cliente | **pendente**: cadastrar no eSST ou informar |
 | Acesso ao eSST | **pendente**: Remote Control do app Claude no computador, ou planilha exportada |
