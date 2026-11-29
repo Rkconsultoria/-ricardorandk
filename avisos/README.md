@@ -88,6 +88,10 @@ python3 avisos/email_aviso.py fila.json previa/      # prévias HTML dos e-mails
 
 ### Envio de cada aviso
 
+**WhatsApp sem custo (manual):** `python3 avisos/links_whatsapp.py fila.json avisos.html` gera uma página com um botão por cliente. Cada botão abre o WhatsApp Web ou o app na conversa do cliente, com a mensagem pronta; a pessoa confere e aperta Enviar. Mensagem enviada à mão pelo WhatsApp Business não tem custo. **Não** automatizar o WhatsApp Web (robô, extensão ou biblioteca não oficial): viola os termos do WhatsApp e o número pode ser bloqueado.
+
+**WhatsApp automático (pago, cerca de US$ 0,012 por mensagem):**
+
 - **WhatsApp**: `whatsapp_send`, `from` +554399876962, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `pendencias` (= campo `resumo`), com `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
 - **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` `NovaTerra <adm@novaterraseg.com.br>`, assunto, HTML e texto de `email_aviso.py`, com o mesmo `reference`, `metadata` e `tags`.
 - Quem responder **SAIR** vai para a lista de bloqueio do Bird (`whatsapp_suppressions_add` / `email_suppressions_add`).
