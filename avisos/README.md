@@ -11,9 +11,10 @@ Os dois canais saem pelo **Bird** (workspace "Novaterra medicina e seguranca do 
 
 | Item | Situação |
 |---|---|
-| Número de WhatsApp da NOVATERRA (43) 99987-6962 no Bird | **pendente**: conectar no painel do Bird (coexistência com o WhatsApp Business) |
+| WhatsApp Business "Operacional NovaTerra" +55 43 98477-6628 no Bird | **pendente**: conectar no painel do Bird (coexistência, o app continua funcionando) |
 | Modelo de WhatsApp `aviso_vencimento_sst` (utility, pt-BR) | depende do número conectado, depois vai para aprovação da Meta |
-| Domínio de e-mail (o da Hostinger) no Bird | **pendente**: informar o domínio e publicar os registros DNS no hPanel |
+| Domínio de e-mail `novaterraseg.com.br` no Bird (`dom_01m8m68etee72vygp9dxzf7nz2`) | cadastrado em 29/11/2026; **pendente**: publicar DKIM, `send` (CNAME) e `_dmarc` no DNS da Hostinger. Não publicar os MX do Bird (tirariam o e-mail da Hostinger) nem o CNAME `links` (rastreio desligado) |
+| Remetente e resposta dos e-mails | **pendente**: definir a caixa da Hostinger (ex.: contato@novaterraseg.com.br) |
 | Acesso ao eSST | **pendente**: Remote Control do app Claude no computador, ou planilha exportada |
 
 ## Quando avisa
@@ -75,8 +76,8 @@ em `metadata.marcos`, a lista de marcos daquele aviso.
 2. Ler no Bird os avisos já enviados (`whatsapp_list` e `email_list` com `reference` aviso-sst-*) e gravar `enviados.json`.
 3. Rodar `fila.py`.
 4. Para cada aviso:
-   - **WhatsApp**: `whatsapp_send` com `from` +5543999876962, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `documentos` (= campo `resumo`), mais `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
-   - **E-mail**: `email_send`, categoria `transactional`, remetente no domínio da NOVATERRA, `reply_to` na caixa da Hostinger, assunto, HTML e texto vindos de `email_aviso.py`, e os mesmos `reference`, `metadata` e `tags`.
+   - **WhatsApp**: `whatsapp_send` com `from` +5543984776628, modelo `aviso_vencimento_sst` em pt-BR, parâmetros `contato`, `empresa` e `documentos` (= campo `resumo`), mais `reference`, `metadata.marcos` e `tags.tipo = aviso_vencimento`.
+   - **E-mail**: `email_send`, categoria `transactional`, remetente e `reply_to` na caixa da Hostinger em `novaterraseg.com.br`, assunto, HTML e texto vindos de `email_aviso.py`, e os mesmos `reference`, `metadata` e `tags`.
 5. Relatório da rodada: quantos avisos saíram por canal, falhas de entrega e a lista corrigir cadastro.
 6. Quem responder **SAIR** vai para a lista de bloqueio do Bird (`whatsapp_suppressions_add` / `email_suppressions_add`).
 

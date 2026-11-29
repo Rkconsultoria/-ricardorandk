@@ -10,8 +10,10 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-WHATSAPP_NOVATERRA = "5543999876962"           # (43) 99987-6962
-WHATSAPP_EXIBIDO = "(43) 99987-6962"
+WHATSAPP_NOVATERRA = "5543984776628"           # WhatsApp Business Operacional NovaTerra
+WHATSAPP_EXIBIDO = "(43) 98477-6628"
+ENDERECO = "R. Santos Dumont, 690 – Centro – Rolândia/PR"
+SITE = "novaterraseg.com.br"
 SLOGAN = "Cuidando de pessoas. Protegendo futuros."
 
 NOME_DOC = {
@@ -94,7 +96,7 @@ def montar_email(a):
     <tr><td align="center" style="padding:6px 28px 26px;color:{C['cinza']};font-size:13px;">ou responda este e-mail que a nossa equipe retorna.</td></tr>
     <tr><td style="background:{C['escuro']};padding:18px 28px;color:#BFD6D8;font-size:12px;line-height:1.6;">
       <strong style="color:#FFFFFF;">NOVATERRA Segurança e Medicina do Trabalho</strong><br>
-      Rolândia/PR · WhatsApp {WHATSAPP_EXIBIDO}<br>
+      {ENDERECO}<br>WhatsApp {WHATSAPP_EXIBIDO} · <a href="https://www.{SITE}" style="color:#BFD6D8;">{SITE}</a><br>
       <span style="color:{C['amarelo']};">{SLOGAN}</span>
     </td></tr>
   </table>
@@ -111,7 +113,7 @@ def montar_email(a):
         "Documento fora da validade deixa a empresa exposta a autuação na fiscalização do trabalho "
         "e com informações desatualizadas no eSocial (S‑2240). Vamos agendar a revisão?", "",
         f"Agende pelo WhatsApp: {link_wa}", "ou responda este e-mail que a nossa equipe retorna.", "",
-        "NOVATERRA Segurança e Medicina do Trabalho", f"Rolândia/PR · WhatsApp {WHATSAPP_EXIBIDO}", SLOGAN, "",
+        "NOVATERRA Segurança e Medicina do Trabalho", ENDERECO, f"WhatsApp {WHATSAPP_EXIBIDO} · {SITE}", SLOGAN, "",
         f"Você recebe este aviso porque a {a['empresa']} é cliente da NOVATERRA. "
         "Para não receber mais, responda com a palavra SAIR.",
     ])
