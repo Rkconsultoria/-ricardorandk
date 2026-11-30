@@ -85,8 +85,8 @@ def checar_email(v):
 
 
 def checar_whatsapp(numeros, uf):
-    """Primeiro celular válido entre os números; senão, o motivo do primeiro."""
-    motivos = []
+    """Primeiro celular válido; senão um fixo (pode ter WhatsApp Business); senão o motivo."""
+    motivos, fixo = [], None
     for n in numeros:
         if not n:
             continue
@@ -95,9 +95,14 @@ def checar_whatsapp(numeros, uf):
             if not parte:
                 continue
             ok, motivo = celular(parte, uf)
-            if ok:
+            if ok and not motivo:
                 return "ok", ok
-            motivos.append(motivo)
+            if ok and not fixo:
+                fixo = ok
+            elif not ok:
+                motivos.append(motivo)
+    if fixo:
+        return "fixo: confirmar WhatsApp no 1º envio", fixo
     return (motivos[0] if motivos else "falta"), ""
 
 
@@ -118,14 +123,17 @@ def analisar(df):
         st_cont_wa, _ = checar_whatsapp([cont_tel], uf) if cont_tel else ("falta", "")
         st_cont_email = checar_email(val(r, m["cont_email"])) if m["cont_email"] else "sem campo no export"
 
+        # Fixo conta como WhatsApp a confirmar (pode ser WhatsApp Business): não se cobra.
+        wa_ok = st_wa == "ok" or st_wa.startswith("fixo")
+        cont_wa_ok = st_cont_wa == "ok" or st_cont_wa.startswith("fixo")
         pedir = []
         if st_email != "ok":
             pedir.append("e-mail do responsável")
-        if st_wa != "ok":
+        if not wa_ok:
             pedir.append("celular com WhatsApp do responsável")
-        if st_cont_wa != "ok" and st_cont_email != "ok":
+        if not cont_wa_ok and st_cont_email != "ok":
             pedir.append("telefone/WhatsApp e e-mail da contabilidade")
-        elif st_cont_wa != "ok":
+        elif not cont_wa_ok:
             pedir.append("celular com WhatsApp da contabilidade")
         elif st_cont_email not in ("ok", "sem campo no export"):
             pedir.append("e-mail da contabilidade")

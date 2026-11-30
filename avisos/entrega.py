@@ -104,6 +104,7 @@ def preparar(dados):
         numero, motivo = celular(tel, c.get("uf") if quem == "cliente" else cont.get("uf"))
         if motivo:
             problemas.append(f"WhatsApp {quem}: {motivo}")
+        if not numero:
             continue
         whatsapp.append({"para": quem, "to": numero, "template": "documentos_prontos_sst",
                          "parameters": {"contato": nome, "empresa": c["empresa"],

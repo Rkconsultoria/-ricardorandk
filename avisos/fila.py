@@ -83,8 +83,15 @@ def lista(itens, limite=None):
     return itens[0] if len(itens) == 1 else ", ".join(itens[:-1]) + " e " + itens[-1]
 
 
+FIXO = "telefone fixo: recebe só se tiver WhatsApp Business (confirmar no 1º envio)"
+
+
 def celular(telefone, uf):
-    """Devolve (+55..., None) se for celular válido, ou (None, motivo)."""
+    """Número para WhatsApp.
+
+    Devolve (+55..., None) para celular válido; (+55..., aviso) para telefone fixo,
+    que pode ter WhatsApp Business e é tentado; (None, motivo) quando não dá para usar.
+    """
     if not telefone:
         return None, "sem telefone"
     n = re.sub(r"\D", "", str(telefone))
@@ -96,9 +103,10 @@ def celular(telefone, uf):
     # ganhou o 9 na frente (no PR, em 2016). Acrescenta o 9 em vez de descartar.
     if len(n) == 10 and n[2] in "6789":
         n = ddd + "9" + n[2:]
-    if len(n) == 10:
-        problemas.append("telefone fixo, sem WhatsApp")
-    elif len(n) != 11 or n[2] != "9":
+    fixo = len(n) == 10 and n[2] in "2345"
+    if len(n) == 10 and not fixo:
+        problemas.append("telefone inválido")
+    elif len(n) != 10 and (len(n) != 11 or n[2] != "9"):
         problemas.append("telefone incompleto ou inválido")
     if len(n) >= 10:
         if ddd not in UF_POR_DDD:
@@ -108,6 +116,8 @@ def celular(telefone, uf):
                              f"cliente é de {uf.upper()}")
     if problemas:
         return None, "; ".join(problemas) + f" ({telefone})"
+    if fixo:
+        return "+55" + n, f"{FIXO} ({telefone})"
     return "+55" + n, None
 
 
