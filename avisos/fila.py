@@ -92,9 +92,12 @@ def celular(telefone, uf):
         n = n[2:]
     n = n.lstrip("0")
     ddd, problemas = n[:2], []
+    # Celular no formato antigo (8 dígitos começando com 6-9): todo celular do Brasil
+    # ganhou o 9 na frente (no PR, em 2016). Acrescenta o 9 em vez de descartar.
+    if len(n) == 10 and n[2] in "6789":
+        n = ddd + "9" + n[2:]
     if len(n) == 10:
-        problemas.append("celular sem o 9 na frente" if n[2] in "6789"
-                         else "telefone fixo, sem WhatsApp")
+        problemas.append("telefone fixo, sem WhatsApp")
     elif len(n) != 11 or n[2] != "9":
         problemas.append("telefone incompleto ou inválido")
     if len(n) >= 10:
