@@ -42,6 +42,20 @@ Como funcionou em 30/11/2026 (macOS): `osascript -l JavaScript` com o código da
 
 **Limite conhecido:** no MacBook, a proteção (auto mode) do Claude Code deixou LER, mas **bloqueou GRAVAR** no eSST por script. Para editar cadastro (por exemplo, acrescentar o 9 nos celulares), use as ferramentas da extensão Claude no Chrome, se estiverem disponíveis, ou peça à equipe. Antes de qualquer gravação em lote, faça uma cópia de segurança das fichas em `~/NovaTerra/Backups/` e teste em uma empresa.
 
+## Como operar o navegador do Ricardo (Chrome no Mac, sem ele precisar clicar)
+
+Foi assim que, em 29/11/2026, os registros DNS do e-mail foram configurados na Hostinger e, em 30/11/2026, o cadastro do eSST foi lido:
+
+1. Conectar a sessão ao computador (Remote Control) e rodar os comandos nele (`_host`).
+2. Achar a aba pelo endereço: `osascript` → `tell application "Google Chrome"`, percorrer `windows`/`tabs` e escolher a que tem a URL certa. Para não atrapalhar quem está usando, abrir uma aba nova (`make new tab with properties {URL:...}`).
+3. Ler a página: `execute t javascript "..."` (ou JXA: `osascript -l JavaScript`, com `aba.execute({javascript: "(" + fn.toString() + ")()"})`, o que evita problema com aspas). Listar os campos do formulário por `id`/`name` antes de mexer.
+4. Preencher campo: setter nativo do `value` (`Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set`) e disparar `input`, `change` e `blur`. Listas suspensas customizadas: clicar no campo e depois na opção (`mousedown`, `mouseup`, `click`).
+5. Conferir os valores lidos de volta e só então clicar no botão de salvar. Em diálogo de confirmação (ex.: "Excluir"), checar o texto do diálogo antes de confirmar.
+6. Verificar o resultado fora da tela: recarregar a página e ler de novo, e conferir no serviço (ex.: `email_domains_verify` e `email_tools_audit` do Bird para DNS).
+7. Antes de editar em lote: cópia de segurança e teste em um registro só.
+
+Limites: o site precisa estar logado (se cair na tela de login, pedir ao Ricardo para entrar; não digitar senha de site). A proteção (auto mode) do Claude Code no computador decide o que passa: na Hostinger as edições passaram, com aprovação do Ricardo; no eSST, a leitura passou e a gravação foi bloqueada. Bloqueio não se contorna: avisar o Ricardo.
+
 ## Fluxo 1: avisos de vencimento (rodada semanal, segunda de manhã)
 
 1. Ler no eSST as empresas ativas e o que vence de cada uma (documentos, treinamentos com o nome do trabalhador, ASO, ações do plano de ação, procurações).
