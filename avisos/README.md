@@ -158,3 +158,11 @@ Parâmetro de modelo não aceita quebra de linha, por isso as listas vão numa l
 
 - WhatsApp utility para o Brasil: cerca de US$ 0,012 por mensagem (Bird US$ 0,005 + Meta US$ 0,0068). Se a Meta reclassificar o modelo como marketing: cerca de US$ 0,068.
 - E-mail: plano gratuito do Bird com 1.000 e-mails por mês e no máximo 50 por dia. Se a carteira passar disso, o plano Startup custa US$ 15 por mês.
+
+## Decisões de 30/11/2026
+
+- **Avisos de vencimento por e-mail ficam com os alertas automáticos do próprio eSST** (ligados em 286 das 385 empresas ativas). A rotina daqui cuida do **WhatsApp** e da **cópia para a contabilidade**, para o cliente não receber aviso duplicado.
+- **Computador principal: iMac de RICARDO.** Relatórios e cópias de segurança ficam em `~/NovaTerra/` no computador principal, nunca neste repositório público.
+- **Celular sem o 9** (formato antigo): a rotina acrescenta o 9. **Telefone fixo** é tentado no WhatsApp (pode ser WhatsApp Business) e confirmado no primeiro envio.
+- Levantamento de 30/11/2026 no eSST (Cadastros > Empregadores, só ativas): 385 empresas; 234 prontas para envio; 151 a cobrar, sendo 148 sem contabilidade cadastrada e 19 sem WhatsApp do responsável; 166 celulares sem o 9 a corrigir no cadastro.
+- Fonte dos contatos no eSST: `/eSST/empregadores/json` (lista) e `/eSST/empregadores/edit/{id}` (ficha: `telefone`, `email`, `contatos[]`, `contabilidades[]`, `whatsappFinanceiro`, campos `alerta*`/`email*`).
