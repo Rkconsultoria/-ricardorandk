@@ -50,6 +50,8 @@ Antes de publicar, a rotina confere se o episódio do dia já foi postado
 - **Todo vídeo termina com o bordão falado "NovaTerra: cuidando de pessoas, protegendo futuros."**,
   com logo, nome e slogan entrando junto (texto em `textos.py`). Pedido do Ricardo: obrigatório.
 - A legenda leva "🎙️ Narração com voz gerada por IA." (regra da Meta para áudio sintético).
+- **Marcar sempre @greicekellyzambrimda e @ricardosilvainspira.** Em foto e carrossel: `collaborators` (convite de colaboração).
+  Em reel o conector não aceita colaboradores: vai em `user_tags`.
 
 ## Regras de conteúdo
 
