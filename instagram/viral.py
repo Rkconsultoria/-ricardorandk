@@ -557,14 +557,20 @@ def renderizar_voz(e, saida, palavras, seg, fim_voz, audio_voz, previa=False):
     with tempfile.TemporaryDirectory() as tmp:
         trilha = Path(tmp) / "trilha.wav"
         gerar_trilha(dur, ep=e["ep"], whooshes=trocas, pops=pops, caminho=trilha)
-        filtro = ("[1:a]aresample=48000,highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2.5,"
-                  "acompressor=threshold=-18dB:ratio=2.5:attack=5:release=120,"
-                  "loudnorm=I=-15:TP=-1.5:LRA=9[v];"
-                  "[2:a]volume=0.20[m];"
-                  "[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]")
+        # Voz tratada num passo separado e estendida com silêncio até o fim do vídeo.
+        # (Com o loudnorm dentro da mixagem, a voz caía ~10 dB nos últimos 3 s e o bordão quase sumia.)
+        voz = Path(tmp) / "voz.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(audio_voz), "-af",
+                        "aresample=48000,highpass=f=70,equalizer=f=160:t=q:w=1:g=2,"
+                        "equalizer=f=3200:t=q:w=1.2:g=2.5,"
+                        "acompressor=threshold=-18dB:ratio=2.5:attack=5:release=120,"
+                        f"loudnorm=I=-15:TP=-1.5:LRA=9,apad=whole_dur={dur + 0.5:.2f}",
+                        "-ar", "48000", "-ac", "1", str(voz)], check=True)
+        filtro = ("[2:a]volume=0.20[m];"
+                  "[1:a][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error",
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{G.W}x{G.H}", "-r", str(G.FPS), "-i", "-",
-               "-i", str(audio_voz), "-i", str(trilha),
+               "-i", str(voz), "-i", str(trilha),
                "-filter_complex", filtro, "-map", "0:v", "-map", "[a]",
                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                "-profile:v", "high", "-level", "4.1", "-g", str(G.FPS * 2),
