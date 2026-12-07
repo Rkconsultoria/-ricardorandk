@@ -329,6 +329,75 @@ def _gatilhos(e, palavras):
     return tempos
 
 
+class ElemVideo:
+    """Janela com imagens reais (ex.: tour da clínica), quadros JPEG pré-extraídos."""
+
+    def __init__(self, quadros, x, y, w, h, t_in, t_out, fps=30):
+        self.q, self.x, self.y, self.w, self.h = quadros, x, y, w, h
+        self.t_in, self.t_out, self.fps = t_in, t_out, fps
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=34, fill=255)
+        self.mask = m
+        grad = Image.new("L", (1, h), 0)
+        for yy in range(h):
+            grad.putpixel((0, yy), int(170 * G.clamp((yy - h * 0.45) / (h * 0.55)) ** 1.4))
+        self.sombra_baixo = Image.merge("RGBA", [Image.new("L", (w, h), c) for c in G.COR["escuro"]] +
+                                        [grad.resize((w, h))])
+        self.borda = Image.new("RGBA", (w + 12, h + 12), (0, 0, 0, 0))
+        ImageDraw.Draw(self.borda).rounded_rectangle((0, 0, w + 11, h + 11), radius=40, fill=G.COR["amarelo"])
+        self._cache = (None, None)
+
+    def quadro(self, i):
+        i = max(0, min(len(self.q) - 1, i))
+        if self._cache[0] != i:
+            im = Image.open(self.q[i]).convert("RGBA")
+            im.alpha_composite(self.sombra_baixo)
+            im.putalpha(self.mask)
+            self._cache = (i, im)
+        return self._cache[1]
+
+    def desenhar(self, frame, t):
+        if t < self.t_in or t >= self.t_out:
+            return
+        p = G.clamp((t - self.t_in) / 0.32)
+        q = G.clamp((self.t_out - t) / 0.22)
+        a = G.ease_out(p) * q
+        s = 0.86 + 0.14 * G.ease_back(p)
+        im = self.quadro(int((t - self.t_in) * self.fps))
+        bo = self.borda
+        if s < 0.999:
+            im = im.resize((max(1, int(self.w * s)), max(1, int(self.h * s))), Image.BILINEAR)
+            bo = bo.resize((max(1, int(bo.width * s)), max(1, int(bo.height * s))), Image.BILINEAR)
+        cx, cy = self.x + self.w / 2, self.y + self.h / 2
+        G.colar(frame, G.com_alpha(bo, a), cx - bo.width / 2, cy - bo.height / 2)
+        G.colar(frame, G.com_alpha(im, a), cx - im.width / 2, cy - im.height / 2)
+
+
+def chip(tipo, txt, tam=40):
+    ic = int(tam * 1.2)
+    if tipo == "pilula":
+        return G.pilula(txt.replace("*", ""), tam, fundo=G.COR["amarelo"], cor=G.COR["escuro"])
+    timg, _ = G.texto_rico(txt, "Bold", tam, G.LARG, G.COR["escuro"], G.COR["verde"])
+    larg = int(max(G.fonte("Bold", tam).getlength(txt.replace("*", "")), 10)) + ic + 22 + 52
+    h = ic + 28
+    img = Image.new("RGBA", (larg, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, larg - 1, h - 1), radius=h // 2, fill=(255, 255, 255, 248))
+    img.alpha_composite(_icone(tipo, ic), (14, 14))
+    img.alpha_composite(timg.crop((0, 0, larg - ic - 36, timg.height)), (14 + ic + 16, (h - timg.height) // 2 + 2))
+    return img
+
+
+def extrair_quadros(cfg, dur, w, h, pasta):
+    """Recorta a faixa central do vídeo (sem marca d'água nem letreiros) no tamanho da janela."""
+    x, y, cw, ch = cfg["recorte"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(cfg.get("ini", 0)), "-t", f"{dur:.2f}",
+                    "-i", str(BASE / cfg["arquivo"]),
+                    "-vf", f"crop={cw}:{ch}:{x}:{y},scale={w}:{h}:flags=lanczos,fps=30,eq=saturation=1.08",
+                    "-q:v", "3", str(Path(pasta) / "q%04d.jpg")], check=True)
+    return sorted(str(p) for p in Path(pasta).glob("q*.jpg"))
+
+
 def montar_ricardo(e, seg, fim_voz, palavras):
     C, MX, LARG = G.COR, G.MX, G.LARG
     T = seg
@@ -353,6 +422,18 @@ def montar_ricardo(e, seg, fim_voz, palavras):
     els.append(ElemV(tts, MX - mt, y_tt - mt, T[1], T[i_cta], "pop"))
     palco0 = y_tt + tt.height + 44
 
+    janela = None
+    if e.get("video_fundo"):
+        wv, hv = LARG, int(ZONA_FIM_VOZ - 24 - palco0)
+        cfg = e["video_fundo"]
+        pasta = Path(tempfile.mkdtemp(prefix="quadros_"))
+        import atexit
+        import shutil
+        atexit.register(shutil.rmtree, pasta, True)
+        quadros = extrair_quadros(cfg, T[i_cta] - T[1] + 0.6, wv, hv, pasta)
+        janela = (MX, palco0, wv, hv)
+        els.append(ElemVideo(quadros, MX, palco0, wv, hv, T[1], T[i_cta]))
+
     # cartões por grupo; um grupo novo limpa o anterior
     tempos = _gatilhos(e, palavras)
     cenas = [dict(c, t=t) for c, t in zip(e["cenas"], tempos)]
@@ -363,6 +444,15 @@ def montar_ricardo(e, seg, fim_voz, palavras):
     for gi, g in enumerate(ordem):
         cs = grupos[g]
         fim_g = grupos[ordem[gi + 1]][0]["t"] if gi + 1 < len(ordem) else T[i_cta]
+        if janela:  # sobre as imagens: chips empilhados no canto de baixo da janela
+            jx, jy, jw, jh = janela
+            imgs = [chip(c["tipo"], c["texto"]) for c in cs]
+            y = jy + jh - 26 - sum(i.height for i in imgs) - 12 * (len(imgs) - 1)
+            for c, img in zip(cs, imgs):
+                im, m = G.sombra(img, 12, 6, 110)
+                els.append(ElemV(im, jx + 26 - m, y - m, c["t"], fim_g, "pop"))
+                y += img.height + 12
+            continue
         limite = ZONA_FIM_VOZ - 24
         for tam, pad, ic in TAMANHOS:
             gap_c = 22 if pad >= 30 else 16

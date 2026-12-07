@@ -4,3 +4,6 @@ instagram/vozes/*.mp3
 __pycache__/
 *.pyc
 *.wav
+
+# Tour da clínica (baixado do reel de 02/12 da própria conta); não vai para o git
+instagram/marca/clinica_tour.mp4

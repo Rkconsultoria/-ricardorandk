@@ -53,6 +53,19 @@ Antes de publicar, a rotina confere se o episódio do dia já foi postado
 - **Marcar sempre @greicekellyzambrimda e @ricardosilvainspira.** Em foto e carrossel: `collaborators` (convite de colaboração).
   Em reel o conector não aceita colaboradores: vai em `user_tags`.
 
+## Roteiros enviados pelo Ricardo (`"formato": "ricardo"`)
+
+Usado nos Ep. 36 a 40 (PDF de 07/12/2026). No `calendario.json`:
+
+- `roteiro`: o texto narrado **palavra por palavra**, uma fala por linha; a última é o CTA. O bordão entra depois.
+- `texto_tela`: a frase exata que fica na tela durante o desenvolvimento (`|` só quebra a linha).
+- `cenas`: cartões que entram quando a palavra `em` é falada no trecho `seg`.
+  Tipos: `x` (erro), `check`, `pergunta`, `alerta` e `pilula`. Um `grupo` novo limpa os cartões anteriores.
+- `cta`: linha1 + destaque + linha2 na tela; `legenda` e `emoji` vão para a legenda do post.
+- `video_fundo` (opcional): janela com imagens reais. O Ep. 40 usa `marca/clinica_tour.mp4`, baixado do reel
+  de 02/12 da própria conta (fora do git). O recorte tira a marca d'água e os letreiros do vídeo original.
+- A legenda falada fica ligada até o fim, a voz é um pouco mais calma e a capa mostra o episódio e a norma.
+
 ## Regras de conteúdo
 
 - Citar só o que a norma diz. Na dúvida, falar de forma geral, sem número de item.

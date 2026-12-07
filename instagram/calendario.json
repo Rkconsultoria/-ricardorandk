@@ -754,7 +754,18 @@
       "#MedicinaDoTrabalho",
       "#SaudeOcupacional",
       "#Rolandia"
-    ]
+    ],
+    "video_fundo": {
+      "arquivo": "marca/clinica_tour.mp4",
+      "ini": 2.0,
+      "recorte": [
+        0,
+        170,
+        720,
+        525
+      ],
+      "origem": "Reel 'Vem conhecer a NOVATERRA por dentro' (02/12/2026) da própria conta"
+    }
   },
   {
     "data": "2026-12-12",
