@@ -299,192 +299,461 @@
   {
     "data": "2026-12-07",
     "ep": 36,
-    "norma": "NR-7",
-    "palavra": "SOCORRO",
+    "formato": "ricardo",
+    "fonte": "Roteiro do Ricardo (PDF de 07/12/2026), narração palavra por palavra",
+    "norma": "EP36 • NR-6",
+    "palavra": "EPI",
     "status": "pendente",
-    "gancho": "Se alguém se machucar *agora*, sua empresa sabe o que *fazer*?",
-    "subgancho": "A NR-7 exige material e pessoa treinada.",
-    "titulo_lista": "Tenha na empresa:",
-    "itens": [
-      "Material de primeiros socorros adequado à atividade",
-      "Guardado em local de fácil acesso",
-      "Sob os cuidados de *pessoa treinada*",
-      "Telefones visíveis: SAMU *192* e Bombeiros *193*"
+    "emoji": "⛑️",
+    "gancho": "Esse capacete *protege* ou só *enfeita*?",
+    "texto_tela": "EPI VENCIDO|*NÃO PROTEGE*",
+    "roteiro": [
+      "Esse capacete protege ou só enfeita?",
+      "EPI vencido, rasgado ou do tamanho errado não protege, só dá falsa sensação de segurança.",
+      "Quem confere isso na sua empresa?",
+      "Capacete, luva e cinto têm validade e têm tamanho certo.",
+      "Se ninguém confere, o risco continua lá.",
+      "Comente EPI que eu te mando o checklist de conferência."
     ],
-    "alerta": "Primeiros socorros *não substituem* o atendimento médico.",
-    "intro": "A NR-7 determina que todo estabelecimento tenha material de primeiros socorros compatível com as atividades, guardado em local adequado e aos cuidados de pessoa treinada.",
-    "pergunta": "Na sua empresa, quem é o responsável pela caixa de primeiros socorros?",
+    "cenas": [
+      {
+        "seg": 1,
+        "em": "vencido",
+        "tipo": "x",
+        "texto": "*Vencido*"
+      },
+      {
+        "seg": 1,
+        "em": "rasgado",
+        "tipo": "x",
+        "texto": "*Rasgado*"
+      },
+      {
+        "seg": 1,
+        "em": "tamanho",
+        "tipo": "x",
+        "texto": "Do *tamanho errado*"
+      },
+      {
+        "seg": 2,
+        "em": "Quem",
+        "tipo": "pergunta",
+        "texto": "Quem *confere* isso na sua empresa?",
+        "grupo": 2
+      },
+      {
+        "seg": 3,
+        "em": "Capacete",
+        "tipo": "check",
+        "texto": "Capacete, luva e cinto",
+        "grupo": 3
+      },
+      {
+        "seg": 3,
+        "em": "validade",
+        "tipo": "check",
+        "texto": "Têm *validade*",
+        "grupo": 3
+      },
+      {
+        "seg": 3,
+        "em": "tamanho",
+        "tipo": "check",
+        "texto": "Têm *tamanho certo*",
+        "grupo": 3
+      },
+      {
+        "seg": 4,
+        "em": "Se",
+        "tipo": "alerta",
+        "texto": "Se ninguém confere, *o risco continua lá.*",
+        "grupo": 4
+      }
+    ],
+    "cta": {
+      "linha1": "Comente",
+      "destaque": "EPI",
+      "linha2": "e receba o checklist",
+      "emoji": "💬",
+      "legenda": "Comente EPI aqui embaixo que a gente te manda o checklist de conferência. Ou chame no WhatsApp: (43) 99987-6962"
+    },
+    "intro": "EPI vencido, rasgado ou do tamanho errado não protege: só dá falsa sensação de segurança. A NR-6 exige EPI adequado ao risco, em perfeito estado de conservação e funcionamento, com troca imediata quando danificado ou extraviado.",
+    "itens": [
+      "Confira a validade e o CA de cada EPI",
+      "Troque na hora o que estiver rasgado, rachado ou danificado",
+      "Tamanho certo para cada trabalhador",
+      "Registre a entrega na ficha de EPI"
+    ],
+    "alerta": "EPI que não serve no trabalhador não protege o trabalhador.",
+    "pergunta": "Quem confere os EPIs na sua empresa?",
     "hashtags": [
       "#NovaTerraOrienta",
       "#NovaTerra",
-      "#PrimeirosSocorros",
-      "#NR7",
+      "#NR6",
+      "#EPI",
       "#SegurancaDoTrabalho",
-      "#Emergencia",
+      "#PrevencaoDeAcidentes",
       "#SST",
       "#Rolandia"
-    ],
-    "roteiro": [
-      "Se alguém se machucar agora, na sua empresa, quem sabe o que fazer?",
-      "Tem que ter material de primeiros socorros adequado à atividade.",
-      "Guardado em local fácil de achar.",
-      "E sob os cuidados de uma pessoa treinada.",
-      "Telefone de emergência à vista: SAMU 192, Bombeiros 193.",
-      "Primeiros socorros não substituem o atendimento médico.",
-      "Comenta SOCORRO que a gente te orienta."
     ]
   },
   {
     "data": "2026-12-08",
     "ep": 37,
-    "norma": "NR-9 · ANEXO I",
-    "palavra": "VIBRAÇÃO",
+    "formato": "ricardo",
+    "fonte": "Roteiro do Ricardo (PDF de 07/12/2026), narração palavra por palavra",
+    "norma": "EP37 • NR-31 / NR-33",
+    "palavra": "SILO",
     "status": "pendente",
-    "gancho": "Tratorista também tem *risco invisível*: a *vibração*.",
-    "subgancho": "Horas no banco da máquina cobram da coluna.",
-    "titulo_lista": "Vibração de corpo inteiro:",
-    "itens": [
-      "Deve ser avaliada (NHO 09 da Fundacentro)",
-      "Nível de ação: *0,5 m/s²* (aren)",
-      "Limite de exposição: *1,1 m/s²* (aren)",
-      "Acima do nível de ação: medidas preventivas"
+    "emoji": "⚠️",
+    "gancho": "Ele entrou no silo para limpar. *E afundou.*",
+    "texto_tela": "SEM CINTO.|SEM VIGIA.|*SEM VOLTA.*",
+    "roteiro": [
+      "Ele entrou no silo para limpar. E afundou.",
+      "Silo não é lugar de improviso.",
+      "Sem cinto, sem vigia, sem permissão de trabalho, o grão vira areia movediça: em segundos, não dá para sair sozinho.",
+      "Antes de qualquer entrada: permissão, vigia do lado de fora e resgate planejado.",
+      "Comente SILO que eu te explico o que a NR-31 exige."
     ],
-    "alerta": "Banco regulado, pneus calibrados e estrada conservada *reduzem* a vibração.",
-    "intro": "Quem opera trator, colheitadeira, caminhão ou máquina pesada está exposto à vibração de corpo inteiro. O Anexo I da NR-9 define os níveis de ação e os limites de exposição, avaliados pela metodologia da NHO 09 da Fundacentro.",
-    "pergunta": "A vibração das máquinas da sua empresa já foi avaliada?",
+    "cenas": [
+      {
+        "seg": 1,
+        "em": "Silo",
+        "tipo": "alerta",
+        "texto": "Silo *não é* lugar de improviso."
+      },
+      {
+        "seg": 2,
+        "em": "cinto",
+        "tipo": "x",
+        "texto": "Sem *cinto*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "vigia",
+        "tipo": "x",
+        "texto": "Sem *vigia*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "permissão",
+        "tipo": "x",
+        "texto": "Sem *permissão de trabalho*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "areia",
+        "tipo": "alerta",
+        "texto": "O grão vira *areia movediça*.",
+        "grupo": 25
+      },
+      {
+        "seg": 3,
+        "em": "permissão",
+        "tipo": "check",
+        "texto": "*Permissão* de trabalho",
+        "grupo": 3
+      },
+      {
+        "seg": 3,
+        "em": "vigia",
+        "tipo": "check",
+        "texto": "*Vigia* do lado de fora",
+        "grupo": 3
+      },
+      {
+        "seg": 3,
+        "em": "resgate",
+        "tipo": "check",
+        "texto": "*Resgate* planejado",
+        "grupo": 3
+      }
+    ],
+    "cta": {
+      "linha1": "Comente",
+      "destaque": "SILO",
+      "linha2": "e saiba o que a NR-31 exige",
+      "emoji": "💬",
+      "legenda": "Comente SILO aqui embaixo que a gente te explica o que a NR-31 exige. Ou chame no WhatsApp: (43) 99987-6962"
+    },
+    "intro": "Silo não é lugar de improviso. Em segundos, o grão pode engolir o trabalhador, e sozinho não dá para sair. A NR-31 traz regras para o trabalho em silos, e a NR-33 trata dos espaços confinados.",
+    "itens": [
+      "Permissão de trabalho antes de qualquer entrada",
+      "Cinto de segurança com cabo preso do lado de fora",
+      "Vigia do lado de fora o tempo todo",
+      "Resgate planejado antes de entrar"
+    ],
+    "alerta": "Grão empedrado pode desmoronar de repente. Ninguém entra sozinho, nem que seja rapidinho.",
+    "pergunta": "Na sua propriedade, alguém já entrou no silo sem permissão de trabalho?",
     "hashtags": [
       "#NovaTerraOrienta",
       "#NovaTerra",
-      "#NR09",
-      "#Vibracao",
-      "#Tratorista",
-      "#TrabalhoRural",
-      "#HigieneOcupacional",
+      "#NR31",
+      "#NR33",
+      "#Silo",
+      "#EspacoConfinado",
+      "#Agronegocio",
       "#Rolandia"
-    ],
-    "roteiro": [
-      "Tratorista tem um risco que ninguém vê: a vibração.",
-      "A vibração de corpo inteiro precisa ser avaliada, pela NHO 09 da Fundacentro.",
-      "O nível de ação é zero vírgula cinco metro por segundo ao quadrado.",
-      "E o limite de exposição, um vírgula um.",
-      "Passou do nível de ação, já precisa de medida preventiva.",
-      "Banco regulado, pneu calibrado e estrada boa já reduzem muito.",
-      "Comenta VIBRAÇÃO e marca um tratorista aqui."
     ]
   },
   {
     "data": "2026-12-09",
     "ep": 38,
-    "norma": "NR-31",
-    "palavra": "TRATOR",
+    "formato": "ricardo",
+    "fonte": "Roteiro do Ricardo (PDF de 07/12/2026), narração palavra por palavra",
+    "norma": "EP38 • LEI 8.213/91",
+    "palavra": "CAT",
     "status": "pendente",
-    "emoji": "🚜",
-    "gancho": "*Capotamento* de trator mata no campo. *Dá para evitar.*",
-    "subgancho": "Regras da NR-31 para máquinas autopropelidas.",
-    "titulo_lista": "Regras básicas:",
-    "itens": [
-      "Estrutura de proteção contra capotamento (*EPCC*)",
-      "Cinto de segurança *sempre* afivelado",
-      "Carona só em assento projetado pelo fabricante",
-      "Operador capacitado e autorizado"
+    "emoji": "🚨",
+    "gancho": "Um acidente sem CAT vira uma *conta* que a empresa *paga por anos*.",
+    "texto_tela": "CAT: *1 DIA ÚTIL*",
+    "roteiro": [
+      "Um acidente sem CAT vira uma conta que a empresa paga por anos.",
+      "A CAT tem prazo de 1 dia útil, e vai para o eSocial no evento S-2210.",
+      "Sem ela, o trabalhador fica sem o histórico, e a empresa fica exposta: multa, processo e um passivo que cresce no escuro.",
+      "Comente CAT que eu te mando o passo a passo."
     ],
-    "alerta": "Cuidado redobrado em terreno inclinado, valas e barrancos.",
-    "intro": "O capotamento é uma das principais causas de morte com tratores. A NR-31 exige proteção contra capotamento e cinto de segurança, e proíbe transportar pessoas em locais não projetados para isso.",
-    "pergunta": "Os tratores da sua propriedade têm EPCC e cinto?",
+    "cenas": [
+      {
+        "seg": 1,
+        "em": "prazo",
+        "tipo": "check",
+        "texto": "Prazo: *1 dia útil*"
+      },
+      {
+        "seg": 1,
+        "em": "eSocial",
+        "tipo": "check",
+        "texto": "eSocial: evento *S-2210*"
+      },
+      {
+        "seg": 2,
+        "em": "histórico",
+        "tipo": "x",
+        "texto": "Trabalhador *sem histórico*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "multa",
+        "tipo": "x",
+        "texto": "*Multa*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "processo",
+        "tipo": "x",
+        "texto": "*Processo*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "passivo",
+        "tipo": "x",
+        "texto": "Passivo que *cresce no escuro*",
+        "grupo": 2
+      }
+    ],
+    "cta": {
+      "linha1": "Comente",
+      "destaque": "CAT",
+      "linha2": "e receba o passo a passo",
+      "emoji": "💬",
+      "legenda": "Comente CAT aqui embaixo que a gente te manda o passo a passo. Ou chame no WhatsApp: (43) 99987-6962"
+    },
+    "intro": "A CAT tem prazo de 1 dia útil após o acidente (Lei 8.213/91) e, no eSocial, vai pelo evento S-2210. Sem ela, o trabalhador fica sem o histórico e a empresa fica exposta.",
+    "itens": [
+      "Prazo: até o 1º dia útil seguinte ao acidente",
+      "Óbito: comunicação imediata",
+      "No eSocial: evento S-2210",
+      "Sem CAT: multa, processo e passivo"
+    ],
+    "alerta": "Acidente sem CAT é passivo que cresce no escuro.",
+    "pergunta": "Na sua empresa, quem emite a CAT quando acontece um acidente?",
     "hashtags": [
       "#NovaTerraOrienta",
       "#NovaTerra",
-      "#NR31",
-      "#Trator",
-      "#MaquinasAgricolas",
-      "#TrabalhoRural",
-      "#PrevencaoDeAcidentes",
+      "#CAT",
+      "#AcidenteDeTrabalho",
+      "#eSocial",
+      "#S2210",
+      "#DepartamentoPessoal",
       "#Rolandia"
-    ],
-    "roteiro": [
-      "Capotamento de trator mata no campo. E dá pra evitar.",
-      "Trator com estrutura de proteção contra capotamento, a EPCC.",
-      "Cinto de segurança sempre afivelado.",
-      "Carona só em assento feito pelo fabricante pra isso.",
-      "E operador capacitado e autorizado.",
-      "Em terreno inclinado, perto de vala ou barranco, cuidado dobrado.",
-      "Comenta TRATOR e compartilha com quem precisa ouvir isso."
     ]
   },
   {
     "data": "2026-12-10",
     "ep": 39,
-    "norma": "NR-16",
-    "palavra": "PERICULOSIDADE",
+    "formato": "ricardo",
+    "fonte": "Roteiro do Ricardo (PDF de 07/12/2026), narração palavra por palavra",
+    "norma": "EP39 • NR-31",
+    "palavra": "PGRTR",
     "status": "pendente",
-    "gancho": "Adicional de *periculosidade*: quem tem direito aos *30%*?",
-    "subgancho": "As atividades perigosas estão na NR-16.",
-    "titulo_lista": "Pontos importantes:",
-    "itens": [
-      "Inflamáveis, explosivos, energia elétrica, segurança patrimonial e outras",
-      "*30%* sobre o salário, sem gratificações e prêmios",
-      "*Não acumula* com o adicional de insalubridade",
-      "Caracterização por perícia de médico ou engenheiro do trabalho"
+    "emoji": "🌾",
+    "gancho": "Produtor rural: sua propriedade tem *PGRTR atualizado*?",
+    "texto_tela": "PGRTR ATRASADO =|*RISCO + MULTA*",
+    "roteiro": [
+      "Produtor rural, se eu te perguntar se sua propriedade tem o PGRTR atualizado, você responde na hora ou pensa?",
+      "Tem empregado rural, precisa de PGRTR.",
+      "É o documento que mapeia os riscos da propriedade, do agrotóxico ao maquinário.",
+      "Fiscalização não avisa, e o acidente também não.",
+      "Envie PGRTR no Direct que a gente avalia a sua propriedade."
     ],
-    "alerta": "Tempo de exposição e área de risco fazem diferença: *cada caso exige avaliação*.",
-    "intro": "O adicional de periculosidade é de 30% sobre o salário, sem os acréscimos de gratificações, prêmios ou participação nos lucros (CLT, art. 193). As atividades e operações perigosas estão definidas na NR-16.",
-    "pergunta": "Sua empresa tem atividades com inflamáveis ou eletricidade?",
+    "cenas": [
+      {
+        "seg": 1,
+        "em": "Tem",
+        "tipo": "check",
+        "texto": "Tem empregado rural? *Precisa de PGRTR.*"
+      },
+      {
+        "seg": 2,
+        "em": "riscos",
+        "tipo": "check",
+        "texto": "Mapeia os *riscos* da propriedade"
+      },
+      {
+        "seg": 2,
+        "em": "agrotóxico",
+        "tipo": "check",
+        "texto": "Do *agrotóxico*..."
+      },
+      {
+        "seg": 2,
+        "em": "maquinário",
+        "tipo": "check",
+        "texto": "...ao *maquinário*"
+      },
+      {
+        "seg": 3,
+        "em": "Fiscalização",
+        "tipo": "alerta",
+        "texto": "Fiscalização *não avisa*. E o acidente *também não*.",
+        "grupo": 2
+      }
+    ],
+    "cta": {
+      "linha1": "Envie",
+      "destaque": "PGRTR",
+      "linha2": "no Direct",
+      "emoji": "📩",
+      "legenda": "Envie PGRTR no nosso Direct que a gente avalia a sua propriedade. Ou chame no WhatsApp: (43) 99987-6962"
+    },
+    "intro": "Tem empregado rural, precisa de PGRTR. Pela NR-31, é o programa que mapeia e controla os riscos da propriedade, do agrotóxico ao maquinário, e precisa estar atualizado.",
+    "itens": [
+      "Um programa para cada estabelecimento rural",
+      "Mapeia os riscos: agrotóxico, máquinas, animais, calor",
+      "Plano de ação com prazo e responsável",
+      "Atualizado conforme a realidade da propriedade"
+    ],
+    "alerta": "Fiscalização não avisa, e o acidente também não.",
+    "pergunta": "O PGRTR da sua propriedade está atualizado?",
     "hashtags": [
       "#NovaTerraOrienta",
       "#NovaTerra",
-      "#NR16",
-      "#Periculosidade",
-      "#AdicionalDePericulosidade",
-      "#SegurancaDoTrabalho",
-      "#RH",
+      "#PGRTR",
+      "#NR31",
+      "#ProdutorRural",
+      "#Agronegocio",
+      "#TrabalhoRural",
       "#Rolandia"
-    ],
-    "roteiro": [
-      "Adicional de periculosidade: quem tem direito aos 30 por cento?",
-      "Atividades com inflamáveis, explosivos, energia elétrica, segurança patrimonial e outras da NR-16.",
-      "São 30 por cento sobre o salário, sem gratificações e prêmios.",
-      "E não acumula com insalubridade: o trabalhador escolhe um.",
-      "A caracterização é feita por perícia de médico ou engenheiro do trabalho.",
-      "Tempo de exposição e área de risco mudam tudo. Cada caso precisa de avaliação.",
-      "Comenta PERICULOSIDADE que a gente avalia o seu caso."
     ]
   },
   {
     "data": "2026-12-11",
     "ep": 40,
-    "norma": "LTCAT",
-    "palavra": "LTCAT",
+    "formato": "ricardo",
+    "fonte": "Roteiro do Ricardo (PDF de 07/12/2026), narração palavra por palavra",
+    "norma": "EP40 • EXAME ADMISSIONAL",
+    "palavra": "OI",
     "status": "pendente",
-    "gancho": "*LTCAT*: o laudo que pesa na *aposentadoria* do seu funcionário.",
-    "subgancho": "Ele é a base técnica do PPP.",
-    "titulo_lista": "Entenda:",
-    "itens": [
-      "Avalia agentes nocivos para fins *previdenciários*",
-      "Assinado por médico do trabalho ou engenheiro de segurança",
-      "Base do PPP e do evento *S-2240* do eSocial",
-      "Atualizado quando o ambiente de trabalho muda"
+    "emoji": "🏥",
+    "gancho": "Você já viu um exame *admissional* por dentro?",
+    "texto_tela": "POR DENTRO DA|*NOVATERRA*",
+    "roteiro": [
+      "Você já viu um exame admissional por dentro?",
+      "É aqui que a empresa descobre se o trabalhador está apto para a função antes do primeiro dia.",
+      "Exame admissional, periódico, demissional e de retorno: tudo no mesmo lugar, em Rolândia.",
+      "Manda um OI no Direct e agenda uma visita."
     ],
-    "alerta": "LTCAT *não é* PGR: cada documento tem sua finalidade.",
-    "intro": "O LTCAT (Laudo Técnico das Condições Ambientais do Trabalho) é exigido pela Lei 8.213/91 (art. 58) e comprova a exposição a agentes nocivos para fins de aposentadoria especial.",
-    "pergunta": "O LTCAT da sua empresa está alinhado com o PPP e o eSocial?",
+    "cenas": [
+      {
+        "seg": 1,
+        "em": "apto",
+        "tipo": "check",
+        "texto": "*Apto* para a função"
+      },
+      {
+        "seg": 1,
+        "em": "antes",
+        "tipo": "check",
+        "texto": "*Antes* do primeiro dia"
+      },
+      {
+        "seg": 2,
+        "em": "admissional",
+        "tipo": "check",
+        "texto": "*Admissional*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "periódico",
+        "tipo": "check",
+        "texto": "*Periódico*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "demissional",
+        "tipo": "check",
+        "texto": "*Demissional*",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "retorno",
+        "tipo": "check",
+        "texto": "*Retorno* ao trabalho",
+        "grupo": 2
+      },
+      {
+        "seg": 2,
+        "em": "tudo",
+        "tipo": "pilula",
+        "texto": "Tudo no mesmo lugar • Rolândia",
+        "grupo": 2
+      }
+    ],
+    "cta": {
+      "linha1": "Manda um",
+      "destaque": "OI",
+      "linha2": "no Direct",
+      "emoji": "📩",
+      "legenda": "Manda um OI no nosso Direct e agende uma visita. Ou chame no WhatsApp: (43) 99987-6962"
+    },
+    "intro": "O exame admissional mostra se o trabalhador está apto para a função antes do primeiro dia. Pela NR-7, ele é feito antes que o empregado assuma suas atividades. Na NovaTerra, em Rolândia, consulta, audiometria e exames ficam no mesmo lugar.",
+    "itens": [
+      "Admissional: antes do primeiro dia de trabalho",
+      "Periódico: conforme os riscos e o PCMSO",
+      "Demissional: até 10 dias do fim do contrato",
+      "Retorno: após afastamento de 30 dias ou mais"
+    ],
+    "alerta": "Sem o ASO admissional, o trabalhador não deve começar a trabalhar.",
+    "pergunta": "Sua empresa faz o admissional antes do primeiro dia de trabalho?",
     "hashtags": [
       "#NovaTerraOrienta",
       "#NovaTerra",
-      "#LTCAT",
-      "#PPP",
-      "#AposentadoriaEspecial",
-      "#eSocial",
-      "#S2240",
+      "#ExameAdmissional",
+      "#ASO",
+      "#NR7",
+      "#MedicinaDoTrabalho",
+      "#SaudeOcupacional",
       "#Rolandia"
-    ],
-    "roteiro": [
-      "Tem um laudo que pesa na aposentadoria do seu funcionário: o LTCAT.",
-      "Ele avalia os agentes nocivos pra fins previdenciários.",
-      "É assinado por médico do trabalho ou engenheiro de segurança.",
-      "É a base do PPP e do evento S-2240 no eSocial.",
-      "E precisa ser atualizado quando o ambiente muda.",
-      "E atenção: LTCAT não é PGR. Cada um tem a sua função.",
-      "Comenta LTCAT que a gente confere o da sua empresa."
     ]
   },
   {
