@@ -72,3 +72,14 @@ Usado nos Ep. 36 a 40 (PDF de 07/12/2026). No `calendario.json`:
 - Legenda com até cerca de 1.000 caracteres e 8 hashtags, **todas com #**.
 - Sem "Hashtags" ou "4. Hashtags" sobrando do modelo.
 - Episódios em sequência, sem pular número.
+
+
+## Série Renovação 2027 (desde 26/12/2026)
+
+Pedido do Ricardo: vídeos diários focados em renovação de laudos e exames de janeiro, para captar empresas novas.
+
+- Episódios 51 a 64 (26/12 a 08/01) prontos, no formato viral com voz Kokoro. Os episódios 51 a 60 antigos, que nunca foram ao ar (a rotina antiga falhou de 22/12 em diante), estão em `calendario_arquivo_dez2026.json` e nas pastas `arquivo_dez2026/`.
+- Vídeos hospedados no Bird (links públicos permanentes). Data, episódio, horário, URL e legenda de cada dia: `hospedagem_renovacao.json`.
+- Horários em rodízio: 18h47, 11h47 e 13h47 (a partir de 26/12, nessa ordem). Nos últimos 30 dias, o meio-dia teve o pior alcance médio (cerca de 54 por post) e o início da tarde, o melhor dos horários usados com frequência (cerca de 93).
+- Publicação: tarefa agendada `trig_01RQ1uizCfTu7kKLeVABonsE` (roda às 11h47, 13h47 e 18h47, sessão nova a cada vez; publica só no horário do dia, com repescagem). Precisa do conector Windsor.ai. A rotina antiga `trig_01QoyZgN6XvC5tHpZ9CLzqQa` foi desligada.
+- Novos episódios: acrescentar no `calendario.json`, gerar com `voz_kokoro.py` e `viral.py` (modelos em `KOKORO_DIR`), hospedar no Bird, atualizar `hospedagem_renovacao.json` e a LISTA da tarefa agendada.
