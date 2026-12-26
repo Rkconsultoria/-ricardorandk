@@ -9,3 +9,6 @@ __pycache__/
 avisos/dados/
 avisos/previa/
 *.clientes.json
+
+# Tour da clínica (baixado do reel de 02/12 da própria conta); não vai para o git
+instagram/marca/clinica_tour.mp4

@@ -491,7 +491,7 @@ def legenda(e):
     partes = [f"{e.get('emoji', '🚨')} {gancho}", limpo(e["intro"]),
               "\n".join(f"✅ {limpo(i)}" for i in e["itens"]), f"⚠️ {limpo(e['alerta'])}"]
     if e.get("cta", {}).get("legenda"):
-        partes.append(f"📲 {e['cta']['legenda']}")
+        partes.append(f"{e['cta'].get('emoji', '📲')} {e['cta']['legenda']}")
     else:
         partes.append(f"📲 Envie a palavra {e['palavra']} no nosso Direct ou chame no WhatsApp: {WHATSAPP}")
     partes.append(f"💬 {e['pergunta']}")

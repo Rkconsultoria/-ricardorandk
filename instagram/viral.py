@@ -26,7 +26,7 @@ BASE = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE))
 import gerar_video as G  # noqa: E402
 from musica import gerar_trilha  # noqa: E402
-from textos import BORDAO  # noqa: E402
+from textos import BORDAO, BORDAO_TELA  # noqa: E402
 
 VOZES = BASE / "vozes"
 ZONA_FIM_VOZ = 1270      # conteúdo acima; faixa da legenda abaixo
@@ -247,8 +247,271 @@ def montar_voz(e, seg, fim_voz):
     return els, dur, [T[1], T[5], T[6]], [T[2], T[3], T[4]]
 
 
+# ------------------------------------------------------------ formato "ricardo" (roteiros enviados pelo Ricardo)
+# Texto narrado palavra por palavra; frase fixa "texto na tela"; cartões entram na palavra falada;
+# legenda falada ligada até o fim; CTA falado e escrito no final; bordão + logo fecham o vídeo.
+VERMELHO = (214, 64, 52)
+FIM_EXTRA = 2.5  # segura logo e slogan depois do bordão
+
+
+def _norm(w):
+    import unicodedata
+    w = unicodedata.normalize("NFD", w.lower())
+    return "".join(c for c in w if c.isalnum() and unicodedata.category(c) != "Mn")
+
+
+def _icone(tipo, tam):
+    img = Image.new("RGBA", (tam, tam), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c, r = tam / 2, tam * 0.2
+    if tipo == "x":
+        d.ellipse((0, 0, tam - 1, tam - 1), fill=VERMELHO)
+        lw = max(6, tam // 9)
+        d.line([(c - r, c - r), (c + r, c + r)], fill=G.COR["branco"], width=lw)
+        d.line([(c - r, c + r), (c + r, c - r)], fill=G.COR["branco"], width=lw)
+        return img
+    if tipo == "pergunta":
+        d.ellipse((0, 0, tam - 1, tam - 1), fill=G.COR["amarelo"])
+        f = G.fonte("ExtraBold", int(tam * 0.62))
+        asc, desc = f.getmetrics()
+        d.text((c - f.getlength("?") / 2, c - (asc + desc) / 2 + 2), "?", font=f, fill=G.COR["escuro"])
+        return img
+    return G.icone_check(tam)
+
+
+TAMANHOS = [(58, 34, 80), (54, 32, 78), (50, 30, 74), (46, 26, 70), (42, 22, 64), (38, 20, 58), (34, 18, 52)]
+
+
+def card_tipo(tipo, txt, tam, pad=34, ic=80):
+    gap = 28
+    hl = VERMELHO if tipo == "x" else (G.COR["verde"] if tipo == "check" else G.COR["campo"])
+    timg, _ = G.texto_rico(txt, "Bold", tam, G.LARG - 2 * pad - ic - gap, G.COR["escuro"], hl, 1.18)
+    h = max(ic, timg.height) + 2 * pad
+    card = Image.new("RGBA", (G.LARG, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, G.LARG - 1, h - 1), radius=30, fill=(255, 255, 255, 246))
+    card.alpha_composite(_icone(tipo, ic), (pad, (h - ic) // 2))
+    card.alpha_composite(timg, (pad + ic + gap, (h - timg.height) // 2 + 2))
+    return card
+
+
+def texto_em_linhas(txt, tam_max=100, tam_min=60):
+    """Frase do 'texto na tela'; '|' força quebra de linha (o texto em si não muda)."""
+    partes = [x.strip() for x in txt.split("|")]
+    if len(partes) == 1:
+        return G.ajustar(txt, "ExtraBold", 96, G.LARG, G.COR["branco"], G.COR["amarelo"], max_linhas=3,
+                         minimo=64, entrelinha=1.06)
+    tam = tam_max
+    while tam > tam_min and any(G.texto_rico(x, "ExtraBold", tam, G.LARG, G.COR["branco"])[1] > 1 for x in partes):
+        tam -= 4
+    imgs = [G.texto_rico(x, "ExtraBold", tam, G.LARG, G.COR["branco"], G.COR["amarelo"])[0] for x in partes]
+    lh = int(tam * 1.06)
+    out = Image.new("RGBA", (G.LARG, lh * (len(imgs) - 1) + imgs[-1].height), (0, 0, 0, 0))
+    for i, im in enumerate(imgs):
+        out.alpha_composite(im, (0, i * lh))
+    return out
+
+
+def _gatilhos(e, palavras):
+    """Momento de entrada de cada cartão: quando a palavra 'em' é falada no segmento 'seg'."""
+    usados, tempos = set(), []
+    for c in e["cenas"]:
+        alvo = _norm(c["em"])
+        achou = None
+        for k, (w, a, b, sg) in enumerate(palavras):
+            if sg == c["seg"] and k not in usados and _norm(w).startswith(alvo):
+                achou = k
+                break
+        if achou is None:
+            raise SystemExit(f"Ep. {e['ep']}: palavra '{c['em']}' não encontrada no trecho {c['seg']}")
+        usados.add(achou)
+        tempos.append(max(0.0, palavras[achou][1] - 0.06))
+    return tempos
+
+
+class ElemVideo:
+    """Janela com imagens reais (ex.: tour da clínica), quadros JPEG pré-extraídos."""
+
+    def __init__(self, quadros, x, y, w, h, t_in, t_out, fps=30):
+        self.q, self.x, self.y, self.w, self.h = quadros, x, y, w, h
+        self.t_in, self.t_out, self.fps = t_in, t_out, fps
+        m = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=34, fill=255)
+        self.mask = m
+        grad = Image.new("L", (1, h), 0)
+        for yy in range(h):
+            grad.putpixel((0, yy), int(170 * G.clamp((yy - h * 0.45) / (h * 0.55)) ** 1.4))
+        self.sombra_baixo = Image.merge("RGBA", [Image.new("L", (w, h), c) for c in G.COR["escuro"]] +
+                                        [grad.resize((w, h))])
+        self.borda = Image.new("RGBA", (w + 12, h + 12), (0, 0, 0, 0))
+        ImageDraw.Draw(self.borda).rounded_rectangle((0, 0, w + 11, h + 11), radius=40, fill=G.COR["amarelo"])
+        self._cache = (None, None)
+
+    def quadro(self, i):
+        i = max(0, min(len(self.q) - 1, i))
+        if self._cache[0] != i:
+            im = Image.open(self.q[i]).convert("RGBA")
+            im.alpha_composite(self.sombra_baixo)
+            im.putalpha(self.mask)
+            self._cache = (i, im)
+        return self._cache[1]
+
+    def desenhar(self, frame, t):
+        if t < self.t_in or t >= self.t_out:
+            return
+        p = G.clamp((t - self.t_in) / 0.32)
+        q = G.clamp((self.t_out - t) / 0.22)
+        a = G.ease_out(p) * q
+        s = 0.86 + 0.14 * G.ease_back(p)
+        im = self.quadro(int((t - self.t_in) * self.fps))
+        bo = self.borda
+        if s < 0.999:
+            im = im.resize((max(1, int(self.w * s)), max(1, int(self.h * s))), Image.BILINEAR)
+            bo = bo.resize((max(1, int(bo.width * s)), max(1, int(bo.height * s))), Image.BILINEAR)
+        cx, cy = self.x + self.w / 2, self.y + self.h / 2
+        G.colar(frame, G.com_alpha(bo, a), cx - bo.width / 2, cy - bo.height / 2)
+        G.colar(frame, G.com_alpha(im, a), cx - im.width / 2, cy - im.height / 2)
+
+
+def chip(tipo, txt, tam=40):
+    ic = int(tam * 1.2)
+    if tipo == "pilula":
+        return G.pilula(txt.replace("*", ""), tam, fundo=G.COR["amarelo"], cor=G.COR["escuro"])
+    timg, _ = G.texto_rico(txt, "Bold", tam, G.LARG, G.COR["escuro"], G.COR["verde"])
+    larg = int(max(G.fonte("Bold", tam).getlength(txt.replace("*", "")), 10)) + ic + 22 + 52
+    h = ic + 28
+    img = Image.new("RGBA", (larg, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((0, 0, larg - 1, h - 1), radius=h // 2, fill=(255, 255, 255, 248))
+    img.alpha_composite(_icone(tipo, ic), (14, 14))
+    img.alpha_composite(timg.crop((0, 0, larg - ic - 36, timg.height)), (14 + ic + 16, (h - timg.height) // 2 + 2))
+    return img
+
+
+def extrair_quadros(cfg, dur, w, h, pasta):
+    """Recorta a faixa central do vídeo (sem marca d'água nem letreiros) no tamanho da janela."""
+    x, y, cw, ch = cfg["recorte"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(cfg.get("ini", 0)), "-t", f"{dur:.2f}",
+                    "-i", str(BASE / cfg["arquivo"]),
+                    "-vf", f"crop={cw}:{ch}:{x}:{y},scale={w}:{h}:flags=lanczos,fps=30,eq=saturation=1.08",
+                    "-q:v", "3", str(Path(pasta) / "q%04d.jpg")], check=True)
+    return sorted(str(p) for p in Path(pasta).glob("q*.jpg"))
+
+
+def montar_ricardo(e, seg, fim_voz, palavras):
+    C, MX, LARG = G.COR, G.MX, G.LARG
+    T = seg
+    i_cta, i_bord = len(T) - 2, len(T) - 1
+    dur = fim_voz + FIM_EXTRA
+    els = []
+
+    # capa: selo (episódio + norma) e gancho, já prontos no 1º quadro
+    sel = G.selo(e["norma"])
+    gimg = G.ajustar(e["gancho"], "ExtraBold", 104, LARG, C["branco"], C["amarelo"], max_linhas=5, minimo=76,
+                     entrelinha=1.1)
+    gimg, mg = G.sombra(gimg, 16, 8, 150)
+    alt = sel.height + 40 + gimg.height - 2 * mg
+    y0 = G.ZONA_TOPO + (ZONA_FIM_VOZ - G.ZONA_TOPO - alt) / 2
+    els.append(ElemV(sel, MX, y0, 0.0, T[1]))
+    els.append(ElemV(gimg, MX - mg, y0 + sel.height + 40 - mg, 0.0, T[1], "pop"))
+
+    # texto na tela: frase exata do roteiro, fixa durante o desenvolvimento
+    tt = texto_em_linhas(e["texto_tela"])
+    tts, mt = G.sombra(tt, 16, 8, 160)
+    y_tt = G.ZONA_TOPO + 6
+    els.append(ElemV(tts, MX - mt, y_tt - mt, T[1], T[i_cta], "pop"))
+    palco0 = y_tt + tt.height + 44
+
+    janela = None
+    if e.get("video_fundo"):
+        wv, hv = LARG, int(ZONA_FIM_VOZ - 24 - palco0)
+        cfg = e["video_fundo"]
+        pasta = Path(tempfile.mkdtemp(prefix="quadros_"))
+        import atexit
+        import shutil
+        atexit.register(shutil.rmtree, pasta, True)
+        quadros = extrair_quadros(cfg, T[i_cta] - T[1] + 0.6, wv, hv, pasta)
+        janela = (MX, palco0, wv, hv)
+        els.append(ElemVideo(quadros, MX, palco0, wv, hv, T[1], T[i_cta]))
+
+    # cartões por grupo; um grupo novo limpa o anterior
+    tempos = _gatilhos(e, palavras)
+    cenas = [dict(c, t=t) for c, t in zip(e["cenas"], tempos)]
+    grupos = {}
+    for c in cenas:
+        grupos.setdefault(c.get("grupo", 1), []).append(c)
+    ordem = sorted(grupos, key=lambda g: grupos[g][0]["t"])
+    for gi, g in enumerate(ordem):
+        cs = grupos[g]
+        fim_g = grupos[ordem[gi + 1]][0]["t"] if gi + 1 < len(ordem) else T[i_cta]
+        if janela:  # sobre as imagens: chips empilhados no canto de baixo da janela
+            jx, jy, jw, jh = janela
+            imgs = [chip(c["tipo"], c["texto"]) for c in cs]
+            y = jy + jh - 26 - sum(i.height for i in imgs) - 12 * (len(imgs) - 1)
+            for c, img in zip(cs, imgs):
+                im, m = G.sombra(img, 12, 6, 110)
+                els.append(ElemV(im, jx + 26 - m, y - m, c["t"], fim_g, "pop"))
+                y += img.height + 12
+            continue
+        limite = ZONA_FIM_VOZ - 24
+        for tam, pad, ic in TAMANHOS:
+            gap_c = 22 if pad >= 30 else 16
+            imgs = []
+            for c in cs:
+                if c["tipo"] == "alerta":
+                    imgs.append(G.card_alerta(c["texto"]))
+                elif c["tipo"] == "pilula":
+                    imgs.append(G.pilula(c["texto"].replace("*", ""), 40, fundo=C["amarelo"], cor=C["escuro"]))
+                else:
+                    imgs.append(card_tipo(c["tipo"], c["texto"], tam, pad, ic))
+            total = sum(i.height for i in imgs) + gap_c * (len(imgs) - 1)
+            if palco0 + total <= limite:
+                break
+        else:
+            raise SystemExit(f"Ep. {e['ep']}: cartões do grupo {g} não cabem na tela")
+        y = palco0 + max(0, (limite - palco0 - total) / 2) * 0.35
+        for c, img in zip(cs, imgs):
+            im, m = G.sombra(img, 14, 8, 90)
+            x = (G.W - img.width) / 2 if c["tipo"] == "pilula" else MX
+            els.append(ElemV(im, x - m, y - m, c["t"], fim_g, "pop"))
+            y += img.height + gap_c
+
+    # CTA (falado e escrito) + bordão com logo; tudo acima da faixa da legenda falada
+    cta = e["cta"]
+    i1, _ = G.texto_rico(cta["linha1"], "SemiBold", 60, LARG, C["branco"], alinhar="center")
+    kw = cta["destaque"]
+    tam = 170
+    while G.fonte("ExtraBold", tam).getlength(kw) > LARG and tam > 60:
+        tam -= 6
+    ik, _ = G.texto_rico(kw, "ExtraBold", tam, LARG, C["amarelo"], alinhar="center")
+    ik, mk = G.sombra(ik, 16, 8, 150)
+    i2, _ = G.texto_rico(cta["linha2"], "SemiBold", 52, LARG, C["branco"], alinhar="center")
+    pz = G.pilula(f"WhatsApp {G.WHATSAPP}", 38, fundo=C["verde"], cor=C["branco"])
+    em = G.emblema(150)
+    marca = G.logotipo(70)
+    slog, _ = G.texto_rico(G.SLOGAN, "Medium", 34, LARG, C["branco"], alinhar="center")
+    blocos = [(i1, 0), (ik, -mk), (i2, 0), (pz, 0), (em, 0), (marca, 0), (slog, 0)]
+    gaps = [0, 0, 30, 46, 12, 8]
+    alt = sum(b.height + 2 * mm for b, mm in blocos) + sum(gaps)
+    y = G.ZONA_TOPO + (ZONA_FIM_VOZ - G.ZONA_TOPO - alt) / 2
+    for k, (img, mm) in enumerate(blocos):
+        t_in = T[i_cta] + [0.0, 0.15, 0.3, 0.7][k] if k < 4 else T[i_bord] + [0.0, 0.12, 0.45][k - 4]
+        els.append(ElemV(img, (G.W - img.width) / 2, y + mm, t_in, dur + 1, "pop" if k in (1, 4) else "sobe"))
+        y += img.height + 2 * mm + (gaps[k] if k < len(gaps) else 0)
+
+    trocas = [T[1], T[i_cta], T[i_bord]]
+    pops = [c["t"] for c in cenas]
+    return els, dur, trocas, pops
+
+
 def renderizar_voz(e, saida, palavras, seg, fim_voz, audio_voz, previa=False):
-    els, dur, trocas, pops = montar_voz(e, seg, fim_voz)
+    ricardo = e.get("formato") == "ricardo"
+    if ricardo:
+        els, dur, trocas, pops = montar_ricardo(e, seg, fim_voz, palavras)
+        fim_leg = dur  # legenda ligada durante todo o vídeo
+    else:
+        els, dur, trocas, pops = montar_voz(e, seg, fim_voz)
+        fim_leg = seg[6]
     blocos = blocos_legenda(palavras)
     base = G.fundo_base()
     bolhas = [
@@ -270,7 +533,7 @@ def renderizar_voz(e, saida, palavras, seg, fim_voz, audio_voz, previa=False):
                             fill=G.COR["amarelo"])
         for el in els:
             el.desenhar(fr, t)
-        desenhar_legenda(fr, t, blocos, seg[6])
+        desenhar_legenda(fr, t, blocos, fim_leg)
         # zoom de impacto a cada troca de fala
         for b in batidas:
             if b <= t < b + 0.22:
@@ -283,7 +546,10 @@ def renderizar_voz(e, saida, palavras, seg, fim_voz, audio_voz, previa=False):
 
     if previa:
         saida.parent.mkdir(parents=True, exist_ok=True)
-        ts = [0.0, (seg[1] + seg[2]) / 2, seg[4] + 0.8, seg[5] + 0.8, dur - 0.5]
+        if ricardo:
+            ts = [0.0] + [min(dur - 0.1, seg[i + 1] - 0.15) for i in range(1, len(seg) - 1)] + [dur - 0.5]
+        else:
+            ts = [0.0, (seg[1] + seg[2]) / 2, seg[4] + 0.8, seg[5] + 0.8, dur - 0.5]
         for k, t in enumerate(ts):
             frame_em(t).save(saida.with_name(f"{saida.stem}_v{k + 1}.png"))
         return dur
@@ -291,14 +557,20 @@ def renderizar_voz(e, saida, palavras, seg, fim_voz, audio_voz, previa=False):
     with tempfile.TemporaryDirectory() as tmp:
         trilha = Path(tmp) / "trilha.wav"
         gerar_trilha(dur, ep=e["ep"], whooshes=trocas, pops=pops, caminho=trilha)
-        filtro = ("[1:a]aresample=48000,highpass=f=70,equalizer=f=160:t=q:w=1:g=2,equalizer=f=3200:t=q:w=1.2:g=2.5,"
-                  "acompressor=threshold=-18dB:ratio=2.5:attack=5:release=120,"
-                  "loudnorm=I=-15:TP=-1.5:LRA=9[v];"
-                  "[2:a]volume=0.20[m];"
-                  "[v][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]")
+        # Voz tratada num passo separado e estendida com silêncio até o fim do vídeo.
+        # (Com o loudnorm dentro da mixagem, a voz caía ~10 dB nos últimos 3 s e o bordão quase sumia.)
+        voz = Path(tmp) / "voz.wav"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(audio_voz), "-af",
+                        "aresample=48000,highpass=f=70,equalizer=f=160:t=q:w=1:g=2,"
+                        "equalizer=f=3200:t=q:w=1.2:g=2.5,"
+                        "acompressor=threshold=-18dB:ratio=2.5:attack=5:release=120,"
+                        f"loudnorm=I=-15:TP=-1.5:LRA=9,apad=whole_dur={dur + 0.5:.2f}",
+                        "-ar", "48000", "-ac", "1", str(voz)], check=True)
+        filtro = ("[2:a]volume=0.20[m];"
+                  "[1:a][m]amix=inputs=2:duration=longest:normalize=0,alimiter=limit=0.95[a]")
         cmd = ["ffmpeg", "-y", "-loglevel", "error",
                "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{G.W}x{G.H}", "-r", str(G.FPS), "-i", "-",
-               "-i", str(audio_voz), "-i", str(trilha),
+               "-i", str(voz), "-i", str(trilha),
                "-filter_complex", filtro, "-map", "0:v", "-map", "[a]",
                "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
                "-profile:v", "high", "-level", "4.1", "-g", str(G.FPS * 2),
@@ -338,7 +610,7 @@ def main():
 
     cal = json.loads((BASE / "calendario.json").read_text(encoding="utf-8"))
     e = next(x for x in cal if x["data"] == a.data)
-    linhas = e["roteiro"] + [BORDAO]
+    linhas = e["roteiro"] + [BORDAO_TELA if e.get("formato") == "ricardo" else BORDAO]
     nome = G.nome_base(e)
     pasta = BASE / ("previas" if a.previa or a.teste else "videos_voz")
     pasta.mkdir(exist_ok=True)

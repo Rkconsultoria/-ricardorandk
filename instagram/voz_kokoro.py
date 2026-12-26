@@ -22,7 +22,7 @@ import soundfile as sf
 from kokoro_onnx import Kokoro
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from textos import BORDAO  # noqa: E402
+from textos import BORDAO, BORDAO_TELA  # noqa: E402
 
 BASE = Path(__file__).resolve().parent
 VOZES = BASE / "vozes"
@@ -57,26 +57,37 @@ def peso(ch):
     return 1.0
 
 
+# Roteiros do Ricardo (formato "ricardo"): "narração clara, ritmo firme, sem pressa".
+RITMO_RICARDO = {"veloc": 0.96, "pausa": 0.40, "pausa_gancho": 0.50, "pausa_bordao": 0.60}
+
+
 def narrar(k, e):
     sr = None
     partes, chars, st, en = [], [], [], []
     t = 0.0
+    ricardo = e.get("formato") == "ricardo"
+    r = dict(veloc=VELOC, pausa=PAUSA, pausa_gancho=PAUSA_GANCHO, pausa_bordao=PAUSA_BORDAO)
+    if ricardo:
+        r.update(RITMO_RICARDO)
+    r.update(e.get("ritmo", {}))
     linhas = e["roteiro"] + [BORDAO]
     for i, ln in enumerate(linhas):
-        vel = VELOC_BORDAO if i == len(linhas) - 1 else VELOC
+        ultima = i == len(linhas) - 1
+        vel = VELOC_BORDAO if ultima else r["veloc"]
         a, sr = k.create(ln, voice=VOZ, speed=vel, lang="pt-br")
         a = aparar(np.asarray(a, dtype=np.float32), sr)
         d = len(a) / sr
-        pesos = np.array([peso(c) for c in ln], dtype=float)
+        tela = BORDAO_TELA if (ultima and ricardo) else ln  # texto mostrado na legenda falada
+        pesos = np.array([peso(c) for c in tela], dtype=float)
         cum = np.concatenate([[0], np.cumsum(pesos)]) / pesos.sum() * d
-        for j, c in enumerate(ln):
+        for j, c in enumerate(tela):
             chars.append(c)
             st.append(t + cum[j])
             en.append(t + cum[j + 1])
         partes.append(a)
         t += d
         if i < len(linhas) - 1:
-            gap = PAUSA_GANCHO if i == 0 else (PAUSA_BORDAO if i == len(linhas) - 2 else PAUSA)
+            gap = r["pausa_gancho"] if i == 0 else (r["pausa_bordao"] if i == len(linhas) - 2 else r["pausa"])
             partes.append(np.zeros(int(gap * sr), dtype=np.float32))
             chars.append(" ")
             st.append(t)
@@ -88,7 +99,7 @@ def narrar(k, e):
     sf.write(VOZES / f"{nome}.wav", audio, sr)
     (VOZES / f"{nome}.json").write_text(json.dumps(
         {"characters": chars, "character_start_times_seconds": st, "character_end_times_seconds": en,
-         "voz": VOZ, "velocidade": VELOC}, ensure_ascii=False))
+         "voz": VOZ, "velocidade": r["veloc"]}, ensure_ascii=False))
     print(f"Ep. {e['ep']}: {t:.1f} s")
 
 
@@ -99,7 +110,7 @@ def main():
     k = Kokoro(str(KDIR / "kokoro-v1.0.onnx"), str(KDIR / "voices-v1.0.bin"))
     cal = json.loads((BASE / "calendario.json").read_text(encoding="utf-8"))
     for e in cal:
-        if e.get("roteiro") and (alvo == "todos" or e["data"] == alvo):
+        if e.get("roteiro") and (alvo == "todos" or e["data"] in alvo.split(",")):
             narrar(k, e)
 
 
