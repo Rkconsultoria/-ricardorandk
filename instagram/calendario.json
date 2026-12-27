@@ -1711,5 +1711,1205 @@
    "#SegurancaDoTrabalho",
    "#Rolandia"
   ]
+ },
+ {
+  "data": "2027-01-09",
+  "ep": 65,
+  "serie": "Renovação 2027",
+  "norma": "NR-1 · Fiscalização",
+  "palavra": "FISCAL",
+  "status": "pendente",
+  "emoji": "🚨",
+  "gancho": "*Fiscal* bateu na porta. O que você mostra em *5 minutos*?",
+  "subgancho": "Fiscalização não marca hora. Documento tem que estar à mão.",
+  "titulo_lista": "Tenha pronto para mostrar:",
+  "itens": [
+   "*PGR* com inventário e plano de ação",
+   "*PCMSO* e os *ASOs* em dia",
+   "*Treinamentos* com certificado",
+   "Fichas de entrega de *EPI*"
+  ],
+  "alerta": "Documento que *ninguém acha* é documento que não existe.",
+  "intro": "Na fiscalização, o auditor pede os programas e os registros de segurança e saúde do trabalho. O PGR, o PCMSO, os ASOs, os certificados de treinamento e as fichas de EPI precisam estar atualizados e fáceis de achar.",
+  "pergunta": "Se o fiscal chegasse hoje, sua empresa mostraria tudo em 5 minutos?",
+  "roteiro": [
+   "Fiscal bateu na porta. O que você mostra em cinco minutos?",
+   "O PGR, com inventário e plano de ação.",
+   "O PCMSO e os ASOs em dia.",
+   "Os treinamentos, com certificado.",
+   "E as fichas de entrega de EPI.",
+   "Documento que ninguém acha é documento que não existe.",
+   "Comenta fiscal que a gente organiza a pasta da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Fiscalizacao",
+   "#PGR",
+   "#PCMSO",
+   "#EPI",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-10",
+  "ep": 66,
+  "serie": "Renovação 2027",
+  "norma": "NR-1 · PGR",
+  "palavra": "GAVETA",
+  "status": "pendente",
+  "emoji": "🗄️",
+  "gancho": "PGR de *gaveta* não protege ninguém. *Nem você.*",
+  "subgancho": "Programa bonito no papel e nada feito na prática.",
+  "titulo_lista": "PGR de verdade tem:",
+  "itens": [
+   "Riscos de *cada função* de hoje",
+   "*Plano de ação* com responsável",
+   "Medidas *saindo do papel*",
+   "Revisão quando *algo muda*"
+  ],
+  "alerta": "PGR parado na gaveta é *prova contra* a empresa.",
+  "intro": "A NR-1 exige que o PGR tenha inventário de riscos e plano de ação, com medidas implantadas e acompanhadas. Um programa que ninguém lê nem aplica não protege o trabalhador e não defende a empresa.",
+  "pergunta": "O PGR da sua empresa está sendo aplicado ou só guardado?",
+  "roteiro": [
+   "PGR de gaveta não protege ninguém. Nem você.",
+   "Ele precisa mostrar os riscos de cada função de hoje.",
+   "Ter plano de ação, com responsável.",
+   "Medidas saindo do papel.",
+   "E revisão sempre que algo muda.",
+   "PGR parado na gaveta é prova contra a empresa.",
+   "Comenta gaveta que a gente tira o seu PGR do papel."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#PGR",
+   "#NR1",
+   "#GRO",
+   "#GestaoDeRiscos",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-11",
+  "ep": 67,
+  "serie": "Renovação 2027",
+  "norma": "LTCAT · PPP",
+  "palavra": "PPP",
+  "status": "pendente",
+  "emoji": "📄",
+  "gancho": "O *PPP errado* de hoje vira *processo* amanhã.",
+  "subgancho": "O PPP conta a história do trabalhador. Tem que bater com a realidade.",
+  "titulo_lista": "O PPP precisa bater com:",
+  "itens": [
+   "O *LTCAT* atualizado",
+   "A *função* que ele faz de verdade",
+   "O *S-2240* enviado no eSocial",
+   "As *medições* do ambiente"
+  ],
+  "alerta": "PPP que *não confere* com o laudo é porta aberta para *ação*.",
+  "intro": "O PPP é montado com base no LTCAT, que deve ser assinado por engenheiro de segurança ou médico do trabalho. Se o PPP não confere com o laudo, com a função real e com o S-2240, a empresa fica exposta em pedidos de aposentadoria especial e ações trabalhistas.",
+  "pergunta": "O PPP dos seus funcionários confere com o LTCAT?",
+  "roteiro": [
+   "O PPP errado de hoje vira processo amanhã.",
+   "Ele precisa bater com o LTCAT atualizado.",
+   "Com a função que o trabalhador faz de verdade.",
+   "Com o S-2240 enviado no eSocial.",
+   "E com as medições do ambiente.",
+   "PPP que não confere com o laudo é porta aberta para ação.",
+   "Comenta PPP que a gente confere o da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#PPP",
+   "#LTCAT",
+   "#eSocial",
+   "#AposentadoriaEspecial",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-12",
+  "ep": 68,
+  "serie": "Renovação 2027",
+  "norma": "NR-7 · Admissional",
+  "palavra": "ASO",
+  "status": "pendente",
+  "emoji": "🩺",
+  "gancho": "Contratou *sem exame admissional*? Você assumiu um risco que *não era seu*.",
+  "subgancho": "O exame vem antes do primeiro dia de trabalho.",
+  "titulo_lista": "No admissional:",
+  "itens": [
+   "Exame *antes* de começar a trabalhar",
+   "Exames *da função* conforme o PCMSO",
+   "*ASO* assinado pelo médico",
+   "*S-2220* enviado ao eSocial"
+  ],
+  "alerta": "Sem admissional, a doença que ele *já tinha* pode virar *problema seu*.",
+  "intro": "A NR-7 determina que o exame admissional seja feito antes de o trabalhador assumir as atividades, com os exames complementares previstos no PCMSO para a função. O resultado vai no ASO e no evento S-2220 do eSocial.",
+  "pergunta": "Na sua empresa, alguém já começou a trabalhar antes do exame?",
+  "roteiro": [
+   "Contratou sem exame admissional? Você assumiu um risco que não era seu.",
+   "O exame vem antes de começar a trabalhar.",
+   "Com os exames da função, conforme o PCMSO.",
+   "ASO assinado pelo médico.",
+   "E S-2220 enviado ao eSocial.",
+   "Sem admissional, a doença que ele já tinha pode virar problema seu.",
+   "Comenta ASO que a gente agenda o exame do seu novo funcionário."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#ASO",
+   "#NR7",
+   "#PCMSO",
+   "#ExameAdmissional",
+   "#MedicinaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-13",
+  "ep": 69,
+  "serie": "Renovação 2027",
+  "norma": "NR-1 · Fornecedores",
+  "palavra": "CONTRATO",
+  "status": "pendente",
+  "emoji": "🤝",
+  "gancho": "Vai fechar com *empresa grande*? Ela vai pedir o seu *inventário de riscos*.",
+  "subgancho": "Cliente grande cobra a segurança do trabalho do fornecedor.",
+  "titulo_lista": "Costumam pedir:",
+  "itens": [
+   "*PGR* com inventário de riscos",
+   "*PCMSO* e ASOs da equipe",
+   "*Treinamentos* das NRs da atividade",
+   "Fichas de *EPI* com CA"
+  ],
+  "alerta": "Sem documento, o contrato vai para o *concorrente*.",
+  "intro": "Empresas grandes avaliam a segurança do trabalho dos fornecedores e prestadores antes de contratar e durante o contrato. Ter PGR, PCMSO, ASOs, treinamentos e fichas de EPI em ordem é condição para entrar e para continuar no cliente.",
+  "pergunta": "Sua empresa já perdeu alguma oportunidade por falta de documento de SST?",
+  "roteiro": [
+   "Vai fechar com empresa grande? Ela vai pedir o seu inventário de riscos.",
+   "O PGR, com o inventário.",
+   "O PCMSO e os ASOs da equipe.",
+   "Os treinamentos das NRs da atividade.",
+   "E as fichas de EPI com CA.",
+   "Sem documento, o contrato vai para o concorrente.",
+   "Comenta contrato que a gente deixa sua empresa pronta para o cliente."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#PGR",
+   "#Fornecedores",
+   "#Terceirizacao",
+   "#PCMSO",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-14",
+  "ep": 70,
+  "serie": "Renovação 2027",
+  "norma": "NR-7 · Demissional",
+  "palavra": "DEMISSAO",
+  "status": "pendente",
+  "emoji": "🚪",
+  "gancho": "Demitiu e *não fez* o exame demissional? Esse erro *fica registrado*.",
+  "subgancho": "O desligamento também tem exame.",
+  "titulo_lista": "No demissional:",
+  "itens": [
+   "Até *10 dias* depois do fim do contrato",
+   "Dispensa se o último exame é *recente*",
+   "*135 dias* (grau 1 e 2), *90 dias* (grau 3 e 4)",
+   "*ASO* e S-2220 no eSocial"
+  ],
+  "alerta": "Sem demissional, fica sem prova de *como ele saiu*.",
+  "intro": "A NR-7 prevê o exame demissional em até 10 dias contados do término do contrato. Ele pode ser dispensado se o último exame ocupacional foi feito há menos de 135 dias, nas empresas de grau de risco 1 e 2, ou de 90 dias, nas de grau de risco 3 e 4.",
+  "pergunta": "Sua empresa controla o exame demissional de quem sai?",
+  "roteiro": [
+   "Demitiu e não fez o exame demissional? Esse erro fica registrado.",
+   "O exame vai até dez dias depois do fim do contrato.",
+   "Ele pode ser dispensado se o último exame é recente.",
+   "Cento e trinta e cinco dias no grau um e dois. Noventa dias no grau três e quatro.",
+   "E tem ASO e S-2220 no eSocial.",
+   "Sem demissional, fica sem prova de como ele saiu.",
+   "Comenta demissão que a gente cuida do exame pra você."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#ExameDemissional",
+   "#NR7",
+   "#PCMSO",
+   "#ASO",
+   "#MedicinaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-15",
+  "ep": 71,
+  "serie": "Renovação 2027",
+  "norma": "eSocial · S-2220",
+  "palavra": "PRAZO",
+  "status": "pendente",
+  "emoji": "⏰",
+  "gancho": "Hoje é *dia 15*. Os *ASOs de dezembro* já foram pro eSocial?",
+  "subgancho": "Dia 15 é o limite dos eventos de SST do mês anterior.",
+  "titulo_lista": "Até o dia 15:",
+  "itens": [
+   "*S-2220*: exames do mês anterior",
+   "*S-2240*: mudanças de risco",
+   "Confira os *recibos* de envio",
+   "Corrija os eventos *rejeitados*"
+  ],
+  "alerta": "Evento que *não foi* é pendência que *se acumula*.",
+  "intro": "Os eventos S-2220, de monitoramento da saúde do trabalhador, e S-2240, de condições ambientais do trabalho, devem ser enviados ao eSocial até o dia 15 do mês seguinte ao fato. Conferir os recibos e corrigir rejeições evita pendência acumulada.",
+  "pergunta": "Quem confere os envios de SST no eSocial da sua empresa?",
+  "roteiro": [
+   "Hoje é dia quinze. Os ASOs de dezembro já foram pro eSocial?",
+   "O S-2220, com os exames do mês anterior.",
+   "O S-2240, com as mudanças de risco.",
+   "Confira os recibos de envio.",
+   "E corrija os eventos rejeitados.",
+   "Evento que não foi é pendência que se acumula.",
+   "Comenta prazo que a gente confere os envios da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#eSocial",
+   "#S2220",
+   "#S2240",
+   "#ASO",
+   "#SST",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-16",
+  "ep": 72,
+  "serie": "Renovação 2027",
+  "norma": "eSocial · CAT",
+  "palavra": "ACIDENTE",
+  "status": "pendente",
+  "emoji": "🚑",
+  "gancho": "Aconteceu um *acidente*. O prazo da *CAT* já começou a correr.",
+  "subgancho": "Primeiro socorro, depois a comunicação. Sem esquecer.",
+  "titulo_lista": "Depois do acidente:",
+  "itens": [
+   "Atendimento ao trabalhador *primeiro*",
+   "*CAT* até o 1º dia útil seguinte",
+   "Em caso de *morte*: imediatamente",
+   "*Investigue* e revise o PGR"
+  ],
+  "alerta": "Acidente sem CAT vira *dois problemas* em vez de um.",
+  "intro": "A CAT, evento S-2210 do eSocial, deve ser enviada até o primeiro dia útil seguinte ao acidente e, em caso de morte, imediatamente. Depois, a NR-1 pede a análise do acidente e a revisão das medidas de prevenção no PGR.",
+  "pergunta": "Sua equipe sabe o que fazer no dia de um acidente?",
+  "roteiro": [
+   "Aconteceu um acidente. O prazo da CAT já começou a correr.",
+   "Primeiro, o atendimento ao trabalhador.",
+   "A CAT vai até o primeiro dia útil seguinte.",
+   "Em caso de morte, imediatamente.",
+   "Depois, investigue e revise o PGR.",
+   "Acidente sem CAT vira dois problemas em vez de um.",
+   "Comenta acidente que a gente monta o passo a passo da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#CAT",
+   "#AcidenteDeTrabalho",
+   "#eSocial",
+   "#S2210",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-17",
+  "ep": 73,
+  "serie": "Renovação 2027",
+  "norma": "NR-15 · Insalubridade",
+  "palavra": "LAUDO",
+  "status": "pendente",
+  "emoji": "📐",
+  "gancho": "*Insalubridade sem laudo* é chute. E chute *custa caro*.",
+  "subgancho": "Quem decide se tem insalubridade é a avaliação técnica.",
+  "titulo_lista": "O laudo responde:",
+  "itens": [
+   "*Qual agente* existe no ambiente",
+   "*Quanto* o trabalhador fica exposto",
+   "Se o *EPI* neutraliza o risco",
+   "*Qual grau*, se houver"
+  ],
+  "alerta": "Pagar ou não pagar no *achismo* é risco dos *dois lados*.",
+  "intro": "Pela CLT, art. 195, a caracterização da insalubridade depende de perícia ou laudo feito por engenheiro de segurança ou médico do trabalho. Sem avaliação técnica, a empresa pode pagar sem precisar ou deixar de pagar quem tem direito.",
+  "pergunta": "O adicional de insalubridade da sua empresa tem laudo por trás?",
+  "roteiro": [
+   "Insalubridade sem laudo é chute. E chute custa caro.",
+   "O laudo mostra qual agente existe no ambiente.",
+   "Quanto o trabalhador fica exposto.",
+   "Se o EPI neutraliza o risco.",
+   "E qual o grau, se houver.",
+   "Pagar ou não pagar no achismo é risco dos dois lados.",
+   "Comenta laudo que a gente avalia o caso da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Insalubridade",
+   "#NR15",
+   "#LTCAT",
+   "#Laudo",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-18",
+  "ep": 74,
+  "serie": "Renovação 2027",
+  "norma": "NR-35 · Trabalho em altura",
+  "palavra": "ALTURA",
+  "status": "pendente",
+  "emoji": "🪜",
+  "gancho": "Subiu *sem NR-35* em dia? Quem responde é *a empresa*.",
+  "subgancho": "Trabalho acima de 2 metros tem regra própria.",
+  "titulo_lista": "Antes de subir:",
+  "itens": [
+   "*Treinamento* NR-35 válido",
+   "Reciclagem *a cada 2 anos*",
+   "*ASO* com aptidão para altura",
+   "*Análise de risco* e permissão"
+  ],
+  "alerta": "Treinamento vencido = trabalhador *não autorizado*.",
+  "intro": "A NR-35 vale para atividades acima de 2 metros do nível inferior com risco de queda. O trabalhador precisa de treinamento, com reciclagem periódica a cada 2 anos, avaliação de saúde para a atividade e análise de risco antes do serviço.",
+  "pergunta": "O treinamento de altura da sua equipe está em dia?",
+  "roteiro": [
+   "Subiu sem NR-35 em dia? Quem responde é a empresa.",
+   "Antes de subir, treinamento NR-35 válido.",
+   "Com reciclagem a cada dois anos.",
+   "ASO com aptidão para altura.",
+   "E análise de risco antes do serviço.",
+   "Treinamento vencido é trabalhador não autorizado.",
+   "Comenta altura que a gente treina sua equipe."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#NR35",
+   "#TrabalhoEmAltura",
+   "#Treinamento",
+   "#EPI",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-19",
+  "ep": 75,
+  "serie": "Renovação 2027",
+  "norma": "CIPA · Lei 14.457",
+  "palavra": "ASSEDIO",
+  "status": "pendente",
+  "emoji": "🛑",
+  "gancho": "*Assédio* virou assunto da *CIPA* e do PGR. Sua empresa já se mexeu?",
+  "subgancho": "Prevenir assédio agora é obrigação, não gentileza.",
+  "titulo_lista": "O que mudou:",
+  "itens": [
+   "CIPA agora é de *Acidentes e de Assédio*",
+   "*Canal de denúncia* na empresa",
+   "*Treinamento* sobre o tema",
+   "*Riscos psicossociais* no PGR"
+  ],
+  "alerta": "Ignorar o assunto *não protege* a empresa. *Expõe*.",
+  "intro": "A Lei 14.457/2022 incluiu a prevenção e o combate ao assédio nas atribuições da CIPA, que passou a se chamar Comissão Interna de Prevenção de Acidentes e de Assédio. E, desde maio de 2026, o PGR também precisa avaliar os riscos psicossociais.",
+  "pergunta": "Sua empresa já tem regras e canal para casos de assédio?",
+  "roteiro": [
+   "Assédio virou assunto da CIPA e do PGR. Sua empresa já se mexeu?",
+   "A CIPA agora é de prevenção de acidentes e de assédio.",
+   "A empresa precisa de canal de denúncia.",
+   "Treinamento sobre o tema.",
+   "E os riscos psicossociais no PGR.",
+   "Ignorar o assunto não protege a empresa. Expõe.",
+   "Comenta assédio que a gente orienta sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Assedio",
+   "#CIPA",
+   "#RiscosPsicossociais",
+   "#NR1",
+   "#SaudeMental",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-20",
+  "ep": 76,
+  "serie": "Renovação 2027",
+  "norma": "NR-15 · Calor",
+  "palavra": "CALOR",
+  "status": "pendente",
+  "emoji": "🌡️",
+  "gancho": "Calor de janeiro: trabalho a *céu aberto* tem regra, não é *só água*.",
+  "subgancho": "Sol forte é risco avaliado, não desconforto.",
+  "titulo_lista": "Para o calor:",
+  "itens": [
+   "Avaliação do calor pelo *IBUTG*",
+   "*Água fresca* sempre disponível",
+   "*Sombra* e locais de descanso",
+   "*Pausas* conforme a avaliação"
+  ],
+  "alerta": "Calor sem avaliação vira *mal súbito* e *processo*.",
+  "intro": "O calor é avaliado pelo IBUTG, conforme o Anexo 3 da NR-15. No trabalho rural, a NR-31 garante água potável e fresca, abrigos e pausas. A avaliação define as medidas de proteção e se há insalubridade.",
+  "pergunta": "O calor no trabalho da sua equipe já foi medido?",
+  "roteiro": [
+   "Calor de janeiro: trabalho a céu aberto tem regra. Não é só água.",
+   "O calor é avaliado pelo IBUTG.",
+   "Água fresca sempre disponível.",
+   "Sombra e locais de descanso.",
+   "E pausas conforme a avaliação.",
+   "Calor sem avaliação vira mal súbito e processo.",
+   "Comenta calor que a gente mede o da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Calor",
+   "#NR15",
+   "#NR31",
+   "#IBUTG",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-21",
+  "ep": 77,
+  "serie": "Renovação 2027",
+  "norma": "NR-1 · PGR",
+  "palavra": "REAL",
+  "status": "pendente",
+  "emoji": "🧩",
+  "gancho": "*PGR pronto de internet*: o barato que *sai caro*.",
+  "subgancho": "Modelo genérico não conhece a sua empresa.",
+  "titulo_lista": "PGR de verdade exige:",
+  "itens": [
+   "*Visita* ao ambiente de trabalho",
+   "Riscos das *suas* funções",
+   "*Medições* quando necessário",
+   "Plano de ação *seu*, não copiado"
+  ],
+  "alerta": "PGR copiado *não defende* ninguém num processo.",
+  "intro": "A NR-1 exige que o PGR identifique os perigos e avalie os riscos do próprio estabelecimento, com plano de ação para as medidas de prevenção. Um modelo genérico, sem conhecer o ambiente e as funções, não cumpre esse papel.",
+  "pergunta": "O PGR da sua empresa foi feito olhando a sua realidade?",
+  "roteiro": [
+   "PGR pronto de internet: o barato que sai caro.",
+   "PGR de verdade exige visita ao ambiente.",
+   "Os riscos das suas funções.",
+   "Medições quando necessário.",
+   "E plano de ação seu, não copiado.",
+   "PGR copiado não defende ninguém num processo.",
+   "Comenta real que a gente faz o PGR da sua empresa de verdade."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#PGR",
+   "#NR1",
+   "#GRO",
+   "#InventarioDeRiscos",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-22",
+  "ep": 78,
+  "serie": "Renovação 2027",
+  "norma": "CLT · Adicionais",
+  "palavra": "ADICIONAL",
+  "status": "pendente",
+  "emoji": "⚖️",
+  "gancho": "Paga *insalubridade* sem precisar? Ou deixa de pagar *quem precisa*?",
+  "subgancho": "Os dois erros saem caros. Só o laudo resolve.",
+  "titulo_lista": "Para decidir certo:",
+  "itens": [
+   "*Laudo técnico* do ambiente",
+   "Avaliação do *EPI* e seu CA",
+   "Revisão quando *muda o processo*",
+   "*LTCAT* e PPP coerentes"
+  ],
+  "alerta": "Adicional no *achismo* é passivo *esperando para aparecer*.",
+  "intro": "A insalubridade depende de perícia ou laudo, conforme a CLT, art. 195. O laudo avalia os agentes, a exposição e a eficácia dos EPIs, e precisa ser revisto quando o processo muda, para manter adicional, LTCAT e PPP coerentes.",
+  "pergunta": "O adicional pago na sua empresa foi definido por laudo?",
+  "roteiro": [
+   "Paga insalubridade sem precisar? Ou deixa de pagar quem precisa?",
+   "Para decidir certo, laudo técnico do ambiente.",
+   "Avaliação do EPI e do seu CA.",
+   "Revisão quando muda o processo.",
+   "E LTCAT e PPP coerentes.",
+   "Adicional no achismo é passivo esperando para aparecer.",
+   "Comenta adicional que a gente revisa o caso da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Insalubridade",
+   "#Periculosidade",
+   "#LTCAT",
+   "#CLT",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-23",
+  "ep": 79,
+  "serie": "Renovação 2027",
+  "norma": "CLT · Art. 193",
+  "palavra": "MOTO",
+  "status": "pendente",
+  "emoji": "🏍️",
+  "gancho": "Funcionário de *moto* no trabalho? A CLT fala em *periculosidade*.",
+  "subgancho": "Entregador, vendedor externo, cobrador: atenção.",
+  "titulo_lista": "Avalie com cuidado:",
+  "itens": [
+   "Uso da moto *na atividade*",
+   "*Frequência* desse uso",
+   "As *exceções* da regra",
+   "*Laudo* e registro no eSocial"
+  ],
+  "alerta": "Cada caso é um caso. *Sem avaliação*, a empresa arrisca.",
+  "intro": "O art. 193, §4º, da CLT considera perigosas as atividades de trabalhador em motocicleta. Há exceções, como o uso eventual, por isso cada função precisa ser avaliada antes de decidir.",
+  "pergunta": "Na sua empresa, alguém usa moto para trabalhar?",
+  "roteiro": [
+   "Funcionário de moto no trabalho? A CLT fala em periculosidade.",
+   "Avalie o uso da moto na atividade.",
+   "A frequência desse uso.",
+   "As exceções da regra.",
+   "E o laudo, com o registro no eSocial.",
+   "Cada caso é um caso. Sem avaliação, a empresa arrisca.",
+   "Comenta moto que a gente avalia as funções da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Periculosidade",
+   "#Motociclista",
+   "#CLT",
+   "#Laudo",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-24",
+  "ep": 80,
+  "serie": "Renovação 2027",
+  "norma": "SST · Diagnóstico",
+  "palavra": "SINAIS",
+  "status": "pendente",
+  "emoji": "🚩",
+  "gancho": "*5 sinais* de que a segurança do trabalho da sua empresa foi *abandonada*.",
+  "subgancho": "Se você se reconhecer em dois, está na hora.",
+  "titulo_lista": "Sinais de alerta:",
+  "itens": [
+   "*PGR* sem revisão há anos",
+   "*Exames* vencidos ou sem controle",
+   "*Treinamentos* sem certificado",
+   "*EPI* entregue sem ficha"
+  ],
+  "alerta": "E o quinto: *ninguém sabe* quem cuida disso.",
+  "intro": "A segurança do trabalho precisa de acompanhamento contínuo: programas revisados, exames no prazo, treinamentos registrados e controle de EPI. Quando ninguém é responsável, as pendências se acumulam sem aparecer.",
+  "pergunta": "Quantos desses sinais você vê na sua empresa?",
+  "roteiro": [
+   "Cinco sinais de que a segurança do trabalho da sua empresa foi abandonada.",
+   "PGR sem revisão há anos.",
+   "Exames vencidos ou sem controle.",
+   "Treinamentos sem certificado.",
+   "EPI entregue sem ficha.",
+   "E o quinto: ninguém sabe quem cuida disso.",
+   "Comenta sinais que a gente faz o diagnóstico da sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#SST",
+   "#PGR",
+   "#PCMSO",
+   "#EPI",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-25",
+  "ep": 81,
+  "serie": "Renovação 2027",
+  "norma": "NR-7 · Audiometria",
+  "palavra": "RUIDO",
+  "status": "pendente",
+  "emoji": "🔊",
+  "gancho": "Máquina *barulhenta* e nenhuma *audiometria*? A conta chega depois.",
+  "subgancho": "Perda auditiva não volta. E fica registrada.",
+  "titulo_lista": "Com ruído no ambiente:",
+  "itens": [
+   "*Medição* do ruído por função",
+   "*Audiometria* conforme o PCMSO",
+   "*Protetor auricular* com CA e ficha",
+   "*Medidas* para reduzir a fonte"
+  ],
+  "alerta": "Sem audiometria, a empresa *não prova* como o ouvido estava.",
+  "intro": "Onde há exposição a ruído, o PCMSO deve prever audiometrias, conforme a NR-7. A medição do ruído, o controle dos protetores auriculares e as medidas na fonte mostram que a empresa cuidou da audição do trabalhador.",
+  "pergunta": "Quem trabalha com ruído na sua empresa faz audiometria?",
+  "roteiro": [
+   "Máquina barulhenta e nenhuma audiometria? A conta chega depois.",
+   "Meça o ruído de cada função.",
+   "Faça a audiometria conforme o PCMSO.",
+   "Protetor auricular com CA e ficha.",
+   "E medidas para reduzir a fonte.",
+   "Sem audiometria, a empresa não prova como o ouvido estava.",
+   "Comenta ruído que a gente organiza as audiometrias."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Ruido",
+   "#Audiometria",
+   "#NR7",
+   "#PCMSO",
+   "#MedicinaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-26",
+  "ep": 82,
+  "serie": "Renovação 2027",
+  "norma": "NR-1 · Primeiro funcionário",
+  "palavra": "PRIMEIRO",
+  "status": "pendente",
+  "emoji": "🎉",
+  "gancho": "Contratou o *primeiro funcionário*? A segurança do trabalho começa *no primeiro dia*.",
+  "subgancho": "Com empregado, chegam as obrigações de SST.",
+  "titulo_lista": "Logo de início:",
+  "itens": [
+   "*Exame admissional* antes de começar",
+   "*PGR* ou declaração, conforme o caso",
+   "*PCMSO* com os exames da função",
+   "Eventos de SST no *eSocial*"
+  ],
+  "alerta": "Começar certo sai *mais barato* que consertar depois.",
+  "intro": "Ao contratar o primeiro empregado, a empresa passa a ter obrigações de SST: exame admissional, PGR e PCMSO e eventos no eSocial. Pela NR-1, ME e EPP de grau de risco 1 ou 2, sem exposição a agentes físicos, químicos ou biológicos, podem usar declaração no lugar do PGR.",
+  "pergunta": "Sua empresa está contratando em 2027?",
+  "roteiro": [
+   "Contratou o primeiro funcionário? A segurança do trabalho começa no primeiro dia.",
+   "Exame admissional antes de começar.",
+   "PGR ou declaração, conforme o caso.",
+   "PCMSO com os exames da função.",
+   "E os eventos de SST no eSocial.",
+   "Começar certo sai mais barato que consertar depois.",
+   "Comenta primeiro que a gente prepara tudo pra sua contratação."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#PrimeiroFuncionario",
+   "#PGR",
+   "#PCMSO",
+   "#eSocial",
+   "#Empreendedorismo",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-27",
+  "ep": 83,
+  "serie": "Renovação 2027",
+  "norma": "CLT · Teletrabalho",
+  "palavra": "HOMEOFFICE",
+  "status": "pendente",
+  "emoji": "🏠",
+  "gancho": "*Home office* não é *terra sem lei*.",
+  "subgancho": "Trabalho em casa também tem obrigação de SST.",
+  "titulo_lista": "No teletrabalho:",
+  "itens": [
+   "*Instruções* de segurança por escrito",
+   "*Ergonomia*: cadeira, mesa, tela",
+   "*Pausas* e jornada",
+   "*Termo* assinado pelo empregado"
+  ],
+  "alerta": "Em casa ou na empresa, a *saúde* do trabalhador é assunto seu.",
+  "intro": "Pela CLT, art. 75-E, o empregador deve instruir os empregados em teletrabalho, de maneira expressa e ostensiva, sobre as precauções para evitar doenças e acidentes. A NR-17 trata da ergonomia do posto de trabalho.",
+  "pergunta": "Sua empresa orienta quem trabalha em casa?",
+  "roteiro": [
+   "Home office não é terra sem lei.",
+   "No teletrabalho, instruções de segurança por escrito.",
+   "Ergonomia: cadeira, mesa e tela.",
+   "Pausas e jornada.",
+   "E termo assinado pelo empregado.",
+   "Em casa ou na empresa, a saúde do trabalhador é assunto seu.",
+   "Comenta home office que a gente orienta sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#HomeOffice",
+   "#Teletrabalho",
+   "#NR17",
+   "#Ergonomia",
+   "#CLT",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-28",
+  "ep": 84,
+  "serie": "Renovação 2027",
+  "norma": "Lei 6.019 · Terceirização",
+  "palavra": "TERCEIRO",
+  "status": "pendente",
+  "emoji": "👷",
+  "gancho": "Contratou *terceirizada*? A responsabilidade *também é sua*.",
+  "subgancho": "Trabalho dentro da sua empresa, risco também.",
+  "titulo_lista": "Antes de liberar a entrada:",
+  "itens": [
+   "Peça *PGR* e *PCMSO* da contratada",
+   "Confira *ASOs* e treinamentos",
+   "*Integração* sobre os seus riscos",
+   "Acompanhe o uso de *EPI*"
+  ],
+  "alerta": "Acidente do terceiro na sua área *bate na sua porta*.",
+  "intro": "Pela Lei 6.019/1974, art. 5º-A, §3º, a contratante é responsável por garantir as condições de segurança, higiene e salubridade dos trabalhadores terceirizados quando o trabalho é feito nas suas dependências.",
+  "pergunta": "Sua empresa confere a documentação das terceirizadas?",
+  "roteiro": [
+   "Contratou terceirizada? A responsabilidade também é sua.",
+   "Peça o PGR e o PCMSO da contratada.",
+   "Confira os ASOs e os treinamentos.",
+   "Faça a integração sobre os seus riscos.",
+   "E acompanhe o uso de EPI.",
+   "Acidente do terceiro na sua área bate na sua porta.",
+   "Comenta terceiro que a gente monta o seu controle."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Terceirizacao",
+   "#PGR",
+   "#Contratante",
+   "#Integracao",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-29",
+  "ep": 85,
+  "serie": "Renovação 2027",
+  "norma": "SST · Renovação",
+  "palavra": "AGORA",
+  "status": "pendente",
+  "emoji": "🏁",
+  "gancho": "Seu *concorrente* já renovou os documentos. *E você?*",
+  "subgancho": "Janeiro é quando as empresas organizadas se mexem.",
+  "titulo_lista": "Já devia estar feito:",
+  "itens": [
+   "*PGR* revisado",
+   "*Periódicos* agendados",
+   "*Treinamentos* com data",
+   "*eSocial* sem pendência"
+  ],
+  "alerta": "Quem deixa para depois *fica para trás*.",
+  "intro": "O início do ano é o momento de revisar o PGR, agendar os exames periódicos do PCMSO, montar o calendário de treinamentos e conferir os eventos de SST no eSocial. Quem se organiza cedo chega na frente com clientes e fiscalização.",
+  "pergunta": "O que ainda falta renovar na sua empresa?",
+  "roteiro": [
+   "Seu concorrente já renovou os documentos. E você?",
+   "O PGR, revisado.",
+   "Os periódicos, agendados.",
+   "Os treinamentos, com data.",
+   "E o eSocial sem pendência.",
+   "Quem deixa para depois fica para trás.",
+   "Comenta agora que a gente começa pela sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Renovacao",
+   "#PGR",
+   "#PCMSO",
+   "#eSocial",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-30",
+  "ep": 86,
+  "serie": "Renovação 2027",
+  "norma": "SST · Pendências",
+  "palavra": "ATRASO",
+  "status": "pendente",
+  "emoji": "⌛",
+  "gancho": "Fevereiro chegando e a SST da sua empresa ainda está em *dezembro*.",
+  "subgancho": "Pendência de SST não tira férias.",
+  "titulo_lista": "Corra para colocar em dia:",
+  "itens": [
+   "*Periódicos* que venceram em janeiro",
+   "*ASOs* que não foram ao eSocial",
+   "*Reciclagens* vencidas",
+   "*PGR* sem revisão"
+  ],
+  "alerta": "Cada mês de atraso *aumenta a fila* de pendências.",
+  "intro": "Exames periódicos, envios ao eSocial, reciclagens de treinamento e revisão do PGR têm prazos. Quando janeiro passa sem atualização, as pendências se somam às do mês seguinte.",
+  "pergunta": "Qual pendência de SST está atrasada na sua empresa?",
+  "roteiro": [
+   "Fevereiro chegando e a segurança do trabalho da sua empresa ainda está em dezembro.",
+   "Periódicos que venceram em janeiro.",
+   "ASOs que não foram ao eSocial.",
+   "Reciclagens vencidas.",
+   "E PGR sem revisão.",
+   "Cada mês de atraso aumenta a fila de pendências.",
+   "Comenta atraso que a gente coloca sua empresa em dia."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#SST",
+   "#PCMSO",
+   "#eSocial",
+   "#PGR",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-01-31",
+  "ep": 87,
+  "serie": "Renovação 2027",
+  "norma": "SST · Diagnóstico",
+  "palavra": "DIAGNOSTICO",
+  "status": "pendente",
+  "emoji": "🔎",
+  "gancho": "Janeiro acabou. Sua empresa começou 2027 *regular* ou no *improviso*?",
+  "subgancho": "Um diagnóstico mostra onde estão os buracos.",
+  "titulo_lista": "O diagnóstico olha:",
+  "itens": [
+   "*Programas*: PGR e PCMSO",
+   "*Laudos*: LTCAT e adicionais",
+   "*Pessoas*: exames e treinamentos",
+   "*eSocial*: eventos de SST"
+  ],
+  "alerta": "Improviso em SST *não aparece* até virar *problema*.",
+  "intro": "Um diagnóstico de SST compara a situação da empresa com as exigências das NRs e do eSocial: programas, laudos, exames, treinamentos e eventos enviados. É o ponto de partida para um plano de regularização.",
+  "pergunta": "Sua empresa está regular ou no improviso?",
+  "roteiro": [
+   "Janeiro acabou. Sua empresa começou 2027 regular ou no improviso?",
+   "O diagnóstico olha os programas, PGR e PCMSO.",
+   "Os laudos, LTCAT e adicionais.",
+   "As pessoas, exames e treinamentos.",
+   "E o eSocial, com os eventos de SST.",
+   "Improviso em SST não aparece até virar problema.",
+   "Comenta diagnóstico que a gente avalia sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Diagnostico",
+   "#SST",
+   "#PGR",
+   "#eSocial",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-01",
+  "ep": 88,
+  "serie": "Renovação 2027",
+  "norma": "NR-7 · Atestados",
+  "palavra": "CARNAVAL",
+  "status": "pendente",
+  "emoji": "🎭",
+  "gancho": "Depois do *Carnaval*, chegam os *atestados*. Sua empresa sabe o que fazer?",
+  "subgancho": "Atestado é documento médico. Tem regra para receber.",
+  "titulo_lista": "Ao receber atestado:",
+  "itens": [
+   "*Registre* data e período",
+   "Mais de *30 dias*: exame de *retorno*",
+   "Afastamentos ligados ao *trabalho*: investigue",
+   "Guarde com *sigilo*"
+  ],
+  "alerta": "Atestado mal controlado vira *briga* e *passivo*.",
+  "intro": "Os atestados precisam ser registrados e guardados com sigilo. Pela NR-7, o exame de retorno ao trabalho é obrigatório depois de afastamento de 30 dias ou mais por doença ou acidente, antes de o trabalhador reassumir a função.",
+  "pergunta": "Sua empresa tem controle dos atestados recebidos?",
+  "roteiro": [
+   "Depois do Carnaval, chegam os atestados. Sua empresa sabe o que fazer?",
+   "Registre a data e o período.",
+   "Mais de trinta dias de afastamento, exame de retorno.",
+   "Afastamento ligado ao trabalho, investigue.",
+   "E guarde com sigilo.",
+   "Atestado mal controlado vira briga e passivo.",
+   "Comenta Carnaval que a gente organiza esse controle."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Carnaval",
+   "#Atestado",
+   "#NR7",
+   "#ExameDeRetorno",
+   "#MedicinaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-02",
+  "ep": 89,
+  "serie": "Renovação 2027",
+  "norma": "NR-31 · Safra",
+  "palavra": "SOJA",
+  "status": "pendente",
+  "emoji": "🌱",
+  "gancho": "Colheita da *soja* começando. A sua equipe está *pronta* para a safra?",
+  "subgancho": "Safra é pico de máquina, hora extra e gente nova.",
+  "titulo_lista": "Antes da colheita:",
+  "itens": [
+   "*PGRTR* revisado para a safra",
+   "*Exames* dos safristas",
+   "*Treinamento* de operadores",
+   "*EPI* entregue com ficha"
+  ],
+  "alerta": "Na pressa da safra, o *acidente* chega primeiro.",
+  "intro": "No trabalho rural, a NR-31 exige o PGRTR, com a avaliação dos riscos das atividades, além de exames, treinamento dos operadores de máquinas e fornecimento de EPI. Na safra, a contratação de safristas aumenta essas obrigações.",
+  "pergunta": "Sua fazenda ou empresa rural já preparou a safra?",
+  "roteiro": [
+   "Colheita da soja começando. A sua equipe está pronta para a safra?",
+   "O PGRTR, revisado para a safra.",
+   "Os exames dos safristas.",
+   "O treinamento dos operadores.",
+   "E o EPI entregue com ficha.",
+   "Na pressa da safra, o acidente chega primeiro.",
+   "Comenta soja que a gente prepara sua safra."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Soja",
+   "#NR31",
+   "#PGRTR",
+   "#Safra",
+   "#Agro",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-03",
+  "ep": 90,
+  "serie": "Renovação 2027",
+  "norma": "NR-12 · Máquinas",
+  "palavra": "MAQUINA",
+  "status": "pendente",
+  "emoji": "⚙️",
+  "gancho": "Máquina *sem proteção* é acidente *com data marcada*.",
+  "subgancho": "Colheitadeira, esteira, picador: o risco está nas partes móveis.",
+  "titulo_lista": "Confira em cada máquina:",
+  "itens": [
+   "*Proteções* nas partes móveis",
+   "Botão de *parada de emergência*",
+   "*Manutenção* registrada",
+   "Operador *capacitado*"
+  ],
+  "alerta": "Tirou a proteção para ganhar tempo? *Perdeu a segurança*.",
+  "intro": "A NR-12 trata da segurança no trabalho em máquinas e equipamentos, com exigências de proteções, dispositivos de parada de emergência, manutenção e capacitação dos operadores. No campo, a NR-31 também trata de máquinas agrícolas.",
+  "pergunta": "As máquinas da sua empresa estão com as proteções no lugar?",
+  "roteiro": [
+   "Máquina sem proteção é acidente com data marcada.",
+   "Confira as proteções nas partes móveis.",
+   "O botão de parada de emergência.",
+   "A manutenção registrada.",
+   "E o operador capacitado.",
+   "Tirou a proteção para ganhar tempo? Perdeu a segurança.",
+   "Comenta máquina que a gente avalia as suas."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#NR12",
+   "#Maquinas",
+   "#NR31",
+   "#Agro",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-04",
+  "ep": 91,
+  "serie": "Renovação 2027",
+  "norma": "NR-31 · Calor no campo",
+  "palavra": "AGUA",
+  "status": "pendente",
+  "emoji": "💧",
+  "gancho": "Sol de fevereiro no campo: *água, sombra e pausa* não são favor.",
+  "subgancho": "No rural, a norma garante o básico.",
+  "titulo_lista": "No trabalho rural:",
+  "itens": [
+   "*Água potável* e fresca",
+   "*Abrigo* contra o sol e a chuva",
+   "*Pausas* nas atividades pesadas",
+   "*Avaliação* do calor no PGRTR"
+  ],
+  "alerta": "Trabalhador passando mal no calor é *falha de gestão*.",
+  "intro": "A NR-31 garante, no trabalho rural, água potável e fresca, abrigos para proteção contra intempéries e pausas. O calor também deve ser avaliado no PGRTR, para definir as medidas de proteção.",
+  "pergunta": "Sua equipe no campo tem água, sombra e pausa?",
+  "roteiro": [
+   "Sol de fevereiro no campo: água, sombra e pausa não são favor.",
+   "Água potável e fresca.",
+   "Abrigo contra o sol e a chuva.",
+   "Pausas nas atividades pesadas.",
+   "E avaliação do calor no PGRTR.",
+   "Trabalhador passando mal no calor é falha de gestão.",
+   "Comenta água que a gente avalia o seu campo."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#NR31",
+   "#Calor",
+   "#PGRTR",
+   "#TrabalhoRural",
+   "#Agro",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-05",
+  "ep": 92,
+  "serie": "Renovação 2027",
+  "norma": "NR-1 · Psicossociais",
+  "palavra": "BURNOUT",
+  "status": "pendente",
+  "emoji": "🧠",
+  "gancho": "Equipe *esgotada* logo no começo do ano? O PGR precisa *olhar isso*.",
+  "subgancho": "Sobrecarga e pressão também são riscos do trabalho.",
+  "titulo_lista": "Riscos psicossociais:",
+  "itens": [
+   "*Sobrecarga* e metas impossíveis",
+   "*Pressão* e conflitos",
+   "*Assédio* e falta de apoio",
+   "*Jornada* sem pausa"
+  ],
+  "alerta": "Desde maio de 2026, isso é *obrigação no PGR*.",
+  "intro": "Desde maio de 2026, a NR-1 exige que o PGR inclua os fatores de risco psicossociais relacionados ao trabalho, como sobrecarga, pressão e assédio, com avaliação e medidas de prevenção no plano de ação.",
+  "pergunta": "Sua empresa já avaliou os riscos psicossociais?",
+  "roteiro": [
+   "Equipe esgotada logo no começo do ano? O PGR precisa olhar isso.",
+   "Sobrecarga e metas impossíveis.",
+   "Pressão e conflitos.",
+   "Assédio e falta de apoio.",
+   "E jornada sem pausa.",
+   "Desde maio de 2026, isso é obrigação no PGR.",
+   "Comenta burnout que a gente avalia sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#RiscosPsicossociais",
+   "#NR1",
+   "#PGR",
+   "#SaudeMental",
+   "#Burnout",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-06",
+  "ep": 93,
+  "serie": "Renovação 2027",
+  "norma": "NR-7 · Safra",
+  "palavra": "SAFRISTA",
+  "status": "pendente",
+  "emoji": "🚜",
+  "gancho": "Contratou *safrista* para a colheita? O exame *vem antes*.",
+  "subgancho": "Contrato curto não dispensa a medicina do trabalho.",
+  "titulo_lista": "Para o safrista:",
+  "itens": [
+   "*Admissional* antes do primeiro dia",
+   "*Integração* sobre os riscos",
+   "*EPI* com ficha assinada",
+   "*Demissional* no fim da safra"
+  ],
+  "alerta": "Contrato de safra tem *as mesmas obrigações*.",
+  "intro": "O trabalhador contratado por safra tem os mesmos direitos de SST: exame admissional antes de começar, orientação sobre os riscos, EPI e exame demissional no fim do contrato, salvo a dispensa prevista na NR-7 quando o último exame é recente.",
+  "pergunta": "Quantos safristas sua empresa vai contratar este ano?",
+  "roteiro": [
+   "Contratou safrista para a colheita? O exame vem antes.",
+   "Admissional antes do primeiro dia.",
+   "Integração sobre os riscos.",
+   "EPI com ficha assinada.",
+   "E demissional no fim da safra.",
+   "Contrato de safra tem as mesmas obrigações.",
+   "Comenta safrista que a gente cuida dos exames."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Safrista",
+   "#NR7",
+   "#NR31",
+   "#ExameAdmissional",
+   "#Agro",
+   "#Rolandia"
+  ]
+ },
+ {
+  "data": "2027-02-07",
+  "ep": 94,
+  "serie": "Renovação 2027",
+  "norma": "NR-17 · Ergonomia",
+  "palavra": "ERGONOMIA",
+  "status": "pendente",
+  "emoji": "🪑",
+  "gancho": "Dor nas costas *virou rotina* na equipe? Pode ser a *ergonomia*.",
+  "subgancho": "O posto de trabalho adoece devagar.",
+  "titulo_lista": "A ergonomia olha:",
+  "itens": [
+   "*Postura* e mobiliário",
+   "*Peso* levantado e carregado",
+   "*Ritmo* e pausas",
+   "*Organização* do trabalho"
+  ],
+  "alerta": "Afastamento por dor *começa* no posto de trabalho.",
+  "intro": "A NR-17 trata da adaptação das condições de trabalho às características dos trabalhadores, incluindo mobiliário, levantamento de cargas e organização do trabalho. A avaliação ergonômica deve fazer parte da gestão de riscos da empresa.",
+  "pergunta": "Sua equipe reclama de dor no trabalho?",
+  "roteiro": [
+   "Dor nas costas virou rotina na equipe? Pode ser a ergonomia.",
+   "A ergonomia olha a postura e o mobiliário.",
+   "O peso levantado e carregado.",
+   "O ritmo e as pausas.",
+   "E a organização do trabalho.",
+   "Afastamento por dor começa no posto de trabalho.",
+   "Comenta ergonomia que a gente avalia sua empresa."
+  ],
+  "hashtags": [
+   "#NovaTerraOrienta",
+   "#NovaTerra",
+   "#Ergonomia",
+   "#NR17",
+   "#PGR",
+   "#SaudeDoTrabalhador",
+   "#SegurancaDoTrabalho",
+   "#Rolandia"
+  ]
  }
 ]
