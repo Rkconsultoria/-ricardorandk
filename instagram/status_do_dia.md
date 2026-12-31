@@ -10,3 +10,4 @@ Para o agente comercial: pegue a linha de hoje e poste no Status do WhatsApp o t
 | 2026-12-28 | 53 | https://www.instagram.com/reel/DhgCfwJN59f/ | Os exames periódicos de janeiro já estão agendados? Veja no reel 👉 https://www.instagram.com/reel/DhgCfwJN59f/ |
 | 2026-12-29 | 54 | https://www.instagram.com/reel/DhjGa2ls9ag/ | Vai contratar em janeiro? O exame vem antes do primeiro dia. Veja no reel 👉 https://www.instagram.com/reel/DhjGa2ls9ag/ |
 | 2026-12-30 | 55 | https://www.instagram.com/reel/Dhk9dsAtbda/ | Voltou das férias: precisa de exame de retorno? Veja no reel 👉 https://www.instagram.com/reel/Dhk9dsAtbda/ |
+| 2026-12-31 | 56 | https://www.instagram.com/reel/Dhny5QbM6vQ/ | Checklist de SST para começar 2027 em dia: Veja no reel 👉 https://www.instagram.com/reel/Dhny5QbM6vQ/ |
