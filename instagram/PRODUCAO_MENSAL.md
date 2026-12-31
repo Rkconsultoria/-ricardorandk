@@ -2,7 +2,7 @@
 
 Regra do Ricardo (26/12/2026): **quando faltarem 2 vídeos para acabar a lista, o Claude produz e programa mais um mês de vídeos diários, e assim sempre.** Sem pedir aprovação: ele autorizou publicar e programar sem confirmação.
 
-Quem faz: a sessão publicadora (`session_01GWjQvLEvpxpXoQ1x1QTvWa`), na rodada agendada em que o vídeo do dia já estiver no ar.
+Quem faz: a sessão publicadora (`session_01GWjQvHFPXdnUHkNREMCuZW`), na rodada agendada em que o vídeo do dia já estiver no ar.
 
 ## 1. Quando produzir
 
