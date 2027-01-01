@@ -76,6 +76,24 @@ Usado nos Ep. 36 a 40 (PDF de 07/12/2026). No `calendario.json`:
 
 ## Série Renovação 2027 (desde 26/12/2026)
 
+### Estudo de horários (01/01/2027)
+
+O alcance da conta nos 30 dias até 01/01/2027, medido em 23 reels pelo Windsor.ai:
+
+| Faixa (Brasília) | Reels | Alcance médio | Mediana |
+|---|---|---|---|
+| 10h a 12h | 1 | 72 | 72 |
+| 12h a 13h | 9 | 54 | 47 |
+| 13h a 15h | 8 | 69 | 72 |
+| 15h a 18h | 3 | 72 | 76 |
+| 18h em diante | 2 | 59 | 59 |
+
+- Na análise de 26/12/2026 a faixa das 10h às 12h foi a melhor, com cerca de 119 de alcance, e a do meio-dia a pior.
+- O mercado mostra o mesmo padrão. No Brasil, o acesso ao Instagram se concentra à noite, com 47% dos usuários entre 18h e meia-noite (Opinion Box 2026). A Comscore aponta 18h a 22h como o horário nobre.
+- Para contas de empresas e de saúde, o engajamento fica no horário comercial, no fim da manhã e no começo da tarde, em dia útil (Hootsuite, Sprout Social e Buffer 2026).
+- Decisão: o rodízio do Instagram fica em 11:30, 13:30 e 18:30 pelo Buffer, sem postar entre 12h e 13h. O TikTok passa a sair sempre às 19:47.
+- Nova revisão no ciclo de fevereiro, quando cada faixa tiver pelo menos 5 reels.
+
 Pedido do Ricardo: vídeos diários focados em renovação de laudos e exames de janeiro, para captar empresas novas.
 
 - Episódios 51 a 64 (26/12 a 08/01) prontos, no formato viral com voz Kokoro. Os episódios 51 a 60 antigos, que nunca foram ao ar (a rotina antiga falhou de 22/12 em diante), estão em `calendario_arquivo_dez2026.json` e nas pastas `arquivo_dez2026/`.

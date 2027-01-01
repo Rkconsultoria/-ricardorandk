@@ -26,6 +26,13 @@ Quem faz: a sessão publicadora (`session_01GWjQvHFPXdnUHkNREMCuZW`), na rodada 
    - o alcance médio dele é 30% ou mais abaixo da média dos outros.
 4. Anote a mudança no README, na seção "Série Renovação 2027". Nunca use 12h a 13h: foi o pior horário em dezembro de 2026.
 
+**Horário real em cada rede (estudo de 01/01/2027):**
+- Instagram: o Buffer publica 17 minutos antes do `horario` (11:30, 13:30, 18:30). A publicadora só entra se o Buffer falhar. Quando era ela que postava, o vídeo entrava de 13 a 59 minutos depois do horário (o das 11h47 caía às 12h20, a pior faixa).
+- Facebook: no `horario` da lista.
+- TikTok: sempre às 19:47, qualquer que seja o `horario`. No Brasil, 53% dos acessos ao TikTok são entre 18h e meia-noite, e o pico de atividade é às 20h.
+- YouTube Shorts: no `horario` da lista, arredondado de 15 em 15 minutos.
+- Na revisão dos horários, agrupe pelo horário em que o post entrou no ar (`timestamp`), não pelo `horario` da lista.
+
 ## 3. Conteúdo
 
 **Objetivo:** captar empresas novas. Cada vídeo mostra um risco ou uma obrigação de SST e termina pedindo contato.
